@@ -4,186 +4,414 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Warring Digital Solutions — Custom Web Design &amp; Practical Apps</title>
-  <meta name="description" content="Warring Digital Solutions builds custom web design and practical apps—fast sites and focused offline-ready tools without bloated software.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Warring Digital Solutions is an independent digital studio building custom websites, focused web apps, and practical offline-ready business tools without bloated software.">
+  <meta name="theme-color" content="#0B1120">
   <meta property="og:title" content="Warring Digital Solutions — Custom Web Design &amp; Practical Apps">
-  <meta property="og:description" content="Fast custom websites and focused, practical apps built for small businesses and everyday operations.">
+  <meta property="og:description" content="Fast custom websites and focused, practical apps built for small businesses, operators, and modern teams.">
   <meta property="og:type" content="website">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Warring Digital Solutions",
-    "description": "Custom Web Design & Practical Apps — fast websites and focused business tools without bloated software.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Leavenworth",
-      "addressRegion": "KS",
-      "addressCountry": "US"
-    },
+    "url": "https://warringdigitalsolutions.com",
+    "email": "warringdigitalsolutions@gmail.com",
+    "description": "Independent digital studio building custom websites, focused web applications, and practical business tools without bloated software.",
     "areaServed": "US",
-    "serviceType": ["Custom Web Design", "Digital Applications", "Offline HTML Tools"]
+    "serviceType": [
+      "Custom Web Design",
+      "Web Applications",
+      "Focused Business Tools",
+      "Offline HTML Applications",
+      "Workflow Automation",
+      "Website Redesign"
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0F172A;
+      --navy: #0B1120;
+      --navy-mid: #111B33;
       --navy-light: #1E293B;
       --bg: #FFFFFF;
       --surface: #F8FAFC;
+      --surface-2: #F1F5F9;
       --border: #E2E8F0;
+      --border-strong: #CBD5E1;
       --text: #0F172A;
       --muted: #475569;
+      --muted-light: #94A3B8;
       --accent: #2563EB;
       --accent-hover: #1D4ED8;
       --accent-soft: #EFF6FF;
-      --radius: 14px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --accent-glow: rgba(37, 99, 235, 0.28);
+      --teal: #0EA5E9;
+      --success: #059669;
+      --danger: #DC2626;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.35);
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--font-sans);
       color: var(--text);
       background: var(--bg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, 100% - 40px); margin: 0 auto; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    .container { width: min(1160px, 100% - 40px); margin: 0 auto; }
 
-    /* Nav */
+    /* Header / Nav */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 74px; gap: 20px;
+      height: 76px; gap: 20px;
     }
-    .brand { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: 0.04em; color: var(--navy); }
-    .brand-tag { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--navy); }
-    .menu-btn { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 18px; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+      color: #fff; display: grid; place-items: center;
+      font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF; }
+    .brand-tag { font-size: 11px; font-weight: 500; color: #94A3B8; letter-spacing: 0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: #CBD5E1; }
+    .nav-links a:not(.btn):hover { color: #FFFFFF; }
+    .menu-btn {
+      display: none; background: rgba(255, 255, 255, 0.06); color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 9px;
+      padding: 8px 11px; font-size: 18px; cursor: pointer;
+    }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease;
+      padding: 12px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.18s ease;
     }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25); }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4); filter: brightness(1.06); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.06); color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border-strong); }
     .btn-outline:hover { border-color: #94A3B8; background: var(--surface); }
-    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; border-radius: 9px; }
+    .btn-xs { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
 
     /* Hero */
     .hero {
-      padding: 84px 0 72px;
-      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 84px;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 10%, rgba(37, 99, 235, 0.22), transparent 65%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, rgba(14, 165, 233, 0.12), transparent 65%),
+        linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+      color: #F8FAFC;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 52px; align-items: center;
     }
     .eyebrow {
-      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero .eyebrow {
+      color: #93C5FD;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+    }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #38BDF8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
     }
     h1 {
-      margin: 0 0 18px; font-size: clamp(34px, 4.5vw, 52px); font-weight: 800;
-      line-height: 1.08; letter-spacing: -0.03em; color: var(--navy);
+      margin: 0 0 20px; font-size: clamp(36px, 4.6vw, 56px); font-weight: 800;
+      line-height: 1.07; letter-spacing: -0.03em; color: #FFFFFF;
     }
-    .hero p { margin: 0 0 28px; font-size: 17px; color: var(--muted); max-width: 540px; }
-    .hero-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+    .gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-lead {
+      margin: 0 0 30px; font-size: 17.5px; color: #CBD5E1; max-width: 550px; line-height: 1.65;
+    }
+    .hero-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-proof {
+      display: flex; flex-wrap: wrap; gap: 22px; padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px; color: #94A3B8; font-weight: 500;
+    }
+    .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-proof svg { color: #38BDF8; flex-shrink: 0; }
+
+    /* Hero Showcase Card */
     .hero-card {
-      background: var(--navy); color: #F8FAFC; border-radius: 18px; padding: 28px;
-      box-shadow: var(--shadow-md); border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 20px; padding: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .hero-card-top { display: flex; align-items: center; gap: 7px; margin-bottom: 20px; }
+    .hero-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dots { display: flex; align-items: center; gap: 7px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
     .dot.r { background: #EF4444; } .dot.y { background: #F59E0B; } .dot.g { background: #10B981; }
+    .hero-card-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #94A3B8;
+    }
     .hero-mini {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 16px; margin-bottom: 12px;
+      display: block;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px; padding: 18px; margin-bottom: 12px;
+      transition: all 0.18s ease;
+    }
+    .hero-mini:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(96, 165, 250, 0.4);
+      transform: translateY(-2px);
     }
     .hero-mini:last-child { margin-bottom: 0; }
-    .hero-mini-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; margin-bottom: 4px; }
-    .hero-mini-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-    .hero-mini-sub { font-size: 13px; color: #CBD5E1; }
+    .hero-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .hero-mini-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #60A5FA; }
+    .hero-mini-status {
+      font-size: 11px; font-weight: 600; color: #34D399;
+      background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 999px;
+    }
+    .hero-mini-status.blue { color: #38BDF8; background: rgba(56, 189, 248, 0.14); }
+    .hero-mini-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
+    .hero-mini-sub { font-size: 13.5px; color: #CBD5E1; line-height: 1.5; }
 
     /* Sections */
-    section { padding: 76px 0; }
+    section { padding: 88px 0; }
     .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { max-width: 640px; margin-bottom: 40px; }
-    .section-head h2 { margin: 8px 0 10px; font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
-    .section-head p { margin: 0; color: var(--muted); font-size: 16px; }
+    .section-head { max-width: 680px; margin-bottom: 44px; }
+    .section-head h2 {
+      margin: 6px 0 12px; font-size: clamp(28px, 3.2vw, 38px); font-weight: 800;
+      letter-spacing: -0.025em; line-height: 1.15; color: var(--navy);
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
 
-    /* Grids */
+    /* About Us */
+    .about-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start;
+    }
+    .about-copy p { margin: 0 0 18px; font-size: 16px; color: var(--muted); line-height: 1.72; }
+    .about-copy p:last-of-type { margin-bottom: 24px; }
+    .about-copy strong { color: var(--navy); font-weight: 600; }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    }
+    .pillar {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pillar:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .pillar-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; margin-bottom: 14px;
+    }
+    .pillar h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--navy); }
+    .pillar p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
     .card {
       background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      padding: 28px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; color: var(--navy); }
-    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 19px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+    .card p:last-child { margin-bottom: 0; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      background: var(--surface-2); padding: 4px 10px; border-radius: 999px;
+    }
+
     .badge {
       display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 11px;
       border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
     }
     .badge.navy { background: #E2E8F0; color: var(--navy); }
-    .product-meta { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+    .product-meta { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+    .product-meta li { display: flex; align-items: flex-start; gap: 9px; }
+    .product-meta li::before {
+      content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0;
+    }
     .product-acts { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Filter */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
     .filter-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: #fff; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .filter-btn:hover { border-color: #94A3B8; color: var(--navy); }
     .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
+    /* Process */
+    .step-num {
+      font-family: var(--font-display); font-size: 13px; font-weight: 800;
+      color: var(--accent); background: var(--accent-soft);
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background:
+        radial-gradient(ellipse 60% 80% at 90% 50%, rgba(37, 99, 235, 0.25), transparent 65%),
+        linear-gradient(135deg, #0B1120 0%, #15223D 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 46px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      margin-top: 52px;
+    }
+    .cta-band h3 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; color: #FFFFFF; }
+    .cta-band p { margin: 0; color: #CBD5E1; font-size: 15.5px; max-width: 540px; }
+
     /* FAQ */
-    .faq { display: grid; gap: 12px; max-width: 780px; }
-    .faq details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
-    .faq summary { font-weight: 600; cursor: pointer; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq { display: grid; gap: 12px; max-width: 820px; }
+    .faq details {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 22px; transition: border-color 0.15s ease;
+    }
+    .faq details[open] { border-color: #CBD5E1; box-shadow: var(--shadow-sm); }
+    .faq summary {
+      font-weight: 600; font-size: 15.5px; cursor: pointer; color: var(--navy);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+    .faq-plus {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--navy);
+      display: grid; place-items: center; font-size: 16px; font-weight: 600; flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .faq details[open] .faq-plus { transform: rotate(45deg); background: var(--accent); color: #fff; }
+    .faq p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
 
     /* Contact */
-    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
-    form { display: grid; gap: 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow-sm); }
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: start; }
+    .contact-info-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; margin-top: 24px;
+    }
+    .contact-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+    .contact-list li { display: flex; align-items: center; gap: 9px; }
+    .contact-list svg { color: var(--accent); flex-shrink: 0; }
+    form {
+      display: grid; gap: 16px; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-md);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--navy); }
     input, textarea, select {
-      width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 9px;
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 10px;
       font: inherit; font-weight: 400; color: var(--text); background: var(--surface);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
-    .form-note { font-size: 13px; color: var(--muted); min-height: 18px; }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--accent); background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .form-note { font-size: 13.5px; color: var(--muted); min-height: 20px; }
+    .form-note.success { color: var(--success); font-weight: 600; }
+    .form-note.error { color: var(--danger); font-weight: 600; }
+    .direct-email-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 600; color: var(--navy);
+    }
 
     /* Footer */
-    footer { background: var(--navy); color: #CBD5E1; padding: 40px 0; font-size: 13.5px; }
-    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-    .foot-brand { font-weight: 800; color: #FFFFFF; letter-spacing: 0.03em; }
+    footer {
+      background: var(--navy); color: #94A3B8; padding: 48px 0 38px;
+      font-size: 13.5px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .foot-brand { font-family: var(--font-display); font-weight: 800; color: #FFFFFF; letter-spacing: 0.04em; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .foot-links a:hover { color: #FFFFFF; }
 
-    @media (max-width: 860px) {
-      .hero-grid, .grid-3, .grid-2, .contact-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); }
+    @media (max-width: 920px) {
+      .hero-grid, .about-grid, .grid-3, .grid-2, .contact-grid { grid-template-columns: 1fr; }
+      .cta-band { padding: 34px 28px; }
+    }
+    @media (max-width: 720px) {
+      .pillars-grid, .form-row { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        background: #0F172A; flex-direction: column; align-items: stretch;
+        padding: 20px; gap: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
       .nav-links.open { display: flex; }
       .menu-btn { display: inline-flex; }
+      section { padding: 64px 0; }
+      .hero { padding: 64px 0 60px; }
     }
   </style>
 </head>
@@ -191,12 +419,16 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
-        <span class="brand-name">WARRING DIGITAL SOLUTIONS</span>
-        <span class="brand-tag">Custom Web Design &amp; Practical Apps</span>
+        <span class="brand-mark">WD</span>
+        <span class="brand-text">
+          <span class="brand-name">WARRING DIGITAL SOLUTIONS</span>
+          <span class="brand-tag">Custom Web Design &amp; Practical Apps</span>
+        </span>
       </a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu">&#9776;</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#services">What We Do</a>
         <a href="#products">Products</a>
         <a href="#process">Process</a>
         <a href="#faq">FAQ</a>
@@ -209,65 +441,194 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Leavenworth, KS &middot; Remote Nationwide</span>
-          <h1>Custom Web Design &amp; Practical Apps Built to Perform.</h1>
-          <p>Warring Digital Solutions builds fast, clean websites and focused digital tools for small businesses and operators—without bloated monthly software or agency runaround.</p>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Independent Digital Studio &middot; Remote Nationwide</span>
+          <h1>Custom Web Design &amp; <span class="gradient-text">Practical Apps</span> Built to Perform.</h1>
+          <p class="hero-lead">Warring Digital Solutions designs sharp, fast websites and builds focused digital tools for small businesses, operators, and teams—without bloated monthly software or agency runaround.</p>
           <div class="hero-acts">
-            <a href="#products" class="btn btn-primary">Explore Our Apps &rarr;</a>
-            <a href="#contact" class="btn btn-outline">Request a Website</a>
+            <a href="#contact" class="btn btn-primary">Start a Project &rarr;</a>
+            <a href="#products" class="btn btn-ghost-dark">Explore Our Apps</a>
+          </div>
+          <div class="hero-proof">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Fast, mobile-first builds
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Direct builder-to-client collaboration
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Full ownership, zero bloat
+            </span>
           </div>
         </div>
+
         <div class="hero-card" aria-label="Featured products snapshot">
           <div class="hero-card-top">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <span class="hero-card-tag">Featured Builds</span>
           </div>
-          <div class="hero-mini">
-            <div class="hero-mini-label">Live Web App &middot; SaaS</div>
-            <div class="hero-mini-title">The Invoice Choice</div>
-            <div class="hero-mini-sub">Upscale PDF quotes, 1-tap invoice conversion &amp; smart recall.</div>
+          <a href="https://the-invoice-choice-saas.netlify.app/" target="_blank" rel="noopener" class="hero-mini">
+            <div class="hero-mini-head">
+              <span class="hero-mini-label">Web App &middot; SaaS</span>
+              <span class="hero-mini-status">Live Now</span>
+            </div>
+            <div class="hero-mini-title">The Invoice Choice &#8599;</div>
+            <div class="hero-mini-sub">Client-ready PDF quotes, 1-tap invoice conversion, and smart repeat-client recall.</div>
+          </a>
+          <a href="./showrunner.html" class="hero-mini">
+            <div class="hero-mini-head">
+              <span class="hero-mini-label">Standalone HTML App</span>
+              <span class="hero-mini-status blue">Interactive Demo</span>
+            </div>
+            <div class="hero-mini-title">Showrunner &rarr;</div>
+            <div class="hero-mini-sub">Broadcast-style meeting presenter for HTML, PPTX, XLSX, DOCX, PDF &amp; images.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="eyebrow">About Us</span>
+          <h2 style="margin:6px 0 18px;font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-0.025em;line-height:1.15;color:var(--navy);">Practical digital craft, built for real-world work.</h2>
+          <p><strong>Warring Digital Solutions</strong> is an independent web design and software studio built on a simple idea: small businesses and busy operators deserve clean, reliable digital tools without paying agency markups or juggling five overlapping subscriptions.</p>
+          <p>Most off-the-shelf software is packed with features you never touch—and still misses the one workflow you actually need. We take the opposite approach: we listen closely to how your business runs, strip away the clutter, and build fast websites and focused applications that do their job effortlessly.</p>
+          <p>Whether you're launching a brand-new site, modernizing an outdated storefront, or turning a messy spreadsheet into a sleek interactive app, you work directly with the builder from first idea to launch.</p>
+          <a href="#services" class="btn btn-outline">See Everything We Build &rarr;</a>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Speed &amp; Simplicity</h3>
+            <p>Lightweight, modern code that loads fast on any device and stays easy to use and maintain.</p>
           </div>
-          <div class="hero-mini">
-            <div class="hero-mini-label">Standalone HTML App &middot; Preview</div>
-            <div class="hero-mini-title">Showrunner</div>
-            <div class="hero-mini-sub">Broadcast-style presenter for HTML, PPTX, XLSX, DOCX, PDF &amp; images.</div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>You Own What We Build</h3>
+            <p>No proprietary lock-in or bloated platform retainers. Clean files, clear handoff, and low-cost hosting.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Direct Communication</h3>
+            <p>No account managers or ticket queues. You talk directly to the person designing and building your project.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Built Around Your Workflow</h3>
+            <p>Every layout, form, calculator, or app is shaped around how your customers and team actually operate.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="services">
+    <section id="services" class="section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">What We Build</span>
-          <h2>Focused digital work—zero bloat.</h2>
-          <p>Whether you need a crisp storefront site or a single-file tool that solves an everyday bottleneck, everything is built for speed and clarity.</p>
+          <span class="eyebrow">What We Can Do</span>
+          <h2>Websites, custom apps, and everyday tools—zero bloat.</h2>
+          <p>From polished company websites to single-file tools that solve operational bottlenecks, here is how we help businesses look sharp and work faster.</p>
         </div>
+
         <div class="grid-3">
           <div class="card">
-            <span class="badge navy">Web Design</span>
-            <h3>Custom Landing Pages</h3>
-            <p>Mobile-first, SEO-ready websites designed to look sharp on any phone or desktop and convert visitors into inquiries.</p>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </div>
+            <h3>Custom Business Websites</h3>
+            <p>Mobile-first, SEO-structured websites and landing pages designed to earn trust instantly and turn visitors into inquiries.</p>
+            <div class="card-tags">
+              <span class="tag">Landing Pages</span>
+              <span class="tag">Small Business</span>
+              <span class="tag">Lead Capture</span>
+            </div>
           </div>
+
           <div class="card">
-            <span class="badge navy">Practical Apps</span>
-            <h3>Focused Business Tools</h3>
-            <p>Clean quoting sheets, trackers, and workflow utilities built to replace clunky spreadsheets and overpriced subscriptions.</p>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Focused Web Apps &amp; Tools</h3>
+            <p>Purpose-built quoting tools, invoicing utilities, calculators, and internal dashboards tailored to your exact process.</p>
+            <div class="card-tags">
+              <span class="tag">Quoting &amp; Invoicing</span>
+              <span class="tag">Dashboards</span>
+              <span class="tag">Custom SaaS</span>
+            </div>
           </div>
+
           <div class="card">
-            <span class="badge navy">Offline-Ready</span>
-            <h3>Single-File HTML Builds</h3>
-            <p>Self-contained HTML &amp; JavaScript applications that run directly in a browser—fast, portable, and easy to deploy anywhere.</p>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Offline Single-File HTML Apps</h3>
+            <p>Self-contained browser applications that run locally without servers, logins, or monthly fees—fast, private, and portable.</p>
+            <div class="card-tags">
+              <span class="tag">Works Offline</span>
+              <span class="tag">Zero Server Fees</span>
+              <span class="tag">Local Files</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3>Spreadsheet-to-App Upgrades</h3>
+            <p>Replace fragile spreadsheets, manual checklists, and repetitive copy-paste tasks with clean, guided interactive tools.</p>
+            <div class="card-tags">
+              <span class="tag">Workflow Cleanup</span>
+              <span class="tag">PDF &amp; CSV Export</span>
+              <span class="tag">Trackers</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>Website Redesigns &amp; Polish</h3>
+            <p>Upgrade a dated or cluttered website with cleaner typography, sharper mobile layouts, faster performance, and modern contact flows.</p>
+            <div class="card-tags">
+              <span class="tag">UI Refresh</span>
+              <span class="tag">Mobile Optimization</span>
+              <span class="tag">Speed Boost</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Domain, DNS &amp; Launch Setup</h3>
+            <p>End-to-end deployment on modern static hosting with your custom .com domain, HTTPS security, and working inquiry forms.</p>
+            <div class="card-tags">
+              <span class="tag">Custom Domains</span>
+              <span class="tag">HTTPS &amp; DNS</span>
+              <span class="tag">Low-Cost Hosting</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="products" class="section-alt">
+    <section id="products">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Featured Work</span>
           <h2>Products built by Warring Digital Solutions.</h2>
-          <p>Preview live demos directly or explore standalone tools ready for everyday operations.</p>
+          <p>Preview live demos directly or explore standalone tools built for everyday business operations.</p>
         </div>
         <div class="filters" role="group" aria-label="Filter products">
           <button class="filter-btn active" data-filter="all" type="button">All</button>
@@ -278,11 +639,11 @@
           <article class="card" data-category="saas">
             <span class="badge">Live Web App</span>
             <h3>The Invoice Choice</h3>
-            <p>Upscale quotes and invoices built for boutique makers, bakers, event stylists, installers, and custom businesses.</p>
+            <p>Upscale quotes and invoices built for boutique makers, bakers, event stylists, installers, and custom service businesses.</p>
             <ul class="product-meta">
-              <li>&#10003; Client-ready PDF quotes &amp; 1-tap invoice conversion</li>
-              <li>&#10003; Smart recall for repeat clients &amp; custom line-item prices</li>
-              <li>&#10003; Start free (2 quotes &amp; 1 invoice) &middot; $5/mo Pro</li>
+              <li>Client-ready PDF quotes &amp; 1-tap invoice conversion</li>
+              <li>Smart recall for repeat clients &amp; custom line-item prices</li>
+              <li>Start free (2 quotes &amp; 1 invoice) &middot; $5/mo Pro</li>
             </ul>
             <div class="product-acts">
               <a href="https://the-invoice-choice-saas.netlify.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch Live App &amp; Preview &#8599;</a>
@@ -294,45 +655,54 @@
             <h3>Showrunner</h3>
             <p>A broadcast-style meeting presenter that merges separate slideshows and documents into one seamless running order.</p>
             <ul class="product-meta">
-              <li>&#10003; HTML decks, ZIP/folder, PPTX, XLSX, DOCX, CSV, PDF &amp; images</li>
-              <li>&#10003; Drag-to-reorder, title cards, speaker notes &amp; live editing</li>
-              <li>&#10003; Interactive read-only preview before purchasing the full app</li>
+              <li>HTML decks, ZIP/folder, PPTX, XLSX, DOCX, CSV, PDF &amp; images</li>
+              <li>Drag-to-reorder, title cards, speaker notes &amp; live editing</li>
+              <li>Interactive read-only preview before requesting the full app</li>
             </ul>
             <div class="product-acts">
-              <a href="./showrunner/" class="btn btn-primary btn-sm">Preview &amp; Buy Showrunner &rarr;</a>
+              <a href="./showrunner.html" class="btn btn-primary btn-sm">Preview &amp; Request Showrunner &rarr;</a>
             </div>
           </article>
         </div>
+
+        <div class="cta-band">
+          <div>
+            <h3>Need something custom built for your business?</h3>
+            <p>Tell us the bottleneck you want to eliminate or the website you want to launch—we'll reply with a clear plan and fixed scope.</p>
+          </div>
+          <a href="#contact" class="btn btn-primary">Discuss Your Project &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section id="process">
+    <section id="process" class="section-alt">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">How It Works</span>
-          <h2>From idea to live in three simple steps.</h2>
+          <h2>From idea to live in three clear steps.</h2>
+          <p>Simple, transparent execution with interactive previews along the way—no surprises.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <span class="badge">01</span>
+            <div class="step-num">01</div>
             <h3>Scope &amp; Plan</h3>
-            <p>Tell us what you need your website or tool to do. We agree on a clean, fixed scope before writing a line of code.</p>
+            <p>Tell us what you need your website or tool to accomplish. We map out the features and agree on a clean, fixed scope before writing code.</p>
           </div>
           <div class="card">
-            <span class="badge">02</span>
+            <div class="step-num">02</div>
             <h3>Build &amp; Preview</h3>
-            <p>We deliver an interactive preview so you can click through on your phone or desktop and request adjustments quickly.</p>
+            <p>We deliver a live interactive preview so you can click through on your phone or desktop, test the flow, and request refinements quickly.</p>
           </div>
           <div class="card">
-            <span class="badge">03</span>
+            <div class="step-num">03</div>
             <h3>Launch &amp; Own</h3>
-            <p>Deploy cleanly to your custom domain (or keep your self-contained HTML tool offline) with zero bloated lock-in.</p>
+            <p>We deploy cleanly to your custom domain with HTTPS—or hand over your self-contained HTML tool—with zero bloated lock-in.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section-alt">
+    <section id="faq">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">FAQ</span>
@@ -340,45 +710,75 @@
         </div>
         <div class="faq">
           <details open>
-            <summary>What kind of websites do you design? <span>+</span></summary>
-            <p>Clean, fast, mobile-first landing pages and small business websites—built with modern HTML/CSS/JS so they load fast and cost little or nothing to host.</p>
+            <summary>What kind of websites and apps do you build? <span class="faq-plus">+</span></summary>
+            <p>We design fast, mobile-first business websites and landing pages, as well as focused web apps and standalone browser tools like quoting sheets, presenters, trackers, and workflow utilities.</p>
           </details>
           <details>
-            <summary>How do standalone HTML apps like Showrunner work? <span>+</span></summary>
-            <p>Once purchased, you receive the self-contained HTML file. You open it straight in any modern browser—no installation, no monthly server fees, and your files stay local.</p>
+            <summary>How do standalone HTML apps like Showrunner work? <span class="faq-plus">+</span></summary>
+            <p>You receive a self-contained HTML file that opens directly in any modern browser—no installation, no monthly server fees, and your documents stay local on your machine.</p>
           </details>
           <details>
-            <summary>Can I host my site on GitHub Pages with a custom .com? <span>+</span></summary>
-            <p>Yes. Static sites we build deploy seamlessly to GitHub Pages or Netlify and connect directly to your own custom domain with HTTPS.</p>
+            <summary>Can you connect my website to my own custom .com domain? <span class="faq-plus">+</span></summary>
+            <p>Yes. Static sites we build deploy cleanly to GitHub Pages, Netlify, or Cloudflare Pages and connect directly to your custom domain with automatic HTTPS and minimal or zero hosting costs.</p>
+          </details>
+          <details>
+            <summary>Do you work with clients anywhere? <span class="faq-plus">+</span></summary>
+            <p>Yes—we work remotely with small businesses, independent operators, and teams nationwide. Everything from scoping to live previews is handled smoothly online.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="section-alt">
       <div class="container contact-grid">
         <div>
           <span class="eyebrow">Get In Touch</span>
-          <h2 style="margin:8px 0 12px;font-size:clamp(26px,3vw,34px);color:var(--navy);">Have a site or app in mind?</h2>
-          <p style="color:var(--muted);margin:0 0 12px;">Send a quick summary of what you're building to get started.</p><p style="margin:0;font-size:14px;font-weight:600;color:var(--navy);">Direct email: <a href="mailto:warringdigitalsolutions@gmail.com" style="color:var(--accent);text-decoration:underline;">warringdigitalsolutions@gmail.com</a></p>
+          <h2 style="margin:6px 0 12px;font-size:clamp(28px,3.2vw,36px);font-weight:800;letter-spacing:-0.025em;line-height:1.15;color:var(--navy);">Have a site or app in mind?</h2>
+          <p style="color:var(--muted);margin:0 0 16px;font-size:15.5px;">Send a quick summary of what you're looking to build, redesign, or license. No pressure, no sales script—just a straight response.</p>
+
+          <div class="contact-info-box">
+            <div class="direct-email-row">
+              <span>Direct email: <a href="mailto:warringdigitalsolutions@gmail.com" style="color:var(--accent);text-decoration:underline;">warringdigitalsolutions@gmail.com</a></span>
+              <button type="button" class="btn btn-outline btn-xs" id="copyEmailBtn">Copy Email</button>
+            </div>
+            <ul class="contact-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Custom websites &amp; redesigns
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Practical web apps &amp; offline HTML tools
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Showrunner licensing &amp; custom adaptations
+              </li>
+            </ul>
+          </div>
         </div>
-        <form id="contactForm">
-          <label>Name <input type="text" id="cName" required placeholder="Your name"></label>
-          <label>Email <input type="email" id="cEmail" required placeholder="you@example.com"></label>
+
+        <form id="contactForm" action="https://formsubmit.co/warringdigitalsolutions@gmail.com" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="form-row">
+            <label>Name <input type="text" id="cName" name="name" required placeholder="Your name"></label>
+            <label>Email <input type="email" id="cEmail" name="email" required placeholder="you@example.com"></label>
+          </div>
           <label>Project Type
-            <select id="cType">
+            <select id="cType" name="project_type">
               <option value="Custom Web Design">Custom Web Design</option>
+              <option value="Website Redesign">Website Redesign</option>
               <option value="Practical App / Tool">Practical App / Tool</option>
               <option value="Showrunner Licensing">Showrunner Licensing</option>
               <option value="Other">Other</option>
             </select>
           </label>
-          <label>Details <textarea id="cMsg" rows="4" required placeholder="Tell us about your project or timeline..."></textarea></label>
+          <label>Details <textarea id="cMsg" name="message" rows="4" required placeholder="Tell us about your project, goals, or timeline..."></textarea></label>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary">Prepare Email</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
             <button type="button" class="btn btn-outline" id="copySummary">Copy Summary</button>
           </div>
-          <div class="form-note" id="formNote" role="status"></div>
+          <div class="form-note" id="formNote" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -387,6 +787,12 @@
   <footer>
     <div class="container foot-row">
       <div><span class="foot-brand">WARRING DIGITAL SOLUTIONS</span> &middot; Custom Web Design &amp; Practical Apps</div>
+      <div class="foot-links">
+        <a href="#about">About</a>
+        <a href="#services">What We Do</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
       <div>&copy; 2026 Warring Digital Solutions. All rights reserved.</div>
     </div>
   </footer>
@@ -395,6 +801,9 @@
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -407,6 +816,11 @@
       });
     });
 
+    const cName = document.getElementById('cName');
+    const cEmail = document.getElementById('cEmail');
+    const cType = document.getElementById('cType');
+    const cMsg = document.getElementById('cMsg');
+
     function buildSummary() {
       return `Name: ${cName.value.trim()}
 Email: ${cEmail.value.trim()}
@@ -414,20 +828,77 @@ Type: ${cType.value}
 
 ${cMsg.value.trim()}`;
     }
+
     const contactForm = document.getElementById('contactForm');
     const formNote = document.getElementById('formNote');
-    contactForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const subject = encodeURIComponent(`Project Inquiry: ${cType.value} — Warring Digital Solutions`);
-      const body = encodeURIComponent(buildSummary());
-      window.location.href = `mailto:warringdigitalsolutions@gmail.com?subject=${subject}&body=${body}`;
-      formNote.textContent = 'Opening your email app with the inquiry summary.';
+    const submitBtn = document.getElementById('submitBtn');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+    if (new URLSearchParams(window.location.search).get('project') === 'showrunner') {
+      cType.value = 'Showrunner Licensing';
+    }
+
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('warringdigitalsolutions@gmail.com');
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 2000);
+      } catch {
+        copyEmailBtn.textContent = 'Copy failed';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 2000);
+      }
     });
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (contactForm.querySelector('input[name="_honey"]').value) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formNote.className = 'form-note';
+      formNote.textContent = 'Sending your message...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/warringdigitalsolutions@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: cName.value.trim(),
+            email: cEmail.value.trim(),
+            project_type: cType.value,
+            message: cMsg.value.trim(),
+            _subject: `Project Inquiry: ${cType.value} — Warring Digital Solutions`,
+            _replyto: cEmail.value.trim(),
+            _template: 'table'
+          })
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          formNote.className = 'form-note success';
+          formNote.textContent = "Message sent! Thanks for reaching out—we'll get back to you soon.";
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch {
+        formNote.className = 'form-note error';
+        formNote.textContent = 'Could not send right now. Please click Copy Email and send directly to warringdigitalsolutions@gmail.com.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+
     document.getElementById('copySummary').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildSummary());
+        formNote.className = 'form-note';
         formNote.textContent = 'Summary copied to clipboard.';
       } catch {
+        formNote.className = 'form-note error';
         formNote.textContent = 'Copy unavailable in this browser—please highlight and copy manually.';
       }
     });
