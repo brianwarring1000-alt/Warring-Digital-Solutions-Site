@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SproutSpark — Homeschool &amp; Early Learning Studio | Warring Digital Solutions</title>
+  <meta name="description" content="Ad-free, offline-ready homeschool and early learning studio for ages 4-7. Add unlimited custom lessons for free with the built-in CSV/JSON upload tool.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF9EE;
+      --bg-pattern: #FFF0D1;
+      --surface: #FFFFFF;
+      --ink: #2B2D42;
+      --ink-soft: #5C6178;
+      --border: #EFE5D3;
+      --navy: #0B1120;
+      --accent: #2563EB;
+      --sun: #FFB703;
+      --sun-dark: #D99500;
+      --coral: #FF6B6B;
+      --mint: #2EC4B6;
+      --mint-dark: #1F9D91;
+      --sky: #4EA8DE;
+      --sky-dark: #2D86BD;
+      --berry: #9B5DE5;
+      --leaf: #52B788;
+      --shadow: 0 7px 0 rgba(43, 45, 66, 0.08);
+      --f-body: "Nunito", "Inter", system-ui, -apple-system, sans-serif;
+      --f-play: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--f-body);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--bg-pattern) 2px, transparent 2px),
+        radial-gradient(var(--bg-pattern) 2px, var(--bg) 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 100% - 36px); margin: 0 auto; }
+
+    /* Top Site Header */
+    .site-bar {
+      background: #0B1120; color: #E2E8F0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 0;
+    }
+    .site-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .back-link { font-size: 13.5px; font-weight: 600; color: #CBD5E1; }
+    .back-link:hover { color: #FFFFFF; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 999px; font-family: var(--f-play); font-size: 14px; font-weight: 600;
+      border: 2px solid var(--border); background: #fff; color: var(--ink); cursor: pointer;
+      box-shadow: 0 4px 0 rgba(43, 45, 66, 0.08); transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: #2563EB; border-color: #1D4ED8; color: #fff; box-shadow: 0 4px 0 #1E40AF; }
+    .btn-sun { background: var(--sun); border-color: var(--sun-dark); color: #2B2D42; box-shadow: 0 4px 0 var(--sun-dark); }
+    .btn-mint { background: var(--mint); border-color: var(--mint-dark); color: #fff; box-shadow: 0 4px 0 var(--mint-dark); }
+    .btn-sky { background: var(--sky); border-color: var(--sky-dark); color: #fff; box-shadow: 0 4px 0 var(--sky-dark); }
+    .btn-berry { background: var(--berry); border-color: #7B3EC4; color: #fff; box-shadow: 0 4px 0 #7B3EC4; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+
+    /* Intro Hero */
+    .page-hero { padding: 42px 0 28px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #047857; background: #ECFDF5; border: 2px solid #A7F3D0;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-family: var(--f-play); margin: 0 auto 12px; max-width: 780px;
+      font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; color: var(--ink);
+    }
+    .page-hero p { margin: 0 auto 22px; max-width: 660px; font-size: 16px; color: var(--ink-soft); }
+    .free-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FEF3C7; color: #92400E; border: 2px solid #FDE68A;
+      padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800; margin-bottom: 18px;
+    }
+
+    /* Realistic App Frame */
+    .app-frame {
+      background: var(--bg);
+      border: 3px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(43, 45, 66, 0.14);
+      margin-bottom: 48px;
+    }
+    .app-topbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 3px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .app-brand { display: flex; align-items: center; gap: 11px; }
+    .app-logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #FFB703, #FF6B6B);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 4px 0 #D97706;
+    }
+    .app-title { font-family: var(--f-play); font-size: 19px; font-weight: 700; line-height: 1.1; }
+    .app-sub { font-size: 11.5px; color: var(--ink-soft); font-weight: 700; }
+
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 8px 15px; border-radius: 999px; border: 2px solid var(--border);
+      background: #fff; font-family: var(--f-play); font-size: 13.5px; font-weight: 600; color: var(--ink);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .nav-pill.active { background: var(--sun); border-color: var(--sun-dark); box-shadow: 0 3px 0 var(--sun-dark); }
+
+    .stat-row { display: flex; align-items: center; gap: 8px; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-family: var(--f-play); font-size: 13.5px; font-weight: 700;
+      background: #FEF3C7; color: #92400E; border: 2px solid #FDE68A;
+    }
+    .stat-pill.streak { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+
+    .app-body { padding: 24px; }
+    .app-view { display: none; }
+    .app-view.active { display: block; }
+
+    /* Inner App Hero Banner */
+    .inner-hero {
+      background: linear-gradient(135deg, #4EA8DE 0%, #2EC4B6 100%);
+      color: #fff; border-radius: 22px; padding: 24px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 8px 0 rgba(45, 134, 189, 0.28); margin-bottom: 20px;
+    }
+    .inner-hero h2 { font-family: var(--f-play); margin: 0 0 6px; font-size: 25px; }
+    .inner-hero p { margin: 0; font-size: 14.5px; opacity: 0.95; max-width: 520px; }
+
+    /* Scope Bar */
+    .scope-bar {
+      background: #fff; border: 2px solid var(--border); border-radius: 18px;
+      padding: 14px 18px; margin-bottom: 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 13px; border-radius: 999px; border: 2px solid var(--border);
+      background: #FFFDF8; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); cursor: pointer;
+    }
+    .chip.active { background: var(--sky); border-color: var(--sky-dark); color: #fff; }
+
+    /* Topic Cards Grid */
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .topic-card {
+      background: #fff; border: 3px solid var(--border); border-radius: 22px;
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .topic-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .topic-badge {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff;
+    }
+    .topic-age { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #F1F5F9; color: var(--ink-soft); }
+    .topic-card h3 { font-family: var(--f-play); margin: 0 0 6px; font-size: 18px; }
+    .topic-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+    .prog-track { height: 9px; border-radius: 999px; background: #F1F5F9; overflow: hidden; margin-bottom: 14px; }
+    .prog-fill { height: 100%; border-radius: 999px; }
+
+    /* Interactive Lesson Stage */
+    .lesson-panel {
+      background: #fff; border: 3px solid var(--border); border-radius: 22px;
+      padding: 24px; box-shadow: var(--shadow); margin-top: 20px;
+    }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .choice-btn {
+      padding: 16px 12px; border-radius: 16px; border: 3px solid var(--border); background: #FFFDF8;
+      font-family: var(--f-play); font-size: 18px; font-weight: 600; color: var(--ink); cursor: pointer;
+      box-shadow: 0 4px 0 rgba(43,45,66,0.06);
+    }
+    .choice-btn:hover { border-color: var(--sky); }
+    .choice-btn.correct { border-color: #10B981; background: #ECFDF5; color: #065F46; }
+    .choice-btn.wrong { border-color: #EF4444; background: #FEF2F2; color: #991B1B; }
+
+    /* Grown-Up Studio */
+    .studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; }
+    .panel { background: #fff; border: 3px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+    .panel h3 { font-family: var(--f-play); margin: 0 0 8px; font-size: 19px; }
+    .dropzone {
+      border: 3px dashed #CBD5E1; border-radius: 16px; padding: 20px; text-align: center;
+      background: #FFFDF8; margin: 14px 0;
+    }
+    .code-sample {
+      background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+      overflow-x: auto; white-space: pre; line-height: 1.5; margin-top: 10px;
+    }
+
+    /* Feature Strip & CTA */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px; }
+    .feat { background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .feat h3 { font-family: var(--f-play); margin: 0 0 6px; font-size: 18px; }
+    .feat p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+    .cta-box {
+      text-align: center; background: #fff; border: 3px solid var(--border);
+      border-radius: 24px; padding: 36px 24px; margin-bottom: 52px; box-shadow: var(--shadow);
+    }
+    footer { background: var(--navy); color: #CBD5E1; padding: 28px 0; font-size: 13px; text-align: center; }
+
+    @media (max-width: 860px) {
+      .topic-grid, .studio-grid, .features, .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-bar">
+    <div class="container site-bar-in">
+      <a href="./index.html" class="back-link">&larr; Back to Warring Digital Solutions</a>
+      <a href="./index.html?project=sproutspark#contact" class="btn btn-primary btn-sm">Request SproutSpark &rarr;</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Homeschool &amp; Early Learning &middot; Ages 4&ndash;7</span>
+      <h1>Calm, ad-free learning adventures kids love&mdash;with unlimited free lessons you control.</h1>
+      <p>SproutSpark is a self-contained offline learning studio for early readers and young learners. Start with built-in adventures, then keep adding your own custom homeschool lessons for free forever using the built-in CSV &amp; JSON upload tool.</p>
+      <div class="free-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Add Unlimited Custom Lessons for Free &mdash; No Subscription, Ever
+      </div>
+    </section>
+
+    <!-- REALISTIC SPROUTSPARK APP SHELL -->
+    <section class="app-frame" aria-label="SproutSpark interactive app preview">
+      <div class="app-topbar">
+        <div class="app-brand">
+          <div class="app-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          </div>
+          <div>
+            <div class="app-title">SproutSpark</div>
+            <div class="app-sub">Kids Learning Studio &bull; Ages 4&ndash;7 (Interactive Preview)</div>
+          </div>
+        </div>
+
+        <nav class="nav-pills">
+          <button class="nav-pill active" data-tab="topics" type="button">Topics</button>
+          <button class="nav-pill" data-tab="studio" type="button">Grown-Up Studio (Free Upload)</button>
+        </nav>
+
+        <div class="stat-row">
+          <div class="stat-pill">&#9733; <span id="starCount">5</span> Stars</div>
+          <div class="stat-pill streak">3-Day Streak</div>
+        </div>
+      </div>
+
+      <div class="app-body">
+        <!-- TAB 1: TOPICS & MINI-LESSON -->
+        <div class="app-view active" id="tab-topics">
+          <div class="inner-hero">
+            <div>
+              <h2>Ready to learn and play?</h2>
+              <p>Pick your child&rsquo;s age level below, explore bite-sized stories and quizzes, and earn stars&mdash;or open Grown-Up Studio to upload your own homeschool lessons for free.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-sun btn-sm" id="quickMixBtn" type="button">Try Sample Quiz</button>
+              <button class="btn btn-sm" data-jump-tab="studio" type="button">+ Upload Free Lessons</button>
+            </div>
+          </div>
+
+          <div class="scope-bar">
+            <strong style="font-size:13.5px;">Learning Level (Scope to Ability):</strong>
+            <div class="chip-group" id="ageChips">
+              <button class="chip active" data-age="all" type="button">All Ages (4&ndash;7)</button>
+              <button class="chip" data-age="4-5" type="button">Starter (4&ndash;5)</button>
+              <button class="chip" data-age="5-6" type="button">Explorer (5&ndash;6)</button>
+              <button class="chip" data-age="6-7" type="button">Reader (6&ndash;7)</button>
+            </div>
+          </div>
+
+          <div class="topic-grid" id="topicGrid">
+            <div class="topic-card" data-topic="phonics">
+              <div class="topic-top">
+                <div class="topic-badge" style="background:linear-gradient(135deg,#FFB703,#FB8500);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <span class="topic-age">Ages 4&ndash;6</span>
+              </div>
+              <h3>Phonics &amp; Sight Words</h3>
+              <p>Sound out letters, match beginning sounds, and practice early reading with gentle voice read-aloud.</p>
+              <div class="prog-track"><div class="prog-fill" style="width:65%;background:#FFB703;"></div></div>
+              <button class="btn btn-sun btn-sm" data-play="phonics" type="button">Play Sample Activity</button>
+            </div>
+
+            <div class="topic-card" data-topic="math">
+              <div class="topic-top">
+                <div class="topic-badge" style="background:linear-gradient(135deg,#4EA8DE,#2563EB);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+                </div>
+                <span class="topic-age">Ages 5&ndash;7</span>
+              </div>
+              <h3>Number Explorers</h3>
+              <p>Counting, visual addition, and number bonds designed for hands-on confidence without pressure.</p>
+              <div class="prog-track"><div class="prog-fill" style="width:45%;background:#4EA8DE;"></div></div>
+              <button class="btn btn-sky btn-sm" data-play="math" type="button">Play Sample Activity</button>
+            </div>
+
+            <div class="topic-card" data-topic="custom">
+              <div class="topic-top">
+                <div class="topic-badge" style="background:linear-gradient(135deg,#2EC4B6,#10B981);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <span class="topic-age" style="background:#ECFDF5;color:#047857;">Free Forever</span>
+              </div>
+              <h3>Your Own Lesson Packs</h3>
+              <p>Upload weekly spelling lists, science units, Bible verses, or history flashcards anytime via CSV/JSON.</p>
+              <div class="prog-track"><div class="prog-fill" style="width:100%;background:#2EC4B6;"></div></div>
+              <button class="btn btn-mint btn-sm" data-jump-tab="studio" type="button">Preview Free Upload Tool</button>
+            </div>
+          </div>
+
+          <!-- Interactive Activity Stage -->
+          <div class="lesson-panel" id="lessonStage"></div>
+        </div>
+
+        <!-- TAB 2: GROWN-UP STUDIO -->
+        <div class="app-view" id="tab-studio">
+          <div class="studio-grid">
+            <div class="panel">
+              <h3>Upload Unlimited Lessons for Free (CSV or JSON)</h3>
+              <p style="color:var(--ink-soft);font-size:14px;margin:0 0 10px;">
+                Unlike subscription apps that lock new content behind monthly fees, SproutSpark lets you <strong>create and upload as many custom lesson packs as you want for free</strong>. Imported topics appear instantly on the Topics screen and stay saved locally on your device.
+              </p>
+              <div class="dropzone">
+                <div style="font-family:var(--f-play);font-size:16px;font-weight:700;margin-bottom:4px;">Drop any .CSV or .JSON lesson file here</div>
+                <div style="font-size:13px;color:var(--ink-soft);margin-bottom:12px;">Try the demo button below to see a custom Dinosaur pack load live!</div>
+                <button class="btn btn-mint btn-sm" id="demoImportBtn" type="button">Load Sample Dinosaur Pack (Demo)</button>
+              </div>
+              <div id="importPreviewBox" style="font-size:13.5px;font-weight:700;color:#047857;min-height:22px;"></div>
+            </div>
+
+            <div class="panel">
+              <h3>Built-In Templates, AI Prompt &amp; Voice Controls</h3>
+              <p style="color:var(--ink-soft);font-size:14px;margin:0 0 12px;">
+                Don&rsquo;t want to format spreadsheets by hand? Copy the built-in <strong>AI Lesson Prompt</strong> to generate a brand-new age-scoped homeschool pack in seconds, or pick your child&rsquo;s preferred read-aloud voice and pace.
+              </p>
+              <strong style="font-size:13px;">Simple CSV Format Included:</strong>
+              <div class="code-sample">type,topic,title,front,back,hint
+lesson,Dinosaurs,Meet T-Rex,T-Rex had tiny arms and huge teeth!,T-Rex means Tyrant Lizard King!,Tap for a dino fact!
+card,Dinosaurs,,Which dino had three horns?,Triceratops,Tri means three!</div>
+              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-sm" data-jump-tab="topics" type="button">&larr; Back to Topics</button>
+                <a href="./index.html?project=sproutspark#contact" class="btn btn-primary btn-sm">Request Full SproutSpark &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <h3>Unlimited Free Lesson Uploads</h3>
+        <p>Keep expanding SproutSpark as your child grows&mdash;add unlimited custom homeschool units, spelling words, and flashcards for free via CSV or JSON.</p>
+      </div>
+      <div class="feat">
+        <h3>Read-Aloud &amp; Age-Scoped</h3>
+        <p>Built-in voice narration with adjustable speaking pace and automatic age-bracket filtering (Ages 4&ndash;5, 5&ndash;6, and 6&ndash;7).</p>
+      </div>
+      <div class="feat">
+        <h3>100% Private &amp; Offline</h3>
+        <p>No ads, no accounts, no monthly subscriptions. Runs directly in any modern browser on tablets, laptops, or desktops.</p>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2 style="font-family:var(--f-play);margin:0 0 8px;font-size:28px;">Bring SproutSpark to Your Homeschool</h2>
+      <p style="margin:0 auto 22px;max-width:560px;color:var(--ink-soft);">Get the complete standalone <strong>SproutSpark</strong> HTML studio&mdash;including starter topic packs, Star Jar &amp; Sticker Book rewards, voice settings, and the unlimited free CSV/JSON lesson uploader.</p>
+      <a href="./index.html?project=sproutspark#contact" class="btn btn-primary">Request SproutSpark &rarr;</a>
+      <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft);">Get in touch to request access or custom homeschool packs &middot; Built by Warring Digital Solutions</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Warring Digital Solutions &middot; Custom Web Design &amp; Practical Apps
+  </footer>
+
+  <script>
+    let stars = 5;
+    const starEl = document.getElementById('starCount');
+    const stage = document.getElementById('lessonStage');
+
+    function switchTab(name) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + name));
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    }
+    document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jumpTab)));
+
+    document.querySelectorAll('#ageChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#ageChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    const activities = {
+      phonics: {
+        kicker: 'Phonics & Sight Words · Sample Activity',
+        title: 'Which word starts with the "S" sound?',
+        desc: 'Tap Listen to hear the prompt read aloud, then pick the matching word to earn a star.',
+        speakText: 'Which word starts with the S sound? Sun, Cat, or Dog?',
+        choices: [
+          { label: 'Sun', ok: true },
+          { label: 'Cat', ok: false },
+          { label: 'Dog', ok: false }
+        ]
+      },
+      math: {
+        kicker: 'Number Explorers · Sample Activity',
+        title: '3 apples + 2 apples = ?',
+        desc: 'Count them together! Every right answer adds a star to the Star Jar.',
+        speakText: 'Three apples plus two apples equals how many apples?',
+        choices: [
+          { label: '4', ok: false },
+          { label: '5', ok: true },
+          { label: '6', ok: false }
+        ]
+      }
+    };
+
+    function renderActivity(key) {
+      const a = activities[key];
+      stage.innerHTML = `
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#D97706;">${a.kicker}</div>
+        <h3 style="font-family:var(--f-play);margin:6px 0 6px;font-size:24px;">${a.title}</h3>
+        <p style="margin:0;color:var(--ink-soft);font-size:14.5px;">${a.desc}</p>
+        <div class="choice-grid">
+          ${a.choices.map((c, i) => `<button class="choice-btn" data-idx="${i}" type="button">${c.label}</button>`).join('')}
+        </div>
+        <div id="actFb" style="min-height:22px;font-weight:800;font-size:14.5px;margin-bottom:10px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:2px solid var(--border);">
+          <button class="btn btn-sky btn-sm" id="listenBtn" type="button">Listen Read-Aloud</button>
+          <a href="./index.html?project=sproutspark#contact" class="btn btn-primary btn-sm">Request Full App &rarr;</a>
+        </div>
+      `;
+      document.getElementById('listenBtn').addEventListener('click', () => speak(a.speakText));
+      stage.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ok = a.choices[Number(btn.dataset.idx)].ok;
+          const fb = document.getElementById('actFb');
+          stage.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+          if (ok) {
+            btn.classList.add('correct');
+            stars += 1;
+            starEl.textContent = stars;
+            fb.style.color = '#047857';
+            fb.textContent = 'Awesome job! +1 Star added to your Star Jar.';
+            speak('Awesome job! You earned a star!');
+          } else {
+            btn.classList.add('wrong');
+            fb.style.color = '#B91C1C';
+            fb.textContent = 'Nice try! Tap another answer.';
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-play]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderActivity(btn.dataset.play);
+        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    document.getElementById('quickMixBtn').addEventListener('click', () => {
+      renderActivity('math');
+      stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('demoImportBtn').addEventListener('click', () => {
+      const box = document.getElementById('importPreviewBox');
+      box.textContent = 'Loaded "Dinosaurs" (1 lesson + 1 flashcard) — in the full app, this saves directly to your Topics library for free!';
+    });
+
+    renderActivity('phonics');
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
   <title>Warring Digital Solutions — Custom Web Design &amp; Practical Apps</title>
   <meta name="description" content="Warring Digital Solutions is an independent digital studio building custom websites, focused web apps, and practical offline-ready business tools without bloated software.">
   <meta name="theme-color" content="#0B1120">
+  <link rel="icon" type="image/png" href="./logo.png">
   <meta property="og:title" content="Warring Digital Solutions — Custom Web Design &amp; Practical Apps">
   <meta property="og:description" content="Fast custom websites and focused, practical apps built for small businesses, operators, and modern teams.">
   <meta property="og:type" content="website">
@@ -87,13 +88,18 @@
       height: 76px; gap: 20px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
-      color: #fff; display: grid; place-items: center;
-      font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: #FFFFFF; padding: 3px;
+      object-fit: contain;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
+    }
+    .foot-brand-wrap { display: inline-flex; align-items: center; gap: 10px; }
+    .foot-logo {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: #FFFFFF; padding: 2px; object-fit: contain;
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF; }
@@ -229,6 +235,7 @@
       background: rgba(16, 185, 129, 0.14); padding: 2px 8px; border-radius: 999px;
     }
     .hero-mini-status.blue { color: #38BDF8; background: rgba(56, 189, 248, 0.14); }
+    .hero-mini-status.amber { color: #FBBF24; background: rgba(251, 191, 36, 0.14); }
     .hero-mini-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
     .hero-mini-sub { font-size: 13.5px; color: #CBD5E1; line-height: 1.5; }
 
@@ -295,6 +302,7 @@
       border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
     }
     .badge.navy { background: #E2E8F0; color: var(--navy); }
+    .badge.green { background: #ECFDF5; color: #047857; }
     .product-meta { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
     .product-meta li { display: flex; align-items: flex-start; gap: 9px; }
     .product-meta li::before {
@@ -419,7 +427,7 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
-        <span class="brand-mark">WD</span>
+        <img src="./logo.png" alt="Warring Digital Solutions logo" class="brand-logo">
         <span class="brand-text">
           <span class="brand-name">WARRING DIGITAL SOLUTIONS</span>
           <span class="brand-tag">Custom Web Design &amp; Practical Apps</span>
@@ -484,6 +492,14 @@
             </div>
             <div class="hero-mini-title">Showrunner &rarr;</div>
             <div class="hero-mini-sub">Broadcast-style meeting presenter for HTML, PPTX, XLSX, DOCX, PDF &amp; images.</div>
+          </a>
+          <a href="./sproutspark.html" class="hero-mini">
+            <div class="hero-mini-head">
+              <span class="hero-mini-label">Homeschool &amp; Early Learning</span>
+              <span class="hero-mini-status amber">Interactive Demo</span>
+            </div>
+            <div class="hero-mini-title">SproutSpark &rarr;</div>
+            <div class="hero-mini-sub">Ad-free offline learning studio (ages 4–7) where you can upload unlimited custom lessons for free.</div>
           </a>
         </div>
       </div>
@@ -635,7 +651,7 @@
           <button class="filter-btn" data-filter="saas" type="button">Web Apps</button>
           <button class="filter-btn" data-filter="standalone" type="button">Standalone HTML</button>
         </div>
-        <div class="grid-2" id="productGrid">
+        <div class="grid-3" id="productGrid">
           <article class="card" data-category="saas">
             <span class="badge">Live Web App</span>
             <h3>The Invoice Choice</h3>
@@ -661,6 +677,20 @@
             </ul>
             <div class="product-acts">
               <a href="./showrunner.html" class="btn btn-primary btn-sm">Preview &amp; Request Showrunner &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="standalone">
+            <span class="badge green">Homeschool &amp; Early Learning</span>
+            <h3>SproutSpark</h3>
+            <p>An ad-free, offline-ready homeschool learning studio for ages 4–7 with guided adventures, flashcards, and unlimited free custom lesson uploads.</p>
+            <ul class="product-meta">
+              <li>Interactive lessons, quizzes, Star Jar rewards &amp; sticker book</li>
+              <li>Continue adding your own lessons for free via CSV/JSON upload &amp; AI prompt</li>
+              <li>Read-aloud voice controls, zero ads &amp; zero subscriptions</li>
+            </ul>
+            <div class="product-acts">
+              <a href="./sproutspark.html" class="btn btn-primary btn-sm">Preview &amp; Request SproutSpark &rarr;</a>
             </div>
           </article>
         </div>
@@ -770,6 +800,7 @@
               <option value="Website Redesign">Website Redesign</option>
               <option value="Practical App / Tool">Practical App / Tool</option>
               <option value="Showrunner Licensing">Showrunner Licensing</option>
+              <option value="SproutSpark (Homeschool &amp; Early Learning)">SproutSpark (Homeschool &amp; Early Learning)</option>
               <option value="Other">Other</option>
             </select>
           </label>
@@ -786,7 +817,10 @@
 
   <footer>
     <div class="container foot-row">
-      <div><span class="foot-brand">WARRING DIGITAL SOLUTIONS</span> &middot; Custom Web Design &amp; Practical Apps</div>
+      <div class="foot-brand-wrap">
+        <img src="./logo.png" alt="Warring Digital Solutions logo" class="foot-logo">
+        <span><span class="foot-brand">WARRING DIGITAL SOLUTIONS</span> &middot; Custom Web Design &amp; Practical Apps</span>
+      </div>
       <div class="foot-links">
         <a href="#about">About</a>
         <a href="#services">What We Do</a>
@@ -834,9 +868,18 @@ ${cMsg.value.trim()}`;
     const submitBtn = document.getElementById('submitBtn');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
 
-    if (new URLSearchParams(window.location.search).get('project') === 'showrunner') {
+    const projectParam = new URLSearchParams(window.location.search).get('project');
+    if (projectParam === 'showrunner') {
       cType.value = 'Showrunner Licensing';
+    } else if (projectParam === 'sproutspark') {
+      cType.value = 'SproutSpark (Homeschool & Early Learning)';
     }
+
+    document.querySelectorAll('[data-select-project]').forEach(el => {
+      el.addEventListener('click', () => {
+        cType.value = el.dataset.selectProject;
+      });
+    });
 
     copyEmailBtn.addEventListener('click', async () => {
       try {
