@@ -1,7 +1,11 @@
 {
-  "name": "warringdigitalsolutions",
+  "name": "warring-digital-solutions-site",
+  "main": "worker.js",
   "compatibility_date": "2026-12-26",
-  "pages_build_output_dir": ".",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
   "send_email": [
     {
       "name": "EMAIL",
