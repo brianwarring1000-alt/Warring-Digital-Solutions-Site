@@ -788,7 +788,7 @@
           </div>
         </div>
 
-        <form id="contactForm" action="https://formsubmit.co/warringdigitalsolutions@gmail.com" method="POST">
+        <form id="contactForm" action="/api/contact" method="POST">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-row">
             <label>Name <input type="text" id="cName" name="name" required placeholder="Your name"></label>
@@ -902,7 +902,7 @@ ${cMsg.value.trim()}`;
       formNote.textContent = 'Sending your message...';
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/warringdigitalsolutions@gmail.com', {
+        const res = await fetch('/api/contact', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -913,22 +913,20 @@ ${cMsg.value.trim()}`;
             email: cEmail.value.trim(),
             project_type: cType.value,
             message: cMsg.value.trim(),
-            _subject: `Project Inquiry: ${cType.value} — Warring Digital Solutions`,
-            _replyto: cEmail.value.trim(),
-            _template: 'table'
+            _honey: contactForm.querySelector('input[name="_honey"]').value
           })
         });
-        const data = await res.json();
-        if (res.ok && (data.success === 'true' || data.success === true)) {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
           formNote.className = 'form-note success';
           formNote.textContent = "Message sent! Thanks for reaching out—we'll get back to you soon.";
           contactForm.reset();
         } else {
           throw new Error(data.message || 'Submission failed');
         }
-      } catch {
+      } catch (err) {
         formNote.className = 'form-note error';
-        formNote.textContent = 'Could not send right now. Please click Copy Email and send directly to warringdigitalsolutions@gmail.com.';
+        formNote.textContent = err.message || 'Could not send right now. Please click Copy Email and send directly to warringdigitalsolutions@gmail.com.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Message';
