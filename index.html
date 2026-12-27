@@ -260,6 +260,17 @@
     .hero-mini-status.amber { color: #FBBF24; background: rgba(251, 191, 36, 0.14); }
     .hero-mini-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
     .hero-mini-sub { font-size: 13.5px; color: #CBD5E1; line-height: 1.5; }
+    .hero-card-more {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 14px; padding: 11px 16px; border-radius: 12px;
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.28);
+      color: #93C5FD; font-size: 13.5px; font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .hero-card-more:hover {
+      background: rgba(37, 99, 235, 0.24); border-color: rgba(96, 165, 250, 0.5); color: #FFFFFF;
+      transform: translateY(-1px);
+    }
 
     /* Sections */
     section { padding: 88px 0; }
@@ -600,22 +611,7 @@
             <div class="hero-mini-title">Event Logistics Coordinator &#8599;</div>
             <div class="hero-mini-sub">Multi-vendor schedules, touch-friendly venue floorplans, AI note parsing &amp; zero-login check-ins.</div>
           </a>
-          <a href="./showrunner.html" class="hero-mini">
-            <div class="hero-mini-head">
-              <span class="hero-mini-label">Standalone HTML App</span>
-              <span class="hero-mini-status blue">Interactive Demo</span>
-            </div>
-            <div class="hero-mini-title">Showrunner &rarr;</div>
-            <div class="hero-mini-sub">Broadcast-style meeting presenter for HTML, PPTX, XLSX, DOCX, PDF &amp; images.</div>
-          </a>
-          <a href="./sproutspark.html" class="hero-mini">
-            <div class="hero-mini-head">
-              <span class="hero-mini-label">Homeschool &amp; Early Learning</span>
-              <span class="hero-mini-status amber">Interactive Demo</span>
-            </div>
-            <div class="hero-mini-title">SproutSpark &rarr;</div>
-            <div class="hero-mini-sub">Ad-free offline learning studio (ages 4–7) where you can upload unlimited custom lessons for free.</div>
-          </a>
+          <a href="#products" class="hero-card-more">See More Builds &darr;</a>
         </div>
       </div>
     </section>
