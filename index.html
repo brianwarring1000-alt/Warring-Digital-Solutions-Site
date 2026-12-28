@@ -350,8 +350,39 @@
       pointer-events: none; transition: width 0.08s linear;
     }
 
+    /* Horizontal Product Carousel */
+    .products-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .products-toolbar .filters { margin-bottom: 0; }
+    .carousel-nav { display: inline-flex; align-items: center; gap: 8px; }
+    .carousel-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border-strong); background: #fff; color: var(--navy);
+      display: grid; place-items: center; font-size: 16px; font-weight: 700; cursor: pointer;
+      box-shadow: var(--shadow-sm); transition: all 0.16s ease;
+    }
+    .carousel-btn:hover:not(:disabled) { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .carousel-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .products-track {
+      display: flex; gap: 22px; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 4px 2px 16px;
+      scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .products-track::-webkit-scrollbar { height: 7px; }
+    .products-track::-webkit-scrollbar-track { background: transparent; }
+    .products-track::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    .products-track::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
     /* Clickable Visual Product Previews */
-    .prod-card { padding: 0; overflow: hidden; }
+    .prod-card {
+      padding: 0; overflow: hidden;
+      flex: 0 0 min(410px, 86vw);
+      scroll-snap-align: start;
+    }
     .prod-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
     .prod-shot {
       position: relative; display: block; height: 196px; overflow: hidden;
@@ -757,12 +788,18 @@
           <h2>Products built by Warring Digital Solutions.</h2>
           <p>Preview live demos directly or explore standalone tools built for everyday business operations.</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter products">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
-          <button class="filter-btn" data-filter="saas" type="button">Web Apps</button>
-          <button class="filter-btn" data-filter="standalone" type="button">Standalone HTML</button>
+        <div class="products-toolbar">
+          <div class="filters" role="group" aria-label="Filter products">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="saas" type="button">Web Apps</button>
+            <button class="filter-btn" data-filter="standalone" type="button">Standalone HTML</button>
+          </div>
+          <div class="carousel-nav" aria-label="Scroll products">
+            <button class="carousel-btn" id="prodPrev" type="button" aria-label="Scroll left">&larr;</button>
+            <button class="carousel-btn" id="prodNext" type="button" aria-label="Scroll right">&rarr;</button>
+          </div>
         </div>
-        <div class="grid-2" id="productGrid">
+        <div class="products-track" id="productGrid">
           <article class="card prod-card" data-category="saas">
             <a href="https://the-invoice-choice-saas.netlify.app/" target="_blank" rel="noopener" class="prod-shot shot-invoice" aria-label="Launch The Invoice Choice">
               <div class="prod-shot-inner">
@@ -1069,8 +1106,28 @@
         document.querySelectorAll('#productGrid article').forEach(card => {
           card.style.display = (f === 'all' || card.dataset.category === f) ? 'flex' : 'none';
         });
+        productGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(updateCarouselBtns, 200);
       });
     });
+
+    const productGrid = document.getElementById('productGrid');
+    const prodPrev = document.getElementById('prodPrev');
+    const prodNext = document.getElementById('prodNext');
+    function updateCarouselBtns() {
+      const maxScroll = productGrid.scrollWidth - productGrid.clientWidth;
+      prodPrev.disabled = productGrid.scrollLeft <= 4;
+      prodNext.disabled = maxScroll <= 4 || productGrid.scrollLeft >= maxScroll - 4;
+    }
+    prodPrev.addEventListener('click', () => {
+      productGrid.scrollBy({ left: -432, behavior: 'smooth' });
+    });
+    prodNext.addEventListener('click', () => {
+      productGrid.scrollBy({ left: 432, behavior: 'smooth' });
+    });
+    productGrid.addEventListener('scroll', updateCarouselBtns, { passive: true });
+    window.addEventListener('resize', updateCarouselBtns);
+    updateCarouselBtns();
 
     const cName = document.getElementById('cName');
     const cEmail = document.getElementById('cEmail');
