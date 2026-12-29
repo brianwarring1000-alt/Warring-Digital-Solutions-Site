@@ -1,0 +1,44 @@
+# Warring Digital Solutions
+
+> Independent digital studio building custom websites, focused web applications, and practical offline-ready HTML tools for small businesses, event coordinators, homeschool families, and independent operators nationwide.
+
+- Website: https://warringdigitalsolutions.com/
+- Contact: warringdigitalsolutions@gmail.com
+- Service Area: Remote nationwide (United States)
+
+## What We Build
+- **Custom Business Websites & Landing Pages:** Fast, mobile-first, SEO-ready sites deployed on low-cost or $0/mo static hosting with custom `.com` domains and HTTPS.
+- **Focused Web Apps & SaaS Tools:** Quoting, invoicing, event coordination, dashboards, and workflow utilities built around real operations.
+- **Offline Single-File HTML Applications:** Self-contained browser apps that run locally with zero server fees, zero logins, and full user ownership.
+- **Spreadsheet-to-App Upgrades & Website Redesigns:** Replacing fragile spreadsheets and outdated sites with clean, fast interactive tools.
+
+## Products & Live Demos
+
+- **The Invoice Choice** (Live Web App / SaaS) — https://the-invoice-choice-saas.netlify.app/
+  - What it does: Creates client-ready PDF quotes, converts quotes to invoices in 1 tap, and recalls repeat clients and custom line-item prices.
+  - Who it's for: Boutique makers, bakers, event stylists, installers, and custom service businesses.
+  - Pricing: Free to start (2 quotes & 1 invoice); $5/month Pro.
+
+- **Event Logistics Coordinator** (Live Web App / SaaS) — https://events.warringdigitalsolutions.com
+  - What it does: Coordinates multi-vendor schedules, touch-friendly interactive venue floorplans, AI note parsing, and zero-login vendor check-in links in real time.
+  - Who it's for: Event coordinators, venue managers, and local event planners.
+
+- **Showrunner** (Standalone HTML Tool — Interactive Preview) — https://warringdigitalsolutions.com/showrunner.html
+  - What it does: Broadcast-style meeting presenter that merges HTML decks, ZIP/folder decks, PPTX, XLSX, DOCX, CSV, PDF, and images into one seamless running order with live on-stage editing and native file export.
+  - Who it's for: Presenters, operations teams, and meeting facilitators who need offline reliability.
+
+- **SproutSpark** (Homeschool & Early Learning Studio — Interactive Preview) — https://warringdigitalsolutions.com/sproutspark.html
+  - What it does: Ad-free, offline-ready homeschool learning studio for ages 4–7 with interactive lessons, quizzes, Star Jar rewards, read-aloud voice controls, and unlimited free custom lesson uploads via CSV/JSON and AI prompt templates.
+  - Who it's for: Homeschool families, parents, and early-elementary educators.
+
+- **5/3/1 IronForge** (Strength & Fitness Planner — Interactive Preview) — https://warringdigitalsolutions.com/ironforge-531.html
+  - What it does: Complete 5/3/1 strength training planner and live gym log with automatic barbell plate math, smart gym-equipment substitutions, AMRAP PR tracking, and printable workout sheets.
+  - Who it's for: Lifters and strength coaches running 5/3/1 training cycles offline.
+
+- **Ranger Prep Ops** (Free Download — Standalone HTML) — https://warringdigitalsolutions.com/ranger-prep-ops.html
+  - What it does: Complete 10-week Ranger School training execution and tracking system with operational schedules, tactical timers, personalized run pace & RPE engine, heart-rate zones, 32-exercise library, and field journal.
+  - Pricing: Free standalone HTML download; runs 100% offline.
+
+## Pricing & Working With Us
+- Custom websites and custom apps are quoted at a clear, fixed scope before work begins—no bloated agency retainers.
+- To request a quote or license a standalone app, use the Get In Touch form at https://warringdigitalsolutions.com/#contact or email warringdigitalsolutions@gmail.com.

@@ -29,25 +29,151 @@
   <meta name="twitter:description" content="Custom web design and practical, no-bloat apps built for small businesses, makers, and everyday workflows.">
   <meta name="twitter:image" content="https://warringdigitalsolutions.com/og-preview.png">
 
-  <!-- Structured Data (JSON-LD) -->
+  <!-- Structured Data (JSON-LD: Organization, Software Catalog & FAQ) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Warring Digital Solutions",
-    "url": "https://warringdigitalsolutions.com/",
-    "email": "warringdigitalsolutions@gmail.com",
-    "logo": "https://warringdigitalsolutions.com/logo.png",
-    "image": "https://warringdigitalsolutions.com/og-preview.png",
-    "description": "Custom web design and practical, no-bloat apps built for small businesses, makers, and everyday workflows.",
-    "areaServed": "US",
-    "serviceType": [
-      "Custom Web Design",
-      "Web Applications",
-      "Focused Business Tools",
-      "Offline HTML Applications",
-      "Workflow Automation",
-      "Website Redesign"
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://warringdigitalsolutions.com/#organization",
+        "name": "Warring Digital Solutions",
+        "url": "https://warringdigitalsolutions.com/",
+        "email": "warringdigitalsolutions@gmail.com",
+        "logo": "https://warringdigitalsolutions.com/logo.png",
+        "image": "https://warringdigitalsolutions.com/og-preview.png",
+        "description": "Independent digital studio building custom websites, focused web applications, and practical offline-ready HTML tools for small businesses, event coordinators, homeschool families, and operators nationwide.",
+        "areaServed": "US",
+        "knowsAbout": [
+          "Custom Web Design",
+          "Small Business Websites",
+          "Web Applications",
+          "Standalone Offline HTML Tools",
+          "Event Logistics Software",
+          "Quoting and Invoicing Software",
+          "Homeschool Learning Software"
+        ],
+        "serviceType": [
+          "Custom Web Design",
+          "Web Applications",
+          "Focused Business Tools",
+          "Offline HTML Applications",
+          "Workflow Automation",
+          "Website Redesign"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "The Invoice Choice",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://the-invoice-choice-saas.netlify.app/",
+        "description": "Upscale PDF quotes, 1-tap invoice conversion, and smart repeat-client recall for boutique makers, bakers, event stylists, installers, and custom service businesses.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" },
+        "offers": [
+          { "@type": "Offer", "name": "Free Starter", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Monthly", "price": "5", "priceCurrency": "USD" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Event Logistics Coordinator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://events.warringdigitalsolutions.com",
+        "description": "Coordinate multi-vendor schedules, touch-friendly venue floorplans, AI note parsing, and zero-login vendor check-in links in real time.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Showrunner",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Offline HTML / Web Browser)",
+        "url": "https://warringdigitalsolutions.com/showrunner.html",
+        "description": "Broadcast-style standalone HTML meeting presenter that merges HTML decks, PPTX, XLSX, DOCX, CSV, PDF, and images into one seamless running order with live editing.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SproutSpark",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (Offline HTML / Web Browser)",
+        "url": "https://warringdigitalsolutions.com/sproutspark.html",
+        "description": "Ad-free, offline-ready homeschool and early learning studio for ages 4 to 7 with interactive lessons, read-aloud voice controls, Star Jar rewards, and unlimited free CSV/JSON lesson uploads.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "5/3/1 IronForge",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any (Offline HTML / Web Browser)",
+        "url": "https://warringdigitalsolutions.com/ironforge-531.html",
+        "description": "Complete 5/3/1 strength training planner and live gym log with automatic plate math, smart equipment substitutions, AMRAP PR tracking, and printable workout sheets.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ranger Prep Ops",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any (Offline HTML / Web Browser)",
+        "url": "https://warringdigitalsolutions.com/ranger-prep-ops.html",
+        "description": "Free downloadable 10-week Ranger School training execution and tracking system with operational schedules, tactical timers, pace/RPE engine, HR zones, and 32-exercise library.",
+        "creator": { "@id": "https://warringdigitalsolutions.com/#organization" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What kind of websites and apps do you build?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We design fast, mobile-first business websites and landing pages, as well as focused web apps and standalone browser tools like quoting sheets, event logistics coordinators, meeting presenters, homeschool studios, and fitness trackers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who are Warring Digital Solutions tools built for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our sites and tools are built for small business owners, makers, event coordinators, homeschool families, coaches, and independent operators who want fast, practical software without bloated monthly agency retainers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a custom website or app cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Custom websites and tools are quoted at a clear, fixed scope before any work begins. Our ready-made products include free downloads like Ranger Prep Ops, free-to-start web apps like The Invoice Choice ($5/mo Pro), and one-time licensing for standalone HTML apps like Showrunner, SproutSpark, and 5/3/1 IronForge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do standalone HTML apps like Showrunner work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You receive a self-contained HTML file that opens directly in any modern browser—no installation, no monthly server fees, and your documents stay local on your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you connect my website to my own custom .com domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Static sites we build deploy cleanly to Cloudflare, GitHub Pages, or Netlify and connect directly to your custom domain with automatic HTTPS and minimal or zero hosting costs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with clients anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes—we work remotely with small businesses, independent operators, and teams nationwide. Everything from scoping to live previews is handled smoothly online."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -1072,7 +1198,15 @@
         <div class="faq">
           <details open>
             <summary>What kind of websites and apps do you build? <span class="faq-plus">+</span></summary>
-            <p>We design fast, mobile-first business websites and landing pages, as well as focused web apps and standalone browser tools like quoting sheets, presenters, trackers, and workflow utilities.</p>
+            <p>We design fast, mobile-first business websites and landing pages, as well as focused web apps and standalone browser tools like quoting sheets, event logistics coordinators, meeting presenters, homeschool studios, and fitness trackers.</p>
+          </details>
+          <details>
+            <summary>Who are Warring Digital Solutions tools built for? <span class="faq-plus">+</span></summary>
+            <p>Our sites and tools are built for small business owners, makers, event coordinators, homeschool families, coaches, and independent operators who want fast, practical software without bloated monthly agency retainers.</p>
+          </details>
+          <details>
+            <summary>How much does a custom website or app cost? <span class="faq-plus">+</span></summary>
+            <p>Custom websites and tools are quoted at a clear, fixed scope before any work begins. Our ready-made products include free downloads like <strong>Ranger Prep Ops</strong>, free-to-start web apps like <strong>The Invoice Choice</strong> ($5/mo Pro), and one-time licensing for standalone HTML apps like <strong>Showrunner</strong>, <strong>SproutSpark</strong>, and <strong>5/3/1 IronForge</strong>.</p>
           </details>
           <details>
             <summary>How do standalone HTML apps like Showrunner work? <span class="faq-plus">+</span></summary>
@@ -1080,7 +1214,7 @@
           </details>
           <details>
             <summary>Can you connect my website to my own custom .com domain? <span class="faq-plus">+</span></summary>
-            <p>Yes. Static sites we build deploy cleanly to GitHub Pages, Netlify, or Cloudflare Pages and connect directly to your custom domain with automatic HTTPS and minimal or zero hosting costs.</p>
+            <p>Yes. Static sites we build deploy cleanly to Cloudflare, GitHub Pages, or Netlify and connect directly to your custom domain with automatic HTTPS and minimal or zero hosting costs.</p>
           </details>
           <details>
             <summary>Do you work with clients anywhere? <span class="faq-plus">+</span></summary>
