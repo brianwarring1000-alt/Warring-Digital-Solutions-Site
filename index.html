@@ -367,7 +367,6 @@
     .carousel-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .products-track {
       display: flex; gap: 22px; overflow-x: auto;
-      scroll-snap-type: x mandatory; scroll-behavior: smooth;
       padding: 4px 2px 16px;
       scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent;
       -webkit-overflow-scrolling: touch;
@@ -381,7 +380,6 @@
     .prod-card {
       padding: 0; overflow: hidden;
       flex: 0 0 min(410px, 86vw);
-      scroll-snap-align: start;
     }
     .prod-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
     .prod-shot {
@@ -1174,36 +1172,115 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
+    const productGrid = document.getElementById('productGrid');
+    const prodPrev = document.getElementById('prodPrev');
+    const prodNext = document.getElementById('prodNext');
+    const originalCards = Array.from(productGrid.querySelectorAll('article'));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let isLooping = false;
+    let loopHalfWidth = 0;
+    let isHovered = false;
+    let pauseUntil = 0;
+    let activeFilter = 'all';
+
+    function measureLoop() {
+      const firstClone = productGrid.querySelector('[data-clone="1"]');
+      if (firstClone) {
+        loopHalfWidth = firstClone.offsetLeft - productGrid.firstElementChild.offsetLeft;
+      } else {
+        loopHalfWidth = 0;
+      }
+      const canScroll = productGrid.scrollWidth - productGrid.clientWidth > 8;
+      prodPrev.disabled = !canScroll;
+      prodNext.disabled = !canScroll;
+    }
+
+    function rebuildCarousel(filter) {
+      activeFilter = filter;
+      productGrid.innerHTML = '';
+      const visible = originalCards.filter(c => filter === 'all' || c.dataset.category === filter);
+      visible.forEach(c => {
+        c.style.display = 'flex';
+        c.classList.add('in-view');
+        productGrid.appendChild(c);
+      });
+
+      const needsLoop = visible.length >= 3 || productGrid.scrollWidth > productGrid.clientWidth + 8;
+      isLooping = needsLoop;
+      if (needsLoop) {
+        visible.forEach(c => {
+          const clone = c.cloneNode(true);
+          clone.setAttribute('data-clone', '1');
+          clone.setAttribute('aria-hidden', 'true');
+          clone.classList.add('in-view');
+          productGrid.appendChild(clone);
+        });
+      }
+      productGrid.scrollLeft = 0;
+      requestAnimationFrame(measureLoop);
+    }
+
+    function wrapScrollIfNeeded() {
+      if (!isLooping || loopHalfWidth <= 0) return;
+      if (productGrid.scrollLeft >= loopHalfWidth) {
+        productGrid.scrollLeft -= loopHalfWidth;
+      } else if (productGrid.scrollLeft < 0) {
+        productGrid.scrollLeft += loopHalfWidth;
+      }
+    }
+
+    function nudgeCarousel(delta) {
+      pauseUntil = performance.now() + 2600;
+      if (isLooping && loopHalfWidth > 0) {
+        if (delta < 0 && productGrid.scrollLeft + delta < 0) {
+          productGrid.scrollLeft += loopHalfWidth;
+        } else if (delta > 0 && productGrid.scrollLeft + delta >= loopHalfWidth) {
+          productGrid.scrollLeft -= loopHalfWidth;
+        }
+      }
+      productGrid.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('#productGrid article').forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.category === f) ? 'flex' : 'none';
-        });
-        productGrid.scrollTo({ left: 0, behavior: 'smooth' });
-        setTimeout(updateCarouselBtns, 200);
+        rebuildCarousel(btn.dataset.filter);
       });
     });
 
-    const productGrid = document.getElementById('productGrid');
-    const prodPrev = document.getElementById('prodPrev');
-    const prodNext = document.getElementById('prodNext');
-    function updateCarouselBtns() {
-      const maxScroll = productGrid.scrollWidth - productGrid.clientWidth;
-      prodPrev.disabled = productGrid.scrollLeft <= 4;
-      prodNext.disabled = maxScroll <= 4 || productGrid.scrollLeft >= maxScroll - 4;
+    prodPrev.addEventListener('click', () => nudgeCarousel(-432));
+    prodNext.addEventListener('click', () => nudgeCarousel(432));
+
+    productGrid.addEventListener('mouseenter', () => { isHovered = true; });
+    productGrid.addEventListener('mouseleave', () => { isHovered = false; });
+    productGrid.addEventListener('focusin', () => { isHovered = true; });
+    productGrid.addEventListener('focusout', () => { isHovered = false; });
+    productGrid.addEventListener('touchstart', () => { pauseUntil = performance.now() + 3500; }, { passive: true });
+    productGrid.addEventListener('wheel', () => { pauseUntil = performance.now() + 2200; }, { passive: true });
+    productGrid.addEventListener('scroll', wrapScrollIfNeeded, { passive: true });
+    window.addEventListener('resize', () => rebuildCarousel(activeFilter));
+
+    rebuildCarousel('all');
+
+    let lastTick = performance.now();
+    let subPixel = 0;
+    function tickCarousel(now) {
+      const dt = Math.min((now - lastTick) / 1000, 0.05);
+      lastTick = now;
+      if (isLooping && loopHalfWidth > 0 && !isHovered && now > pauseUntil && !prefersReducedMotion) {
+        subPixel += 28 * dt; // Calm ~28px/sec rotation
+        if (subPixel >= 1) {
+          const step = Math.floor(subPixel);
+          subPixel -= step;
+          productGrid.scrollLeft += step;
+          wrapScrollIfNeeded();
+        }
+      }
+      requestAnimationFrame(tickCarousel);
     }
-    prodPrev.addEventListener('click', () => {
-      productGrid.scrollBy({ left: -432, behavior: 'smooth' });
-    });
-    prodNext.addEventListener('click', () => {
-      productGrid.scrollBy({ left: 432, behavior: 'smooth' });
-    });
-    productGrid.addEventListener('scroll', updateCarouselBtns, { passive: true });
-    window.addEventListener('resize', updateCarouselBtns);
-    updateCarouselBtns();
+    requestAnimationFrame(tickCarousel);
 
     const cName = document.getElementById('cName');
     const cEmail = document.getElementById('cEmail');
