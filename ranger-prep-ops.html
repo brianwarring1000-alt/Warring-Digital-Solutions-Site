@@ -1,0 +1,3633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" id="meta-theme-color" content="#0d1117">
+<title>Ranger Prep Ops — 10-Week Training Execution &amp; Tracking System</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #151b23;
+    --bg-card: #1b232e;
+    --bg-input: #0f141b;
+    --bg-hover: #232d3b;
+    --border: #2a3442;
+    --border-strong: #3e4c60;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #eab308;
+    --accent-hover: #facc15;
+    --accent-bg: rgba(234, 179, 8, 0.13);
+    --accent-text: #0f1216;
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.14);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --warn: #f97316;
+    --warn-bg: rgba(249, 115, 22, 0.14);
+    --info: #38bdf8;
+    --info-bg: rgba(56, 189, 248, 0.13);
+    --purple: #a78bfa;
+    --purple-bg: rgba(167, 139, 250, 0.14);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --tap: 42px;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f1f4f8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f8fafc;
+    --bg-hover: #eef2f6;
+    --border: #d5dce6;
+    --border-strong: #94a3b8;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --accent: #ca8a04;
+    --accent-hover: #a16207;
+    --accent-bg: rgba(202, 138, 4, 0.12);
+    --accent-text: #ffffff;
+    --success: #16a34a;
+    --success-bg: rgba(22, 163, 74, 0.11);
+    --danger: #dc2626;
+    --danger-bg: rgba(220, 38, 38, 0.1);
+    --warn: #ea580c;
+    --warn-bg: rgba(234, 88, 12, 0.11);
+    --info: #0284c7;
+    --info-bg: rgba(2, 132, 199, 0.11);
+    --purple: #7c3aed;
+    --purple-bg: rgba(124, 58, 237, 0.1);
+    --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--info); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Layout */
+  .app-shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 16px 96px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    max-width: 1220px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-tab {
+    background: var(--accent); color: var(--accent-text);
+    font-weight: 800; font-size: 11px; letter-spacing: 0.12em;
+    padding: 4px 8px; border-radius: 5px; text-transform: uppercase;
+  }
+  .brand-title {
+    font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+  }
+  .brand-sub {
+    font-size: 11px; color: var(--text-muted); display: block; line-height: 1.1;
+  }
+
+  .topbar-controls {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .ctrl-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-input); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px;
+  }
+  .ctrl-pill label { color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ctrl-pill select {
+    background: transparent; border: none; color: var(--text);
+    font-weight: 700; font-size: 12px; outline: none; cursor: pointer;
+  }
+  .ctrl-pill select option { background: var(--bg-card); color: var(--text); }
+
+  /* Nav Tabs */
+  .nav-bar {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner {
+    max-width: 1220px; margin: 0 auto;
+    padding: 0 16px;
+    display: flex; gap: 4px;
+  }
+  .nav-btn {
+    background: transparent; border: none; border-bottom: 3px solid transparent;
+    color: var(--text-muted); font-weight: 600; font-size: 13px;
+    padding: 12px 14px; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color .15s, border-color .15s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .nav-badge {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+  }
+  .nav-btn.active .nav-badge { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 36px; padding: 7px 13px;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text);
+    font-size: 13px; font-weight: 600;
+    transition: background .15s, border-color .15s, transform .05s;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-success {
+    background: var(--success); color: #052e16; border-color: var(--success);
+  }
+  .btn-success:hover { filter: brightness(1.08); }
+  .btn-danger {
+    background: var(--danger-bg); color: var(--danger); border-color: rgba(239,68,68,.35);
+  }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+  .btn-info {
+    background: var(--info-bg); color: var(--info); border-color: rgba(56,189,248,.35);
+  }
+  .btn-sm { min-height: 30px; padding: 4px 9px; font-size: 12px; }
+  .btn-icon { width: 36px; height: 36px; padding: 0; }
+
+  /* Cards & Sections */
+  .view-panel { display: none; padding-top: 18px; }
+  .view-panel.active { display: block; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-flat {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* Week Strip */
+  .week-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+  }
+  .week-chip {
+    flex: 0 0 auto;
+    min-width: 78px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    text-align: center;
+    transition: all .15s;
+  }
+  .week-chip:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+  .week-chip.active {
+    border-color: var(--accent); background: var(--accent-bg);
+  }
+  .week-chip .wk-num { font-weight: 800; font-size: 13px; display: block; }
+  .week-chip .wk-prog { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+  .week-chip.complete .wk-prog { color: var(--success); font-weight: 700; }
+
+  /* Progress Bar */
+  .progress-wrap {
+    height: 8px; background: var(--bg-input); border-radius: 99px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%; background: var(--success); transition: width .25s ease;
+  }
+
+  /* Tags & Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+  }
+  .badge-ready { background: var(--bg-input); color: var(--text-muted); border: 1px solid var(--border); }
+  .badge-progress { background: var(--info-bg); color: var(--info); border: 1px solid rgba(56,189,248,.3); }
+  .badge-done { background: var(--success-bg); color: var(--success); border: 1px solid rgba(34,197,94,.35); }
+  .badge-alibi { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(249,115,22,.35); }
+  .badge-pace { background: var(--info-bg); color: var(--info); border: 1px solid rgba(56,189,248,.3); text-transform: none; font-family: var(--font-mono); }
+  .badge-opt { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(167,139,250,.3); }
+  .badge-cat { background: var(--accent-bg); color: var(--accent); border: 1px solid rgba(234,179,8,.3); }
+
+  /* Session Cards */
+  .session-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .session-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color .15s, transform .1s;
+    position: relative;
+  }
+  .session-card:hover { border-color: var(--border-strong); }
+  .session-card.is-done { border-color: rgba(34,197,94,.45); }
+  .session-card.is-alibi { border-color: rgba(249,115,22,.5); }
+  .session-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .session-num { font-size: 16px; font-weight: 800; }
+  .session-preview {
+    font-size: 12.5px; color: var(--text-muted);
+    white-space: pre-line;
+    max-height: 210px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 11px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .session-preview::-webkit-scrollbar { width: 6px; }
+  .session-preview::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+  .preview-sec {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-top: 8px; margin-bottom: 2px;
+  }
+  .preview-sec:first-child { margin-top: 0; }
+  .preview-sec.opt { color: var(--purple); }
+  .session-meta {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .session-actions {
+    margin-top: auto;
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    padding-top: 6px; border-top: 1px solid var(--border);
+  }
+  .day-select {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+    padding: 4px 6px; font-size: 11px; color: var(--text-muted); font-weight: 600;
+  }
+
+  /* Alibi Day Banner */
+  .alibi-card {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-elev));
+    border: 1px dashed var(--warn);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .alibi-card.cleared { border-color: var(--success); border-style: solid; }
+
+  /* Execution View */
+  .exec-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .block-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+  .block-title-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .block-label {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .block-text {
+    font-size: 14px; white-space: pre-line; line-height: 1.6;
+  }
+
+  /* Round Checkboxes */
+  .rounds-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center;
+  }
+  .round-btn {
+    min-width: 40px; height: 38px; padding: 0 10px;
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-input); color: var(--text-muted);
+    font-family: var(--font-mono); font-weight: 700; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all .12s;
+  }
+  .round-btn:hover { border-color: var(--accent); color: var(--text); }
+  .round-btn.checked {
+    background: var(--success); border-color: var(--success); color: #052e16;
+  }
+
+  /* Exercise Inline Link */
+  .ex-link {
+    display: inline;
+    color: var(--accent);
+    border-bottom: 1px dashed rgba(234, 179, 8, 0.55);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 1px;
+  }
+  .ex-link:hover {
+    background: var(--accent-bg);
+    border-radius: 3px;
+  }
+
+  /* Pace Injection Strip */
+  .pace-strip {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    background: var(--info-bg); border: 1px solid rgba(56,189,248,.3);
+  }
+  .pace-item { font-size: 12.5px; }
+  .pace-item strong { color: var(--info); font-family: var(--font-mono); }
+
+  /* Inline Logger */
+  .log-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .field label {
+    display: block; font-size: 11px; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+    border-radius: 7px; padding: 8px 10px; font-size: 13px; color: var(--text);
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--accent);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-elev); font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.active-tier td { background: var(--accent-bg); }
+  tr.active-tier td:first-child { font-weight: 800; color: var(--accent); }
+
+  /* Matrix */
+  .matrix-grid {
+    display: grid; grid-template-columns: 76px repeat(5, 1fr) 72px; gap: 6px;
+    align-items: center;
+  }
+  .matrix-cell {
+    height: 38px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--bg-input);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; font-family: var(--font-mono);
+    cursor: pointer; position: relative; transition: transform .1s, border-color .15s;
+  }
+  .matrix-cell:hover { border-color: var(--accent); transform: scale(1.03); }
+  .matrix-cell.done { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .matrix-cell.alibi { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+  .matrix-cell.prog { background: var(--info-bg); border-color: var(--info); color: var(--info); }
+  .opt-dot {
+    position: absolute; top: 4px; right: 4px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--purple);
+  }
+
+  /* KPI Cards */
+  .kpi {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px;
+  }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+  .kpi-val { font-size: 26px; font-weight: 800; font-family: var(--font-mono); margin: 4px 0 2px; }
+  .kpi-sub { font-size: 12px; color: var(--text-dim); }
+
+  /* Floating Tactical Timer */
+  .timer-dock {
+    position: fixed; bottom: 14px; right: 14px; z-index: 60;
+    background: var(--bg-elev); border: 2px solid var(--accent);
+    border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    display: none; align-items: center; gap: 12px;
+    max-width: calc(100vw - 28px);
+  }
+  .timer-dock.visible { display: flex; }
+  .timer-clock {
+    font-family: var(--font-mono); font-size: 24px; font-weight: 800;
+    min-width: 82px; text-align: center;
+  }
+  .timer-big {
+    font-family: var(--font-mono); font-size: 56px; font-weight: 800;
+    text-align: center; letter-spacing: 0.04em; margin: 12px 0;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(0, 0, 0, 0.68);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-card); border: 1px solid var(--border-strong);
+    border-radius: 14px; max-width: 560px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--bg-elev); border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: all .2s;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Print Field Card */
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .topbar, .nav-bar, .app-shell, .timer-dock, .modal-backdrop, .toast { display: none !important; }
+    .print-only { display: block !important; padding: 12px; font-family: Arial, sans-serif; color: #000; }
+    .print-card { border: 1.5px solid #000; border-radius: 6px; padding: 10px; margin-bottom: 10px; page-break-inside: avoid; }
+    .print-card h3 { margin: 0 0 6px; font-size: 14px; border-bottom: 1px solid #999; padding-bottom: 3px; }
+    .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; white-space: pre-line; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-tab">RANGER OPS</span>
+      <div>
+        <div class="brand-title">10-Week Training Execution System</div>
+        <span class="brand-sub">High-OPTEMPO Operational Fitness Tracker</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="ctrl-pill">
+        <label for="pace-tier-select">4-Mi Benchmark</label>
+        <select id="pace-tier-select">
+          <option value="36">36 Min (9:00/mi)</option>
+          <option value="32">32 Min (8:00/mi)</option>
+          <option value="28">28 Min (7:00/mi)</option>
+          <option value="26">26 Min (6:30/mi)</option>
+        </select>
+      </div>
+      <button class="btn btn-sm" id="btn-doctrine" title="Read Program Doctrine">Doctrine</button>
+      <button class="btn btn-sm" id="btn-print-week" title="Print Weekly Field Card">Print Card</button>
+      <button class="btn btn-icon" id="btn-theme" title="Toggle Dark/Light Mode">☀</button>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-tab="ops">Ops Board <span class="nav-badge" id="nav-wk-badge">W1</span></button>
+    <button class="nav-btn" data-tab="execute">Execute Session <span class="nav-badge" id="nav-exec-badge">W1·S1</span></button>
+    <button class="nav-btn" data-tab="journal">Journal &amp; Log <span class="nav-badge" id="nav-journal-badge">0</span></button>
+    <button class="nav-btn" data-tab="timers">Tactical Timers</button>
+    <button class="nav-btn" data-tab="pacing">Pace &amp; RPE Engine</button>
+    <button class="nav-btn" data-tab="profile">Personal Info &amp; HR Zones</button>
+    <button class="nav-btn" data-tab="exercises">Exercise Library <span class="nav-badge">32</span></button>
+    <button class="nav-btn" data-tab="dashboard">Readiness &amp; Exports</button>
+  </div>
+</nav>
+
+<main class="app-shell">
+
+  <!-- TAB 1: OPS BOARD -->
+  <section class="view-panel active" id="tab-ops">
+    <div class="week-strip" id="week-strip"></div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0; font-size:20px;" id="ops-week-title">Week 1 — Operational Schedule</h2>
+          <div style="font-size:12.5px; color:var(--text-muted);" id="ops-week-sub">Complete Sessions 1–5 in any order around field/OPTEMPO. Route misses to Saturday Alibi Day.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="badge badge-done" id="ops-core-count">0 / 5 Core</span>
+          <span class="badge badge-opt" id="ops-opt-count">0 Optional</span>
+          <span class="badge badge-pace" id="ops-pace-pill">Z2: —</span>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="ops-week-bar" style="width:0%"></div></div>
+    </div>
+
+    <!-- Flexible Sessions 1-5 Grid -->
+    <div class="session-grid" id="ops-session-grid"></div>
+
+    <!-- Session 6: Saturday Alibi Day -->
+    <div class="alibi-card" id="alibi-panel"></div>
+  </section>
+
+  <!-- TAB 2: EXECUTE SESSION -->
+  <section class="view-panel" id="tab-execute">
+    <div id="exec-container"></div>
+  </section>
+
+  <!-- TAB 2B: TRAINING JOURNAL & PROGRESS LOG -->
+  <section class="view-panel" id="tab-journal">
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:18px;">New Journal / Field Note</h2>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Log recovery days, field ops constraints, gear/ruck adjustments, body checks, or general training reflections.</p>
+        <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="j-date">
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select id="j-tag">
+              <option value="General">General</option>
+              <option value="Field Ops / OPTEMPO">Field Ops / OPTEMPO</option>
+              <option value="Recovery / Mobility">Recovery / Mobility</option>
+              <option value="Body / Injury Check">Body / Injury Check</option>
+              <option value="Ruck / Gear Note">Ruck / Gear Note</option>
+              <option value="Nutrition / Weight">Nutrition / Weight</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Readiness</label>
+            <select id="j-readiness">
+              <option value="Green">Green (High)</option>
+              <option value="Amber">Amber (Moderate)</option>
+              <option value="Red">Red (Fatigued)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Bodyweight (lbs, opt)</label>
+            <input type="number" step="0.5" id="j-bw" placeholder="e.g. 185">
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Title / Headline</label>
+          <input type="text" id="j-title" placeholder="e.g. Post-ruck foot check &amp; sleep note">
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Journal Entry</label>
+          <textarea id="j-body" rows="4" placeholder="Write your training notes, lessons learned, or recovery observations..."></textarea>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" id="btn-save-journal">Save Journal Entry</button>
+          <button class="btn btn-sm" id="btn-export-journal-csv">Export Journal (CSV)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:18px;">Saved Progress &amp; Journal Feed</h2>
+            <div style="font-size:12px; color:var(--text-muted);">All saved workout logs and standalone journal notes, newest first.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="j-search" placeholder="Search notes, lifts, weeks..." style="flex:1; min-width:160px; background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:13px;">
+          <select id="j-filter" style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:13px;">
+            <option value="all">All Entries</option>
+            <option value="session">Session Logs Only</option>
+            <option value="note">Standalone Notes Only</option>
+            <option value="fatigue">Amber / Red Readiness</option>
+          </select>
+        </div>
+        <div id="journal-feed" style="display:grid; gap:10px; max-height:620px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TACTICAL TIMERS -->
+  <section class="view-panel" id="tab-timers">
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0; font-size:18px;">Tactical Workout Timer</h2>
+          <label style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="timer-sound" checked> Audio Beeps
+          </label>
+        </div>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn btn-sm btn-primary" data-tmode="countdown">Rest / Countdown</button>
+          <button class="btn btn-sm" data-tmode="emom">EMOM</button>
+          <button class="btn btn-sm" data-tmode="interval">Interval (Work/Rest)</button>
+          <button class="btn btn-sm" data-tmode="stopwatch">Stopwatch</button>
+        </div>
+
+        <div id="timer-config-area" style="margin-bottom:12px;"></div>
+
+        <div class="card-flat" style="text-align:center;">
+          <div id="timer-status-label" style="font-size:12px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);">READY</div>
+          <div class="timer-big" id="timer-main-display">01:00</div>
+          <div id="timer-round-display" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Round 1 / 1</div>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-timer-start">Start</button>
+            <button class="btn" id="btn-timer-pause">Pause</button>
+            <button class="btn btn-danger" id="btn-timer-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">Program Quick-Launch Presets</h3>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">One-tap timers calibrated directly to sessions in this 10-week plan:</p>
+        <div style="display:grid; gap:8px;" id="timer-presets-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PACE & RPE ENGINE -->
+  <section class="view-panel" id="tab-pacing">
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0; font-size:18px;">Personalized Run Pace Matrix</h2>
+          <div style="font-size:12.5px; color:var(--text-muted);">Your selected 4-mile benchmark is highlighted and automatically injected into all running sessions.</div>
+        </div>
+        <div class="badge badge-cat" id="pacing-active-label">Active: 32 Min 4-Mile</div>
+      </div>
+      <div class="table-wrap" id="pace-table-wrap"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 10px; font-size:16px;">Run Zone Explanations</h3>
+      <div class="grid-3" id="run-zones-grid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">RPE Weight Ramp Calculator</h3>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Builds round-by-round load jumps to hit <strong>RPE 6–7 (Moderately Hard)</strong> by your final 1–2 working rounds.</p>
+        <div class="log-row" style="border-top:none; padding-top:0; margin-top:0;">
+          <div class="field">
+            <label>Lift Movement</label>
+            <select id="rpe-lift-select">
+              <option value="Back Squat" data-type="lower">Back Squat (Lower)</option>
+              <option value="Front Squat" data-type="lower">Front Squat (Lower)</option>
+              <option value="Box Squat" data-type="lower">Box Squat (Lower)</option>
+              <option value="Overhead Squat" data-type="lower">Overhead Squat (Lower)</option>
+              <option value="Romanian Deadlift" data-type="lower">Romanian Deadlift (Lower)</option>
+              <option value="Squat Clean" data-type="lower">Squat Clean (Olympic)</option>
+              <option value="Power/Hang Clean" data-type="lower">Power / Hang Clean (Olympic)</option>
+              <option value="Craig Special" data-type="lower">Craig Special (Olympic)</option>
+              <option value="Bench Press" data-type="upper">Bench Press (Upper)</option>
+              <option value="Military Press" data-type="upper">Military Press (Upper)</option>
+              <option value="Push Press" data-type="upper">Push Press (Upper)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Total Rounds</label>
+            <select id="rpe-rounds">
+              <option value="6">6 Rounds</option>
+              <option value="8" selected>8 Rounds</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Warm-up Start (lbs)</label>
+            <input type="number" id="rpe-start-wt" value="45" step="5" min="15">
+          </div>
+          <div class="field">
+            <label>Target RPE 6–7 Load (lbs)</label>
+            <input type="number" id="rpe-target-wt" value="135" step="5" min="25">
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-primary btn-sm" id="btn-calc-rpe">Generate Ramp</button>
+          <button class="btn btn-sm" id="btn-save-lift-base">Save as Personal Working Weight</button>
+        </div>
+        <div id="rpe-ramp-output" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">Lifting RPE Reference Chart</h3>
+        <div class="table-wrap" id="rpe-ref-table"></div>
+        <div class="card-flat" style="margin-top:12px; font-size:12.5px; color:var(--text-muted);">
+          <strong style="color:var(--text);">Progression Protocol:</strong> Start with the bar or light weight (RPE 3–4). Add <strong>+10–20 lbs</strong> on upper body lifts or <strong>+20–40 lbs</strong> on lower body lifts each round. Reach <strong>RPE 6–7</strong> (2–3 reps in reserve) by your last 1–2 rounds and hold that working weight for remaining work sets.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PERSONAL INFO & HR ZONES -->
+  <section class="view-panel" id="tab-profile">
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:18px;">Soldier Profile &amp; Schedule</h2>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Personalizes your field cards, calendar dates, and operational tracking.</p>
+        <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+          <div class="field">
+            <label>Name / Callsign</label>
+            <input type="text" id="prof-name" placeholder="e.g. CPT Smith">
+          </div>
+          <div class="field">
+            <label>Unit / Platoon</label>
+            <input type="text" id="prof-unit" placeholder="e.g. A Co, 1-506 IN">
+          </div>
+          <div class="field">
+            <label>Week 1 Start Date (Monday)</label>
+            <input type="date" id="prof-start-date">
+          </div>
+          <div class="field">
+            <label>Target Ranger Class / Goal Date</label>
+            <input type="date" id="prof-goal-date">
+          </div>
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--text-muted);">
+          Setting a Week 1 Monday start date automatically stamps calendar dates onto your suggested Mon–Fri training days across all 10 weeks.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:18px;">Heart Rate Profile</h2>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Enter your Resting HR and Max HR to auto-calculate personalized HR zones, or type custom bpm ranges directly in the table below.</p>
+        <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+          <div class="field">
+            <label>Age</label>
+            <input type="number" id="prof-age" min="17" max="75" value="28">
+          </div>
+          <div class="field">
+            <label>Resting HR (bpm)</label>
+            <input type="number" id="prof-rhr" min="35" max="110" value="55">
+          </div>
+          <div class="field">
+            <label>Max HR (bpm)</label>
+            <input type="number" id="prof-mhr" min="140" max="225" value="192">
+          </div>
+          <div class="field">
+            <label>Formula</label>
+            <select id="prof-hr-method">
+              <option value="karvonen">Karvonen (HR Reserve)</option>
+              <option value="percent">% of Max HR</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-calc-hr-zones">Auto-Calculate HR Zones</button>
+          <button class="btn btn-sm" id="btn-est-mhr">Estimate Max HR from Age (220 − Age)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0; font-size:18px;">Editable Training Zones (HR &amp; Pace)</h2>
+          <div style="font-size:12.5px; color:var(--text-muted);">Edit any Heart Rate (bpm) range or Pace below. Changes update live across all 10 weeks, workout cards, and printable field cards.</div>
+        </div>
+        <button class="btn btn-sm" id="btn-reset-custom-paces">Reset Paces to 4-Mi Benchmark</button>
+      </div>
+      <div class="table-wrap" id="profile-zones-table"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: EXERCISE LIBRARY -->
+  <section class="view-panel" id="tab-exercises">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+        <div>
+          <h2 style="margin:0; font-size:18px;">Exercise Reference &amp; Video Library</h2>
+          <div style="font-size:12.5px; color:var(--text-muted);">All 32 movements from the program with execution cues and YouTube demonstrations.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="ex-search" placeholder="Search movement..." style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:7px 12px; font-size:13px; min-width:210px;">
+          <select id="ex-cat-filter" style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:13px;">
+            <option value="all">All Categories</option>
+            <option value="mobility">Mobility &amp; Stretch</option>
+            <option value="barbell">Barbell &amp; Olympic</option>
+            <option value="strength">Strength &amp; Core</option>
+            <option value="conditioning">Conditioning &amp; Speed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3" id="ex-library-grid"></div>
+  </section>
+
+  <!-- TAB 6: READINESS & EXPORTS -->
+  <section class="view-panel" id="tab-dashboard">
+    <div class="grid-4" style="margin-bottom:16px;" id="dash-kpis"></div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0; font-size:16px;">10-Week Operational Readiness Matrix</h3>
+          <div style="font-size:12px; color:var(--text-muted);">Click any cell to jump directly to that session. Purple dot = Optional Evening/Stacked session completed.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="badge badge-done">Done</span>
+          <span class="badge badge-progress">In Progress</span>
+          <span class="badge badge-alibi">Alibi</span>
+          <span class="badge badge-opt">• Optional</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;" id="dash-matrix"></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">Logged Lifts &amp; Working Weights</h3>
+        <div class="table-wrap" id="dash-lifts-table"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:16px;">Logged Runs &amp; Rucks</h3>
+        <div class="table-wrap" id="dash-cardio-table"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px; font-size:16px;">Data Backup, Exports &amp; Field Card</h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">All progress is saved automatically in your browser's local storage. Export backups anytime or generate a printable field card for the current week.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-primary" id="btn-export-json">Export JSON Backup</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON Backup
+          <input type="file" id="input-import-json" accept=".json" style="display:none;">
+        </label>
+        <button class="btn btn-info" id="btn-export-csv">Export Logs (CSV)</button>
+        <button class="btn" id="btn-dash-print">Print Active Week Field Card</button>
+        <button class="btn btn-danger" id="btn-reset-all" style="margin-left:auto;">Reset All Data</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top:32px; padding-top:16px; border-top:1px solid var(--border); text-align:center; font-size:12.5px; color:var(--text-dim);">
+    Built by <a href="https://warringdigitalsolutions.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:700;">Warring Digital Solutions</a>
+  </footer>
+
+</main>
+
+<!-- Floating Timer Dock -->
+<div class="timer-dock" id="timer-dock">
+  <div>
+    <div id="dock-label" style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--accent);">TIMER</div>
+    <div id="dock-round" style="font-size:11px; color:var(--text-muted);">R1/1</div>
+  </div>
+  <div class="timer-clock" id="dock-clock">01:00</div>
+  <div style="display:flex; gap:5px;">
+    <button class="btn btn-sm btn-primary" id="dock-toggle">Pause</button>
+    <button class="btn btn-sm" id="dock-open">Open</button>
+    <button class="btn btn-sm btn-danger" id="dock-close">✕</button>
+  </div>
+</div>
+
+<!-- Modal (Exercise Detail / Doctrine / RPE Helper) -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modal-title">Details</h3>
+      <button class="btn btn-sm" id="modal-close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Print Field Card Container -->
+<div class="print-only" id="print-area"></div>
+
+<script>
+/* ==========================================================================
+   1. COMPLETE PROGRAM DATA (FAITHFUL TO ALL 15 SHEETS)
+   ========================================================================== */
+
+const DOCTRINE_TEXT = `Program Explanation
+This program is organized into a 10-week operational cycle with integrated pacing, lifting RPE progression, and movement reference guidance.
+
+We operate on a high OPTEMPO and will frequently be in and out of the field. Because of this, you must take ownership of your training. If you want to be successful at Ranger School, you'll need to complete some of these sessions on your own time, including weekends when necessary.
+
+In a perfect week, where we are not in the field or tasked with anything before 0900, we should be able to complete all five training sessions without issue. If we have a late call, these sessions should be done in the morning on your own before work.
+
+Sessions can be done in any order during the week — there is no requirement to follow a strict Session 1 through 5 format. The intent is to complete all five sessions within the week, adjusting the order as needed around our schedule or weather.
+
+Every Saturday is reserved as an Alibi Day to make up any workouts you may have missed. Additionally, each day includes an optional evening/stacked session to either stack together or conduct a two-a-day. This extra session can also serve as your primary workout if you need to focus more on building your aerobic base.
+
+Success in this program depends on discipline, consistency, and initiative. The schedule is flexible enough to support our operational requirements, but you are responsible for putting in the work.`;
+
+const PACE_TIERS = {
+  "36": {
+    label: "36 Minute 4-Mile",
+    zones: {
+      Z1: { pace: "10:15–11:00 /mi", note: "Very relaxed, conversational jog." },
+      Z2: { pace: "9:30–10:15 /mi", note: "Comfortable but steady. Most long runs go here." },
+      Z3: { pace: "8:45–9:15 /mi", note: "“Comfortably hard,” sustainable for a few miles." },
+      Z4: { pace: "8:00–8:30 /mi", note: "Hard effort, just below all-out." },
+      Z5: { pace: "7:15–7:45 /mi (4:30–4:45 /km)", note: "Very hard, short intervals only." },
+      SPRINT400: { pace: "1:45–1:50 /400m (~7:00–7:20 /mi)", note: "Z4–Z5. Tough but repeatable with rest." },
+      STRIDES: { pace: "1:50–2:00 /400m (~7:20–8:00 /mi)", note: "Fast, smooth, relaxed — not a sprint." }
+    }
+  },
+  "32": {
+    label: "32 Minute 4-Mile",
+    zones: {
+      Z1: { pace: "9:00–9:45 /mi", note: "Very light jog, full conversation possible." },
+      Z2: { pace: "8:30–9:00 /mi", note: "Comfortable but steady, good for longer runs." },
+      Z3: { pace: "7:50–8:20 /mi", note: "“Comfortably hard,” can sustain for a few miles." },
+      Z4: { pace: "7:15–7:45 /mi", note: "Hard, controlled effort, near race intensity." },
+      Z5: { pace: "6:30–7:00 /mi", note: "Very hard, short intervals only." },
+      SPRINT400: { pace: "1:35–1:40 /400m (~6:20–6:40 /mi)", note: "Hard but repeatable with rest." },
+      STRIDES: { pace: "1:40–1:50 /400m (~6:40–7:20 /mi)", note: "Smooth, quick, relaxed — not a full sprint." }
+    }
+  },
+  "28": {
+    label: "28 Minute 4-Mile",
+    zones: {
+      Z1: { pace: "8:00–8:45 /mi", note: "Light jog, full conversation possible." },
+      Z2: { pace: "7:30–8:00 /mi", note: "Comfortable but steady, main zone for long runs." },
+      Z3: { pace: "6:50–7:20 /mi", note: "“Comfortably hard,” sustainable for a few miles." },
+      Z4: { pace: "6:20–6:45 /mi", note: "Hard, controlled effort, just below race pace." },
+      Z5: { pace: "5:45–6:15 /mi", note: "Very hard, short interval pace only." },
+      SPRINT400: { pace: "1:25–1:30 /400m (~5:40–6:00 /mi)", note: "Hard but repeatable with rest." },
+      STRIDES: { pace: "1:30–1:40 /400m (~6:00–6:40 /mi)", note: "Quick, smooth, relaxed — not all-out." }
+    }
+  },
+  "26": {
+    label: "26 Minute 4-Mile",
+    zones: {
+      Z1: { pace: "7:30–8:15 /mi", note: "Relaxed jog, full conversation pace." },
+      Z2: { pace: "7:00–7:30 /mi", note: "Comfortable but steady, bread-and-butter endurance work." },
+      Z3: { pace: "6:25–6:55 /mi", note: "“Comfortably hard,” sustainable for several miles." },
+      Z4: { pace: "5:55–6:20 /mi", note: "Hard, controlled effort, close to race pace." },
+      Z5: { pace: "5:20–5:50 /mi", note: "Very hard, short intervals only." },
+      SPRINT400: { pace: "1:20–1:25 /400m (~5:20–5:40 /mi)", note: "Hard but repeatable with rest." },
+      STRIDES: { pace: "1:25–1:35 /400m (~5:40–6:20 /mi)", note: "Fast, smooth, controlled — not a full sprint." }
+    }
+  }
+};
+
+const RUN_EXPLANATIONS = [
+  { key: "Z1", name: "Z1 (Recovery)", effort: "Very light, conversational.", purpose: "Active recovery, building aerobic base, promoting circulation.", feel: "You could easily chat the entire run without breathing hard." },
+  { key: "Z2", name: "Z2 / Easy", effort: "Comfortable, sustainable for long periods.", purpose: "Improves fat utilization, builds aerobic endurance.", feel: "Still conversational, but slightly more effort than Z1." },
+  { key: "Z3", name: "Z3 / Tempo", effort: "“Comfortably hard,” controlled but challenging.", purpose: "Raises lactate threshold, teaches steady effort.", feel: "Talking in full sentences gets harder." },
+  { key: "Z4", name: "Z4 / Threshold", effort: "Hard but controlled, just below all-out.", purpose: "Improves ability to sustain high intensity.", feel: "Speaking more than a few words is difficult." },
+  { key: "Z5", name: "Z5 / Anaerobic", effort: "Very hard, near maximum effort.", purpose: "Builds top-end speed, max aerobic capacity.", feel: "Breathing heavy, can only last for short bursts." },
+  { key: "SPRINT400", name: "400M Sprint", effort: "Z4–Z5 effort (90–100% effort).", purpose: "Speed endurance and anaerobic capacity.", feel: "Finish exhausted but able to repeat with rest. Think “just below mile race pace.”" },
+  { key: "STRIDES", name: "Strides", effort: "80–90% effort (fast but relaxed).", purpose: "Builds running mechanics and turnover speed.", feel: "Usually 30–60 seconds each with full recovery. Focus on smooth mechanics, not all-out speed." }
+];
+
+const RPE_CHART = [
+  { rpe: "RPE 1–3", label: "Very Easy", desc: "Warm-up weight, feels light, nowhere close to failure. 6+ reps left “in the tank.”" },
+  { rpe: "RPE 4–5", label: "Easy / Moderate", desc: "Still light, but you feel the weight. 4–5 reps left in the tank." },
+  { rpe: "RPE 6–7", label: "Moderately Hard", desc: "Working weight, challenging but controlled. 2–3 reps left in the tank." },
+  { rpe: "RPE 8–9", label: "Hard", desc: "Heavy set, near limit. 1–2 reps left in the tank." },
+  { rpe: "RPE 10", label: "Max Effort", desc: "All-out set, no reps left. Typically reserved for testing, not training." }
+];
+
+const EXERCISES = [
+  { id: "3rd-world-stretch", name: "3rd World Stretch", cat: "mobility", aliases: ["3rd world stretch"], desc: "A deep squat stretch where you sit at the bottom of a squat, elbows inside knees, pushing knees outward. Improves hip, ankle, and lower back mobility.", url: "https://www.youtube.com/watch?v=ChhpqtJvGds" },
+  { id: "bb-complex", name: "BB Complex", cat: "barbell", aliases: ["barbell complex", "bb complex"], desc: "A series of barbell lifts performed back-to-back without putting the bar down (e.g., deadlift → row → clean → press). Builds strength and conditioning.", url: "https://www.youtube.com/watch?v=0Y6RXNBf-Bw" },
+  { id: "box-squat", name: "Box Squat", cat: "barbell", aliases: ["box squat"], desc: "Squatting to a box or bench set at parallel or below. Trains squat depth, power, and posterior chain strength.", url: "https://www.youtube.com/watch?v=7iw2gLZKZ0w" },
+  { id: "burpee-pull-up", name: "Burpee to Pull Up", cat: "conditioning", aliases: ["burpee pull ups", "burpee to pull up"], desc: "Burpee finished with a jump into a pull-up on a bar. Combines conditioning with upper-body pulling strength.", url: "https://www.youtube.com/watch?v=qCldcUyNyPE" },
+  { id: "clapping-pushups", name: "Clapping Pushups", cat: "strength", aliases: ["clapping pushups"], desc: "Explosive push-up where hands leave the ground and clap before returning. Builds upper-body power and speed.", url: "https://www.youtube.com/watch?v=zmQ3D6BKyqE" },
+  { id: "craig-special", name: "Craig Special", cat: "barbell", aliases: ["craig special"], desc: "Defined as “Hang Squat Clean + front squat” (clean, stand up, squat again).", url: "https://www.youtube.com/watch?v=JpjG_knFZjI" },
+  { id: "curl-to-press", name: "Curl to Press", cat: "strength", aliases: ["curl to press", "kneeling curl to press"], desc: "Dumbbell or barbell curl immediately followed by an overhead press. Combines bicep and shoulder strength in one movement.", url: "https://www.youtube.com/watch?v=szIcP0eaxvE" },
+  { id: "goblet-squats", name: "Goblet Squats", cat: "strength", aliases: ["goblet squats", "gobleet squats"], desc: "Squat with a dumbbell or kettlebell held at the chest. Great for teaching form and building lower-body strength.", url: "https://www.youtube.com/watch?v=meJSJEG_sT0" },
+  { id: "hang-clean", name: "Hang Clean", cat: "barbell", aliases: ["hang clean", "hang cleans", "power/hang cleans"], desc: "Explosive barbell lift starting from the hang (above the knees). Trains hip power, speed, and coordination.", url: "https://www.youtube.com/watch?v=n6lRtVV7LYY" },
+  { id: "hip-flexor-stretch", name: "Hip Flexor Stretch", cat: "mobility", aliases: ["hip flexor stretch", "flexor stretch"], desc: "Lunge position stretch that targets the front of the hip. Relieves tightness from sitting or running.", url: "https://www.youtube.com/watch?v=hhGuESwWU4I" },
+  { id: "hug-mobility", name: "HUG Mobility Drill", cat: "mobility", aliases: ["hug (mobility drill)", "hug mobility drill"], desc: "Dynamic mobility warm-up: knee-to-chest pulls, figure-four stretches, and back/hamstring openers.", url: "https://www.youtube.com/watch?v=DSmtRry-saE" },
+  { id: "instep-stretch", name: "Instep Stretch", cat: "mobility", aliases: ["instep stretch"], desc: "Lunge variation where the elbow drops toward the instep of the front foot. Stretches hips, hamstrings, and groin.", url: "https://www.youtube.com/watch?v=D4KUBFQvMGY" },
+  { id: "jingle-jangle", name: "Jingle Jangle", cat: "conditioning", aliases: ["jingle jangle", "jingle jangles"], desc: "Short shuttle sprints between two cones. Builds change-of-direction speed and conditioning.", url: "https://www.youtube.com/watch?v=DnQugVc_SNU" },
+  { id: "kb-front-squats", name: "KB Front Squats", cat: "strength", aliases: ["kb front squat", "kb front squats"], desc: "Kettlebells held in the rack position while squatting. Strengthens quads, core, and posture.", url: "https://www.youtube.com/watch?v=yv1Nygxx7rk" },
+  { id: "low-back-complex", name: "Low Back Complex", cat: "strength", aliases: ["low back complex"], desc: "Series of controlled back extensions, holds, or raises. Strengthens the erectors and stabilizes the spine.", url: "https://www.youtube.com/watch?v=-Bfvs_XF6SU" },
+  { id: "military-press", name: "Military Press", cat: "barbell", aliases: ["military press"], desc: "Strict overhead press with a barbell, no leg drive. Strengthens shoulders, triceps, and upper chest.", url: "https://www.youtube.com/watch?v=cGnhixvC8uA" },
+  { id: "myrtl", name: "Myrtl Routine", cat: "mobility", aliases: ["myrtl routine", "myrtl warm up routine", "myrtl warm-up routine", "myrtl"], desc: "Hip mobility circuit of dynamic and static movements (leg swings, clamshells, donkey kicks). Improves hip strength and range of motion.", url: "https://www.youtube.com/watch?v=M-z75EBAieA" },
+  { id: "pigeon-stretch", name: "Pigeon Stretch", cat: "mobility", aliases: ["pigeon stretch"], desc: "Hip opener stretch: one leg bent in front, the other extended back. Targets glutes and hips.", url: "https://www.youtube.com/watch?v=op-eDU9eNqM" },
+  { id: "push-press", name: "Push Press", cat: "barbell", aliases: ["push press"], desc: "Overhead press assisted with a small knee/hip dip. Allows heavier loading and develops power.", url: "https://www.youtube.com/watch?v=HKx22sWywxc" },
+  { id: "romanian-deadlift", name: "Romanian Deadlift", cat: "barbell", aliases: ["romanian deadlift", "romanian deadlifts", "romanian dl"], desc: "Hip-hinge movement lowering the bar down the legs with a slight knee bend. Strengthens hamstrings and glutes.", url: "https://www.youtube.com/watch?v=hQgFixeXdZo" },
+  { id: "rope-climb", name: "Rope Climb", cat: "strength", aliases: ["rope climb"], desc: "Climbing a rope using arms and legs (J-hook or S-hook technique). Builds grip, back, and core strength.", url: "https://www.youtube.com/watch?v=nI4MijQJ_No" },
+  { id: "sandbag-get-ups", name: "Sandbag Get Ups", cat: "strength", aliases: ["sandbag get ups", "sangbag get ups"], desc: "Holding a sandbag on the chest or shoulder, lie down and then stand up repeatedly. Builds functional full-body strength and stability.", url: "https://www.youtube.com/watch?v=BA38hqDcPX0" },
+  { id: "shoulder-sweep", name: "Shoulder Sweep", cat: "mobility", aliases: ["shoulder sweep", "shoulder sweeps"], desc: "Dynamic stretch: sweep one arm across the chest while rotating torso. Improves shoulder mobility.", url: "https://www.youtube.com/watch?v=Jr277HYoiWA" },
+  { id: "side-bridge", name: "Side Bridge", cat: "strength", aliases: ["side bridge"], desc: "Static core hold on one forearm, body in a straight line. Builds oblique and lateral trunk strength.", url: "https://www.youtube.com/watch?v=4_Cxs_egDqk" },
+  { id: "squat-clean", name: "Squat Clean", cat: "barbell", aliases: ["squat clean", "squat cleans"], desc: "Explosive barbell lift pulling from the ground into a full squat catch. Builds total-body strength and power.", url: "https://www.youtube.com/watch?v=g9Y8QwctmhU" },
+  { id: "squat-jumps", name: "Squat Jumps", cat: "conditioning", aliases: ["squat jump", "squat jumps", "jump squat"], desc: "Bodyweight squat followed by an explosive jump. Improves lower-body power and conditioning.", url: "https://www.youtube.com/watch?v=BRfxI2Es2lE" },
+  { id: "standing-russian-twist", name: "Standing Russian Twist", cat: "strength", aliases: ["standing russian twist"], desc: "Standing core rotation with a plate or med ball. Strengthens obliques and rotational stability.", url: "https://www.youtube.com/watch?v=hnEcNMPA2bQ" },
+  { id: "strides", name: "Strides", cat: "conditioning", aliases: ["strides"], desc: "Controlled sprints at ~90% effort, 50–150m. Builds running mechanics and turnover speed.", url: "https://www.youtube.com/watch?v=1i2ZPpXtuOk" },
+  { id: "thrusters", name: "Thrusters", cat: "barbell", aliases: ["thrusters", "kb thrusters"], desc: "Front squat followed immediately by an overhead press. Full-body conditioning and strength movement.", url: "https://www.youtube.com/watch?v=XfIc4DUeapo" },
+  { id: "toe-touch-complex", name: "Toe Touch Complex", cat: "mobility", aliases: ["toe touch complex"], desc: "Mobility series: toe touches combined with walkouts, reaches, or rotations. Stretches hamstrings and lower back.", url: "https://www.youtube.com/watch?v=EKKpSDn4LOQ" },
+  { id: "turkish-get-up", name: "Turkish Get Up", cat: "strength", aliases: ["turkish get ups", "turkish get-ups", "turkish get up"], desc: "Full-body movement starting lying down with a kettlebell overhead, then standing up while keeping the weight locked out. Builds stability and strength.", url: "https://www.youtube.com/watch?v=-QEE1Q4iW-w" },
+  { id: "z-presses", name: "Z Presses", cat: "strength", aliases: ["seated z-presses", "db z-presses", "z - presses", "z presses"], desc: "Overhead press while seated on the floor with legs extended. Eliminates leg drive, forcing strict shoulder and core engagement.", url: "https://www.youtube.com/watch?v=0fHdnBH9Gdo" }
+];
+
+const PROGRAM_WEEKS = [
+  {
+    week: 1,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Routine",
+        training: ["45 Minute Run\nZ2 Effort\n\nAfter run 4x Strides"],
+        optional: "Recover"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "4 Rounds:\nBarbell Complex @65#\n6 pushups\n30 second instep stretch (15 seconds each side)",
+        training: [
+          "8 Rounds:\n3x Craig special\n30 seconds Hip Flexor Stretch",
+          "6 Rounds:\n5x Romanian deadlift\n3x Box jumps @ 24 inches+\n2x shoulder sweep",
+          "6 Rounds:\n8x military press\n4x pull ups\n30 second pigeon stretch"
+        ],
+        optional: "30-60 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute"
+      },
+      {
+        session: 3, focus: "Strength & Power",
+        warmup: "20x each arm Turkish Get ups 25# (break it up however you need to, this should be difficult)",
+        training: [
+          "8 Rounds:\n3x Back Squat (should be moderately heavy)\n30 second Instep Stretch",
+          "6 Rounds:\n5x Bench press (moderately heavy)\n10x push-ups\n1 minute rest",
+          "6 Rounds:\n4x Power/Hang Cleans\n4x Jingle Jangle"
+        ],
+        optional: "3 Mile Ruck\n35# Dry with FLC and uniform\n15:00> Pace"
+      },
+      {
+        session: 4, focus: "Strength & Power",
+        warmup: "4 rounds:\n8x Walking lunges holding 25# Overhead\n8x Situps\n5x Pull ups\n30 Second Instep Stretch",
+        training: [
+          "8 Rounds:\n3x Push Press\n2x Shoulder Sweep",
+          "6 Rounds:\n3x Squat Cleans\n5x jumping lunges (2 count exercise)\n30 second Hip Flexor Stretch",
+          "6 Rounds:\n4x walking lunge (2 count exercise) (25# ea)\n4x Pull ups\n1 minute Rest"
+        ],
+        optional: "30 Minute Run\nZ2 Effort\n\nAfter run 4x Strides"
+      },
+      {
+        session: 5, focus: "Strength & Conditioning",
+        warmup: "4 Rounds of 5 reps of ea exercise w/ empty bar:\nHang Cleans\nFront Squats\nPush press\nBack Squat\n1 minute rest",
+        training: [
+          "8 Rounds:\n3x \"The Exercise\"\n1 minute rest",
+          "6 Rounds:\n5x Box Squat\n3x Burpee Broad Jump\n1 minute Rest",
+          "6 Rounds:\n10x Curl to Press\n3 Pull ups\n30 Seconds Hip Flexor Stretch"
+        ],
+        optional: "30-60 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute"
+      }
+    ]
+  },
+  {
+    week: 2,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Routine",
+        training: ["45 Minute Run\nZ2 Effort\n\nAfter run 4x Strides"],
+        optional: "15 Reps to 1 Rep\nBack Squat 95#\nSit ups with 25# plate\nKB ground to overhead 35#"
+      },
+      {
+        session: 2, focus: "Metcon / Conditioning",
+        warmup: "30 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute",
+        training: ["10 reps to 1 rep (finish the entire round before moving down to 9 reps — think of this as a 10 round workout):\nBarbell Clean (65#), burpees\nPull ups\nDips\nSit ups"],
+        optional: "30 Minute run"
+      },
+      {
+        session: 3, focus: "Strength & Power",
+        warmup: "4 rounds:\nBarbell complex (65#)\n10 Pushups\n1 minute Instep stretch",
+        training: [
+          "8 Rounds:\n3x Overhead Squat\n3rd World Stretch (1 Minute)",
+          "6 Rounds:\n5x Romanian Deadlift\n5x Box jumps (24\"+)\n2x Shoulder Sweep",
+          "6 Rounds:\n8x Bench Press\n1x Rope climb (6 pullup alternative)\n1 minute hip flexor stretch"
+        ],
+        optional: "10 Round EMOM (every minute on the minute)\n65#\n3x Romanian DL\n3x Hang Clean\n3x Push Press\n3x Back Squat"
+      },
+      {
+        session: 4, focus: "Run / Aerobic",
+        warmup: "10 reps to 1 rep\nJump Squat\npush-up\nsit-up",
+        training: ["50 Minute run\nZ2 Effort\n3 Strides after run"],
+        optional: "8 Rounds:\n3x Front Squat\n3rd world Stretch (1 minute)\n\n6 Rounds:\n5x Military press\n1x Rope climb or 8 Pull ups\nFoam roll for 1 minute\n\n6 rounds:\n4x Power clean\n3x Burpee\nFoam roll for 1 minute"
+      },
+      {
+        session: 5, focus: "Ruck / Endurance",
+        warmup: "Myrtl Warm Up Routine",
+        training: ["60 Minute Ruck\n35# Dry with FLC and uniform\n15:00> Pace"],
+        optional: "Recover"
+      }
+    ]
+  },
+  {
+    week: 3,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm-up Routine",
+        training: ["50 Minute Z2 Recovery run\n4 Strides after run"],
+        optional: "30-60 Minute Elliptical Workout\n(Low Impact Session)"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "5 Rounds (5 reps every exercise):\nBurpees\nPull-ups\nGoblet Squats (44#)\nWeighted Sit-ups (44#)\n3rd world Stretch (1 minute)",
+        training: [
+          "8 Rounds:\n3x Push Press\n1 Minute Foam roll legs",
+          "6 Rounds:\n3x Power clean\n4x Jingle Jangle\n1 Minute Foam Roll Lower back",
+          "6 Rounds:\n8x KB Front Squat (25#)\n8x Seated Z-presses\n1 Minute HUG (mobility drill)"
+        ],
+        optional: "45 Minute Stationary Bike\n(Low Impact Session)\nKeep your HR between 125-150"
+      },
+      {
+        session: 3, focus: "Strength & Power",
+        warmup: "15x Turkish Get-ups 35# each arm",
+        training: [
+          "8 Rounds:\n3x Squat Clean\nFoam roll 1 minute",
+          "6 Rounds:\n5x Walking Lunge\n5x Jingle Jangles\n1 Minute Foam Roll Quads",
+          "6 Rounds:\n8x Kneeling curl to press\nRope Climb or 4 pull ups\n1 minute Foam roll lower back"
+        ],
+        optional: "4 Mile Ruck\n35# Dry with FLC and uniform\n15:00> Pace"
+      },
+      {
+        session: 4, focus: "Speed / Intervals",
+        warmup: "Myrtl Warm-up Routine",
+        training: [
+          "10 Minute Warm up run",
+          "8 Rounds:\n400M Sprint\n2 Minute rest",
+          "5-10 Minute cool down jog"
+        ],
+        optional: "Rest"
+      },
+      {
+        session: 5, focus: "Strength & Power",
+        warmup: "3 Rounds:\nBarbell complex 65#\n6 Push-ups\n1 minute Instep stretch",
+        training: [
+          "8 Rounds:\n2x Craig Special (use a moderate weight)\n1 minute Hip Flexor stretch",
+          "6 Rounds:\n5x Romanian Deadlifts\n5x Military Press\n1 Minute of Shoulder Sweeps",
+          "6 Rounds:\n5x KB front squats\n4x pull ups\n1 minute pigeon stretch"
+        ],
+        optional: "30 minute Z2 recovery run\nno strides"
+      }
+    ]
+  },
+  {
+    week: 4,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm up Routine",
+        training: ["7 Mile easy run\n4x Strides post run"],
+        optional: "10 Minutes straight:\nTurkish Get ups w/25 lbs\n\n5 rounds for time:\n10x thrusters @ 75#\n400M run\n8x pull-ups"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "3 rounds barbell complex & instep stretch 5 reps each @ 65 lbs",
+        training: [
+          "6 Rounds:\n3x Back Squat\n1 minute 3rd world stretch",
+          "6 Rounds:\n5x Bench Press\n5-10x push-ups\n1 minute Foam roll quads",
+          "6 Rounds:\n4x power clean\n4x jingle jangle\n1 minute foam roll lower back"
+        ],
+        optional: "5 Mile Ruck\n35# Dry with FLC and uniform\n15:00> Pace"
+      },
+      {
+        session: 3, focus: "Speed / Tempo",
+        warmup: "Myrtl Warm up Routine",
+        training: [
+          "10 Minute warm up jog",
+          "10 Rounds (20 total minutes):\n1 minute Tempo Pace\n1 minute easy pace",
+          "5-10 minute cool down jog"
+        ],
+        optional: "Rest"
+      },
+      {
+        session: 4, focus: "Strength & Conditioning",
+        warmup: "4 rounds:\n8x walking lunges (2-count)\n8x sit ups\n5x push-ups\n3x pull-ups\n1 minute instep stretch",
+        training: [
+          "8 Rounds:\n3x push press\n1 minute shoulder sweep",
+          "6 Rounds:\n3x Squat Clean\n5x jumping lunges (2 count)\n1 minute hip flexor stretch",
+          "6 Rounds:\n8x burpee Pull ups\n1 minute foam roll back"
+        ],
+        optional: "30-60 minute Elliptical workout"
+      },
+      {
+        session: 5, focus: "Metcon / Conditioning",
+        warmup: "10 reps to 1 rep\nSquat Jump\nPush-ups\nsit-ups",
+        training: [
+          "8 Rounds:\nFront squats 95#\nrun 200M\n3x Scotty Bop (2 count exercise w/ 25#)",
+          "3 Rounds:\n15/15/15 low back complex\n45/45 side bridge\n1 minute foam roll lower back"
+        ],
+        optional: "30 minute easy run"
+      }
+    ]
+  },
+  {
+    week: 5,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm up Routine",
+        training: ["70 Minute easy run\n(build in a 2 minute hard/easy stretch for 5 rounds)"],
+        optional: "Rest"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "4 Rounds with Barbell:\n5x hang clean\n5x front squat\n5x push press\n5x push-ups\n1 minute instep stretch",
+        training: [
+          "8 Rounds:\n2x Craig Special (use a moderate weight)\n1 minute Hip Flexor stretch",
+          "6 Rounds:\n5x Romanian Deadlifts\n5x DB Z-presses\n1 Minute of Shoulder dislocates",
+          "6 Rounds:\n5x KB Thrusters\n4x pull ups\n1 minute pigeon stretch"
+        ],
+        optional: "75 minute Ruck\n35# Dry with FLC and uniform\n15:00> Pace"
+      },
+      {
+        session: 3, focus: "Speed / Threshold",
+        warmup: "Myrtl Warm up Routine",
+        training: [
+          "10 Minute Warm up run",
+          "8 Rounds:\n400M Threshold Pace (targeted 6:30)\n400M Jog Pace",
+          "5-10 Minute Cool-down"
+        ],
+        optional: "10 Round EMOM (every minute on the minute)\n65#\n3x Romanian DL\n3x Hang Clean\n3x Push Press\n3x Back Squat"
+      },
+      {
+        session: 4, focus: "Strength & Power",
+        warmup: "4 Rounds:\nBarbell complex @ 65#\n6x Push-ups\n1 Minute instep stretch",
+        training: [
+          "8 Rounds:\n3x Squat clean (increase weight over rounds)\n1 minute Foam roll lower back",
+          "8 Rounds:\n3x Box squat\n1 minute 3rd world stretch",
+          "8 Rounds:\n3x push press\n1 minute foam roll quads"
+        ],
+        optional: "30-60 Minute Bike @ easy effort"
+      },
+      {
+        session: 5, focus: "Long Slow Run",
+        warmup: "Myrtl Warm up Routine",
+        training: ["Long Slow Run day\n90 Minute easy run pace\nno post run strides"],
+        optional: "10 Minutes of Sandbag get ups for reps 60#\n\n3 rounds:\n15/15/15 low back complex\n8x standing russian twist @25#\n1 minute foam roll lower back"
+      }
+    ]
+  },
+  {
+    week: 6,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm up Routine",
+        training: ["70 Minute easy run\n4x Strides post run"],
+        optional: "Rest"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "5 Rounds with Barbell @85 lbs:\n4x Deadlift\n4x hang clean\n4x push press\n4x push-ups\n1 minute instep stretch/Hip flexor stretch",
+        training: [
+          "8 Rounds:\n3x clean and push press\nfoam roll during recovery",
+          "8 Rounds:\n3x front squat\n1 min shoulder dislocates w/ PVC pipe",
+          "6 Rounds:\n5x Bench press\n5x pull ups\n1 minute pigeon stretch"
+        ],
+        optional: "Rest"
+      },
+      {
+        session: 3, focus: "Speed / Threshold",
+        warmup: "Myrtl Warm up Routine",
+        training: [
+          "10 Minute Warm up run",
+          "8 Rounds:\n400M Threshold Pace\n400M Warm up Pace",
+          "5-10 Minute Cool-down"
+        ],
+        optional: "10 rounds:\n10>1 rep scheme\nsquat jump, push ups, sit ups\n\n5 rounds 15 reps each\nGHD back extensions and sit ups"
+      },
+      {
+        session: 4, focus: "Strength & Conditioning",
+        warmup: "4 rounds:\n5x overhead plate walking lunge holding 25# plate\n10x weighted sit ups w/ 25lbs\n1 minute instep stretch or PVC shoulder dislocates",
+        training: [
+          "6 Rounds:\n4x walking lunge holding dumbbells",
+          "6 Rounds:\n4x squat cleans\n1 minute pigeon stretch",
+          "6 Rounds for time:\n8 burpees\n4 turkish get ups with 25 lbs"
+        ],
+        optional: "30-60 Minute Bike @ easy effort"
+      },
+      {
+        session: 5, focus: "Long Slow Run",
+        warmup: "Myrtl Warm up Routine",
+        training: ["Long Slow Run day\n90 Minute easy run pace\nno post run strides"],
+        optional: "Rest"
+      }
+    ]
+  },
+  {
+    week: 7,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm up Routine",
+        training: ["75 Minute easy run\n4x Strides post run"],
+        optional: "Rest"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "5 Rounds with Barbell w/45>75 lbs:\n8x overhead squat\n8x squat jump\n8x push ups\ninstep and flexor stretch",
+        training: [
+          "8 Rounds:\n3x Overhead squat w/ barbell\nPVC pipe shoulder dislocates",
+          "8 Rounds:\n3x front squat\n1 min 3rd world stretch",
+          "6 Rounds:\n10x Z - presses\n5x pull ups\n1 minute pigeon stretch"
+        ],
+        optional: "10 rounds:\n10>1 rep scheme\nsquat jump, push ups, sit ups\n\n5 rounds 15 reps each\nGHD back extensions and sit ups"
+      },
+      {
+        session: 3, focus: "Speed / Threshold",
+        warmup: "Myrtl Warm up Routine",
+        training: [
+          "10 Minute Warm up run",
+          "8 Rounds:\n.25 miles Threshold Pace\n.25 miles Warm up Pace",
+          "5-10 Minute Cool-down"
+        ],
+        optional: "Rest"
+      },
+      {
+        session: 4, focus: "Strength & Sprints",
+        warmup: "4 rounds:\n5x overhead plate walking lunge holding 25# plate\n10x weighted sit ups w/ 25lbs\n5x PVC shoulder dislocates",
+        training: [
+          "6 Rounds:\n4x romanian deadlift\n1 minute foam roll",
+          "20 Rounds: suicide sprint (every 30 seconds):\ndown and back on Buckner turf (2 total lengths)"
+        ],
+        optional: "30 minute low impact cardio"
+      },
+      {
+        session: 5, focus: "Long Slow Run",
+        warmup: "Myrtl Warm up Routine",
+        training: ["Long Slow Run day\n90 Minute easy run pace\nno post run strides"],
+        optional: "Rest"
+      }
+    ]
+  },
+  {
+    week: 8,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Warm up Routine",
+        training: ["80 Minute easy run with stride built into run (30 seconds hard/easy for 20 rounds)"],
+        optional: "Rest"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "5 Rounds with Barbell w/45>75 lbs:\n8x overhead squat\n8x squat jump\n8x push ups\ninstep and flexor stretch",
+        training: [
+          "8 Rounds:\n3x Power clean\n1 minute foam roll",
+          "8 Rounds:\n3x front squat\n1 min lat stretch with band",
+          "6 Rounds:\n5x Bench press\n5x pull ups\n1 minute pigeon stretch"
+        ],
+        optional: "10 rounds:\n10>1 rep scheme\nsquat jump, push ups, sit ups\n\n5 rounds 15 reps each\nGHD back extensions and sit ups"
+      },
+      {
+        session: 3, focus: "Speed / Tempo",
+        warmup: "Myrtl Warm up Routine",
+        training: [
+          ".5 mile Warm up run",
+          "3 Rounds:\n.75 miles Tempo Pace (should be around 8.5-9.5 MPH)\n.25 Warm up Pace (right at 6 MPH)",
+          "5-10 Minute Cool-down"
+        ],
+        optional: "Rest"
+      },
+      {
+        session: 4, focus: "Metcon / EMOM",
+        warmup: "4 rounds:\n5x overhead plate walking lunge holding 25# plate\n10x weighted sit ups w/ 25lbs\n5x PVC shoulder dislocates",
+        training: ["20 minute EMOM:\n4 DB snatches (heavyish weight)\n5 burpees"],
+        optional: "30 minute low impact cardio"
+      },
+      {
+        session: 5, focus: "Long Slow Run",
+        warmup: "Myrtl Warm up Routine",
+        training: ["Long Slow Run day\n90 Minute easy run pace\nno post run strides"],
+        optional: "Rest"
+      }
+    ]
+  },
+  {
+    week: 9,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Routine",
+        training: ["45 Minute Run\nZ2 Effort\n\nAfter run hit BB complex"],
+        optional: "Recover"
+      },
+      {
+        session: 2, focus: "Strength & Power",
+        warmup: "4 Rounds:\nBarbell Complex @65#\n6 pushups\n30 second instep stretch (15 seconds each side)",
+        training: [
+          "8 Rounds:\n3x Craig special\n30 seconds Hip Flexor Stretch",
+          "6 Rounds:\n5x Romanian deadlift\n3x Box jumps @ 24 inches+\n2x shoulder sweep",
+          "6 Rounds:\n8x military press\n4x pull ups\n30 second pigeon stretch"
+        ],
+        optional: "30-60 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute"
+      },
+      {
+        session: 3, focus: "Strength & Power",
+        warmup: "20x each arm Turkish Get ups 25# (break it up however you need to, this should be difficult)",
+        training: [
+          "8 Rounds:\n3x Back Squat (should be moderately heavy)\n30 second Instep Stretch",
+          "6 Rounds:\n5x Bench press (moderately heavy)\n10x push-ups\n1 minute rest",
+          "6 Rounds:\n4x Power/Hang Cleans\n4x Jingle Jangle"
+        ],
+        optional: "3 Mile Ruck\n35# Dry with FLC and uniform\n15:00> Pace"
+      },
+      {
+        session: 4, focus: "Strength & Power",
+        warmup: "4 rounds:\n8x Walking lunges holding 25# Overhead\n8x Situps\n5x Pull ups\n30 Second Instep Stretch",
+        training: [
+          "8 Rounds:\n3x Push Press\n2x Shoulder Sweep",
+          "6 Rounds:\n3x Squat Cleans\n5x jumping lunges (2 count exercise)\n30 second Hip Flexor Stretch",
+          "6 Rounds:\n4x walking lunge (2 count exercise) (25# ea)\n4x Pull ups\n1 minute Rest"
+        ],
+        optional: "30 Minute Run\nZ2 Effort\n\nAfter run 4x Strides"
+      },
+      {
+        session: 5, focus: "Strength & Conditioning",
+        warmup: "4 Rounds of 5 reps of ea exercise w/ empty bar:\nHang Cleans\nFront Squats\nPush press\nBack Squat\n1 minute rest",
+        training: [
+          "8 Rounds:\n3x \"The Exercise\"\n1 minute rest",
+          "6 Rounds:\n5x Box Squat\n3x Burpee Broad Jump\n1 minute Rest",
+          "6 Rounds:\n10x Curl to Press\n3 Pull ups\n30 Seconds Hip Flexor Stretch"
+        ],
+        optional: "30-60 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute"
+      }
+    ]
+  },
+  {
+    week: 10,
+    sessions: [
+      {
+        session: 1, focus: "Run / Aerobic",
+        warmup: "Myrtl Routine",
+        training: ["45 Minute Run\nZ2 Effort\n\nAfter run BB complex"],
+        optional: "15 Reps to 1 Rep\nBack Squat 95#\nSit ups with 25# plate\nKB ground to overhead 35#"
+      },
+      {
+        session: 2, focus: "Metcon / Conditioning",
+        warmup: "30 minute Elliptical workout\n(low Impact)\n10 Elevation\n10 Resistance\n150+ strides per minute",
+        training: ["10 reps to 1 rep (finish the entire round before moving down to 9 reps — think of this as a 10 round workout):\nBarbell Clean (65#), burpees\nPull ups\nDips\nSit ups"],
+        optional: "30 Minute run"
+      },
+      {
+        session: 3, focus: "Strength & Power",
+        warmup: "4 rounds:\nBarbell complex (65#)\n10 Pushups\n1 minute Instep stretch",
+        training: [
+          "8 Rounds:\n3x Overhead Squat\n3rd World Stretch (1 Minute)",
+          "6 Rounds:\n5x Romanian Deadlift\n5x Box jumps (24\"+)\n2x Shoulder Sweep",
+          "6 Rounds:\n8x Bench Press\n1x Rope climb (6 pullup alternative)\n1 minute hip flexor stretch"
+        ],
+        optional: "10 Round EMOM (every minute on the minute)\n65#\n3x Romanian DL\n3x Hang Clean\n3x Push Press\n3x Back Squat"
+      },
+      {
+        session: 4, focus: "Run / Aerobic",
+        warmup: "10 reps to 1 rep\nJump Squat\npush-up\nsit-up",
+        training: ["50 Minute run\nZ2 Effort\n3 Strides after run"],
+        optional: "8 Rounds:\n3x Front Squat\n3rd world Stretch (1 minute)\n\n6 Rounds:\n5x Military press\n1x Rope climb or 8 Pull ups\nFoam roll for 1 minute\n\n6 rounds:\n4x Power clean\n3x Burpee\nFoam roll for 1 minute"
+      },
+      {
+        session: 5, focus: "Ruck / Endurance",
+        warmup: "Myrtl Warm Up Routine",
+        training: ["60 Minute Ruck\n35# Dry with FLC and uniform\n15:00> Pace"],
+        optional: "Recover"
+      }
+    ]
+  }
+];
+
+/* ==========================================================================
+   2. STATE & PERSISTENCE
+   ========================================================================== */
+
+const STORAGE_KEY = "ranger_prep_ops_v1";
+const SUGGESTED_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+function computeHrZonesFromMetrics(rhr, mhr, method) {
+  const bands = {
+    Z1: [0.50, 0.60],
+    Z2: [0.60, 0.70],
+    Z3: [0.70, 0.80],
+    Z4: [0.80, 0.90],
+    Z5: [0.90, 1.00],
+    SPRINT400: [0.88, 0.98],
+    STRIDES: [0.80, 0.90]
+  };
+  const out = {};
+  Object.keys(bands).forEach(k => {
+    const [lo, hi] = bands[k];
+    if (method === "karvonen") {
+      const hrr = Math.max(40, mhr - rhr);
+      out[k] = { min: Math.round(rhr + hrr * lo), max: Math.round(rhr + hrr * hi) };
+    } else {
+      out[k] = { min: Math.round(mhr * lo), max: Math.round(mhr * hi) };
+    }
+  });
+  return out;
+}
+
+function defaultState() {
+  return {
+    theme: "dark",
+    paceTier: "32",
+    activeWeek: 1,
+    activeSession: 1,
+    profile: {
+      name: "",
+      unit: "",
+      startDate: "",
+      goalDate: "",
+      age: 28,
+      rhr: 55,
+      mhr: 192,
+      hrMethod: "karvonen"
+    },
+    hrZones: computeHrZonesFromMetrics(55, 192, "karvonen"),
+    customPaces: {}, // optional per-zone pace override string
+    journal: [], // standalone journal entries: { id, date, tag, readiness, bodyweight, title, body, createdAt }
+    sessions: {}, // key: "w1s1" => { status, scheduledDay, completedAt, loggedDate, durationMin, sessionRpe, readiness, bodyweight, extraScores, lastSavedAt, warmupRounds, blockRounds, blockLogs, optionalStatus, notes, cardioLog, customFocus, customWarmup, customTraining, customOptional }
+    liftBaselines: {
+      "Back Squat": 185,
+      "Front Squat": 155,
+      "Box Squat": 165,
+      "Overhead Squat": 95,
+      "Romanian Deadlift": 165,
+      "Squat Clean": 135,
+      "Power/Hang Clean": 135,
+      "Craig Special": 115,
+      "Bench Press": 165,
+      "Military Press": 95,
+      "Push Press": 115
+    }
+  };
+}
+
+let state = loadState();
+let execEditMode = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const base = defaultState();
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign(base, parsed);
+    merged.profile = Object.assign(base.profile, parsed.profile || {});
+    merged.hrZones = Object.assign(base.hrZones, parsed.hrZones || {});
+    merged.customPaces = Object.assign({}, parsed.customPaces || {});
+    merged.journal = Array.isArray(parsed.journal) ? parsed.journal : [];
+    return merged;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.error("Save failed", e);
+  }
+}
+
+function sessionKey(w, s) { return `w${w}s${s}`; }
+
+function getSessionState(w, s) {
+  const k = sessionKey(w, s);
+  const suggested = SUGGESTED_DAYS[s - 1] || "Mon";
+  if (!state.sessions[k]) {
+    state.sessions[k] = {
+      status: "ready",
+      scheduledDay: suggested,
+      completedAt: null,
+      warmupRounds: {},
+      blockRounds: {},
+      blockLogs: {},
+      optionalStatus: "none",
+      notes: "",
+      cardioLog: { dist: "", time: "", pace: "", ruckWt: "" }
+    };
+  } else if (!state.sessions[k].scheduledDay) {
+    state.sessions[k].scheduledDay = suggested;
+  }
+  return state.sessions[k];
+}
+
+function getProgramSession(w, s) {
+  const wk = PROGRAM_WEEKS.find(x => x.week === w) || PROGRAM_WEEKS[0];
+  return wk.sessions.find(x => x.session === s) || wk.sessions[0];
+}
+
+function getEffectiveSession(w, s) {
+  const base = getProgramSession(w, s);
+  const st = getSessionState(w, s);
+  const isEdited = !!(
+    (st.customFocus !== undefined && st.customFocus !== null) ||
+    (st.customWarmup !== undefined && st.customWarmup !== null) ||
+    (Array.isArray(st.customTraining)) ||
+    (st.customOptional !== undefined && st.customOptional !== null)
+  );
+  return {
+    session: base.session,
+    focus: st.customFocus ?? base.focus,
+    warmup: st.customWarmup ?? base.warmup,
+    training: Array.isArray(st.customTraining) ? st.customTraining : base.training,
+    optional: st.customOptional ?? base.optional,
+    isEdited
+  };
+}
+
+function getZoneTarget(zoneKey) {
+  const tier = PACE_TIERS[state.paceTier] || PACE_TIERS["32"];
+  const pace = (state.customPaces && state.customPaces[zoneKey]) ? state.customPaces[zoneKey] : tier.zones[zoneKey].pace;
+  const hr = state.hrZones && state.hrZones[zoneKey];
+  const hrStr = hr && hr.min && hr.max ? `${hr.min}–${hr.max} bpm` : "";
+  return {
+    pace,
+    hrMin: hr ? hr.min : "",
+    hrMax: hr ? hr.max : "",
+    hrStr,
+    combined: hrStr ? `${pace} · ${hrStr}` : pace
+  };
+}
+
+function getSessionDateLabel(w, dayName) {
+  if (!state.profile || !state.profile.startDate || !dayName) return "";
+  const offsets = { "Mon": 0, "Tue": 1, "Wed": 2, "Thu": 3, "Fri": 4, "Sat (Alibi)": 5, "Sun": 6 };
+  if (!(dayName in offsets)) return "";
+  const parts = state.profile.startDate.split("-").map(Number);
+  if (parts.length !== 3) return "";
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  dt.setDate(dt.getDate() + (w - 1) * 7 + offsets[dayName]);
+  return dt.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+/* ==========================================================================
+   3. HELPERS: PARSING ROUNDS, DETECTING PACES & EXERCISES
+   ========================================================================== */
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// Build regex list sorted longest-first to link exercise names inside workout text
+const EX_ALIAS_MAP = [];
+EXERCISES.forEach(ex => {
+  ex.aliases.forEach(al => EX_ALIAS_MAP.push({ alias: al, id: ex.id }));
+});
+EX_ALIAS_MAP.sort((a, b) => b.alias.length - a.alias.length);
+const EX_REGEX = new RegExp(
+  "(" + EX_ALIAS_MAP.map(x => x.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")",
+  "gi"
+);
+
+function linkExercises(rawText) {
+  const safe = escapeHtml(rawText);
+  return safe.replace(EX_REGEX, match => {
+    const lower = match.toLowerCase();
+    const found = EX_ALIAS_MAP.find(x => x.alias.toLowerCase() === lower);
+    if (!found) return match;
+    return `<span class="ex-link" data-ex-id="${found.id}" title="Click for movement cues & video">${match}</span>`;
+  });
+}
+
+function detectRounds(text) {
+  const m = text.match(/(\d+)\s*rounds?/i);
+  if (m) return Math.min(parseInt(m[1], 10), 20);
+  if (/10\s*reps?\s*to\s*1\s*rep|10>1/i.test(text)) return 10;
+  if (/15\s*reps?\s*to\s*1\s*rep/i.test(text)) return 15;
+  return 0;
+}
+
+function detectPaceZones(text) {
+  const found = [];
+  const lower = text.toLowerCase();
+  if (/z2|easy run|easy pace|long slow run|recovery run/i.test(lower)) found.push("Z2");
+  if (/warm up (run|jog|pace)|cool[- ]?down/i.test(lower)) found.push("Z1");
+  if (/tempo/i.test(lower)) found.push("Z3");
+  if (/threshold/i.test(lower)) found.push("Z4");
+  if (/400m sprint/i.test(lower)) found.push("SPRINT400");
+  if (/stride/i.test(lower)) found.push("STRIDES");
+  return [...new Set(found)];
+}
+
+function detectTimerSuggestion(text) {
+  const lower = text.toLowerCase();
+  if (/20\s*minute\s*emom/i.test(lower)) return { label: "20m EMOM", mode: "emom", work: 60, rounds: 20 };
+  if (/10\s*round\s*emom/i.test(lower)) return { label: "10m EMOM", mode: "emom", work: 60, rounds: 10 };
+  if (/every\s*30\s*seconds/i.test(lower)) return { label: "20x30s Sprint", mode: "emom", work: 30, rounds: 20 };
+  if (/1\s*minute\s*tempo[\s\S]*1\s*minute\s*easy/i.test(lower)) return { label: "10x 1m/1m Tempo", mode: "interval", work: 60, rest: 60, rounds: 10 };
+  if (/30\s*seconds?\s*hard\/easy\s*for\s*20/i.test(lower)) return { label: "20x 30s/30s", mode: "interval", work: 30, rest: 30, rounds: 20 };
+  if (/2\s*minute\s*rest/i.test(lower)) return { label: "2:00 Rest", mode: "countdown", work: 120, rounds: 1 };
+  if (/1\s*min(ute)?\s*(rest|instep|hip|pigeon|foam|3rd|shoulder|hug|lat)/i.test(lower)) return { label: "1:00 Timer", mode: "countdown", work: 60, rounds: 1 };
+  if (/30\s*second/i.test(lower)) return { label: "0:30 Timer", mode: "countdown", work: 30, rounds: 1 };
+  if (/ruck|run|elliptical|bike|for time/i.test(lower)) return { label: "Stopwatch", mode: "stopwatch", work: 0, rounds: 1 };
+  return null;
+}
+
+function detectPrimaryLift(text) {
+  const lifts = Object.keys(state.liftBaselines);
+  const lower = text.toLowerCase();
+  for (const l of lifts) {
+    if (lower.includes(l.toLowerCase())) return l;
+  }
+  if (/power\s*clean|hang\s*clean/i.test(lower)) return "Power/Hang Clean";
+  return null;
+}
+
+function isCardioSession(sess) {
+  const all = (sess.training.join(" ") + " " + sess.optional).toLowerCase();
+  return /run|ruck|400m|sprint|elliptical|bike/i.test(all);
+}
+
+function isRestOnly(text) {
+  return /^(rest|recover)\.?$/i.test(text.trim());
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._id);
+  showToast._id = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* ==========================================================================
+   4. RENDERING: OPS BOARD
+   ========================================================================== */
+
+function renderWeekStrip() {
+  const strip = document.getElementById("week-strip");
+  strip.innerHTML = PROGRAM_WEEKS.map(wk => {
+    const done = wk.sessions.filter(s => getSessionState(wk.week, s.session).status === "done").length;
+    const isActive = wk.week === state.activeWeek;
+    return `
+      <button class="week-chip ${isActive ? "active" : ""} ${done === 5 ? "complete" : ""}" data-wk="${wk.week}">
+        <span class="wk-num">Week ${wk.week}</span>
+        <span class="wk-prog">${done}/5 Core</span>
+      </button>
+    `;
+  }).join("");
+
+  strip.querySelectorAll(".week-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activeWeek = parseInt(btn.dataset.wk, 10);
+      state.activeSession = 1;
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+function renderOpsBoard() {
+  renderWeekStrip();
+  const w = state.activeWeek;
+  const wk = PROGRAM_WEEKS.find(x => x.week === w);
+  const tier = PACE_TIERS[state.paceTier];
+
+  let coreDone = 0;
+  let optDone = 0;
+  const alibiList = [];
+
+  wk.sessions.forEach(s => {
+    const st = getSessionState(w, s.session);
+    if (st.status === "done") coreDone++;
+    if (st.status === "alibi" || st.status !== "done") {
+      if (st.status === "alibi") alibiList.push({ s, st, flagged: true });
+      else if (st.status !== "done") alibiList.push({ s, st, flagged: false });
+    }
+    if (st.optionalStatus === "stacked" || st.optionalStatus === "primary") optDone++;
+  });
+
+  document.getElementById("ops-week-title").textContent = `Week ${w} — Operational Schedule`;
+  document.getElementById("ops-core-count").textContent = `${coreDone} / 5 Core`;
+  document.getElementById("ops-opt-count").textContent = `${optDone} Optional`;
+  const z2Target = getZoneTarget("Z2");
+  document.getElementById("ops-pace-pill").textContent = `Z2: ${z2Target.combined}`;
+  document.getElementById("ops-week-bar").style.width = `${(coreDone / 5) * 100}%`;
+  document.getElementById("nav-wk-badge").textContent = `W${w}`;
+
+  const grid = document.getElementById("ops-session-grid");
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat (Alibi)", "Sun", "Any Day"];
+
+  grid.innerHTML = wk.sessions.map(rawS => {
+    const s = getEffectiveSession(w, rawS.session);
+    const st = getSessionState(w, s.session);
+    const statusBadge = st.status === "done"
+      ? `<span class="badge badge-done">✓ Complete</span>`
+      : st.status === "alibi"
+      ? `<span class="badge badge-alibi">Alibi Queued</span>`
+      : st.status === "progress"
+      ? `<span class="badge badge-progress">In Progress</span>`
+      : `<span class="badge badge-ready">Ready</span>`;
+
+    const zones = detectPaceZones(s.training.join(" "));
+    const zInfo = zones.length ? getZoneTarget(zones[0]) : null;
+    const paceHtml = zInfo
+      ? `<span class="badge badge-pace">${zones[0]}: ${zInfo.pace.split(" ")[0]}${zInfo.hrStr ? ` · ${zInfo.hrStr}` : ""}</span>`
+      : "";
+
+    const optHtml = !isRestOnly(s.optional)
+      ? `<span class="badge badge-opt">${st.optionalStatus === "stacked" ? "✓ Stacked" : st.optionalStatus === "primary" ? "✓ Primary Base" : "+ Optional PM"}</span>`
+      : `<span class="badge badge-ready">PM: ${escapeHtml(s.optional)}</span>`;
+
+    const editedHtml = s.isEdited ? `<span class="badge badge-cat">✎ Edited</span>` : "";
+    const dateLbl = getSessionDateLabel(w, st.scheduledDay);
+    const previewHtml = `
+      <div class="preview-sec">Warm-Up</div>${escapeHtml(s.warmup)}
+      <div class="preview-sec">Training</div>${escapeHtml(s.training.join("\n\n"))}
+      <div class="preview-sec opt">Optional PM / Stacked</div>${escapeHtml(s.optional)}
+    `.trim();
+
+    return `
+      <div class="session-card ${st.status === "done" ? "is-done" : st.status === "alibi" ? "is-alibi" : ""}">
+        <div class="session-head">
+          <div>
+            <div class="session-num">Session ${s.session} <span style="font-size:12px; font-weight:600; color:var(--text-muted);">(${escapeHtml(st.scheduledDay)}${dateLbl ? ` · ${dateLbl}` : ""})</span></div>
+            <div style="font-size:12px; color:var(--accent); font-weight:700;">${escapeHtml(s.focus)}</div>
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="session-meta">
+          ${paceHtml}
+          ${optHtml}
+          ${editedHtml}
+        </div>
+        <div class="session-preview">${previewHtml}</div>
+        <div class="session-actions">
+          <button class="btn btn-primary btn-sm" data-exec-w="${w}" data-exec-s="${s.session}">
+            ${st.status === "done" ? "Review / Log" : "Execute Session"}
+          </button>
+          <button class="btn btn-sm ${st.status === "alibi" ? "btn-danger" : ""}" data-alibi-w="${w}" data-alibi-s="${s.session}" title="Route missed session to Saturday Alibi Day">
+            ${st.status === "alibi" ? "Unflag Alibi" : "Flag Alibi"}
+          </button>
+          <select class="day-select" data-day-w="${w}" data-day-s="${s.session}" title="Suggested day (change anytime for OPTEMPO)" style="margin-left:auto;">
+            ${days.map(d => `<option value="${d}" ${st.scheduledDay === d ? "selected" : ""}>${d}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-exec-s]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openSession(parseInt(btn.dataset.execW, 10), parseInt(btn.dataset.execS, 10));
+    });
+  });
+
+  grid.querySelectorAll("[data-alibi-s]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sw = parseInt(btn.dataset.alibiW, 10);
+      const ss = parseInt(btn.dataset.alibiS, 10);
+      const st = getSessionState(sw, ss);
+      st.status = st.status === "alibi" ? "ready" : "alibi";
+      if (st.status === "alibi") st.scheduledDay = "Sat (Alibi)";
+      saveState();
+      renderOpsBoard();
+      renderDashboard();
+      showToast(st.status === "alibi" ? `Session ${ss} routed to Saturday Alibi Day` : `Alibi flag cleared for Session ${ss}`);
+    });
+  });
+
+  grid.querySelectorAll("[data-day-s]").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const st = getSessionState(parseInt(sel.dataset.dayW, 10), parseInt(sel.dataset.dayS, 10));
+      st.scheduledDay = sel.value;
+      saveState();
+      renderOpsBoard();
+    });
+  });
+
+  // Render Saturday Alibi Panel
+  const alibiEl = document.getElementById("alibi-panel");
+  if (coreDone === 5) {
+    alibiEl.className = "alibi-card cleared";
+    alibiEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong style="color:var(--success); font-size:15px;">Session 6 — Saturday Alibi Day: CLEARED ✓</strong>
+          <div style="font-size:12.5px; color:var(--text-muted);">All 5 core sessions for Week ${w} are complete. Use Saturday for recovery, mobility, or optional aerobic base work.</div>
+        </div>
+        ${w < 10 ? `<button class="btn btn-success btn-sm" id="btn-next-week">Advance to Week ${w + 1} →</button>` : `<span class="badge badge-done">10-Week Cycle Complete</span>`}
+      </div>
+    `;
+    const nxt = document.getElementById("btn-next-week");
+    if (nxt) nxt.addEventListener("click", () => { state.activeWeek = w + 1; state.activeSession = 1; saveState(); renderAll(); });
+  } else {
+    alibiEl.className = "alibi-card";
+    const flagged = alibiList.filter(x => x.flagged);
+    const remaining = alibiList.filter(x => !x.flagged);
+    alibiEl.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <strong style="color:var(--warn); font-size:15px;">Session 6 — Saturday Alibi Day Queue (Week ${w})</strong>
+          <div style="font-size:12.5px; color:var(--text-muted);">Reserved for missed workouts due to field ops, late calls, or OPTEMPO. ${5 - coreDone} core session(s) remaining this week.</div>
+        </div>
+        <span class="badge badge-alibi">${flagged.length} Flagged · ${remaining.length} Pending</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        ${alibiList.map(({ s, flagged }) => `
+          <button class="btn btn-sm ${flagged ? "btn-primary" : ""}" data-alibi-launch="${s.session}">
+            ${flagged ? "⚑ " : ""}Launch Session ${s.session} (${escapeHtml(s.focus)})
+          </button>
+        `).join("")}
+      </div>
+    `;
+    alibiEl.querySelectorAll("[data-alibi-launch]").forEach(btn => {
+      btn.addEventListener("click", () => openSession(w, parseInt(btn.dataset.alibiLaunch, 10)));
+    });
+  }
+}
+
+function openSession(w, s) {
+  state.activeWeek = w;
+  state.activeSession = s;
+  execEditMode = false;
+  saveState();
+  switchTab("execute");
+  renderExecuteView();
+}
+
+/* ==========================================================================
+   5. RENDERING: LIVE SESSION EXECUTION WORKSPACE (WITH INLINE DAY EDITING)
+   ========================================================================== */
+
+function renderExecuteView() {
+  const w = state.activeWeek;
+  const s = state.activeSession;
+  const sess = getEffectiveSession(w, s);
+  const st = getSessionState(w, s);
+  const tier = PACE_TIERS[state.paceTier];
+  const dateLbl = getSessionDateLabel(w, st.scheduledDay);
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat (Alibi)", "Sun", "Any Day"];
+
+  document.getElementById("nav-exec-badge").textContent = `W${w}·S${s}`;
+
+  const container = document.getElementById("exec-container");
+
+  // EDIT MODE VIEW
+  if (execEditMode) {
+    container.innerHTML = `
+      <div class="exec-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-cat">✎ Editing Day's Workout</span>
+            <span style="font-size:12px; color:var(--text-muted);">Week ${w} · Session ${s}</span>
+          </div>
+          <h2 style="margin:6px 0 0; font-size:21px;">Customize Session ${s} Plan</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-save-edits">✓ Save Changes</button>
+          <button class="btn" id="btn-cancel-edits">Cancel</button>
+          ${sess.isEdited ? `<button class="btn btn-danger" id="btn-restore-prescribed">↺ Restore Prescribed</button>` : ""}
+        </div>
+      </div>
+
+      <div class="block-card">
+        <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+          <div class="field">
+            <label>Session Focus / Label</label>
+            <input type="text" id="edit-focus" value="${escapeHtml(sess.focus)}">
+          </div>
+          <div class="field">
+            <label>Scheduled Day</label>
+            <select id="edit-day">
+              ${days.map(d => `<option value="${d}" ${st.scheduledDay === d ? "selected" : ""}>${d}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-card">
+        <div class="field">
+          <label>Warm-Up</label>
+          <textarea id="edit-warmup" rows="4">${escapeHtml(sess.warmup)}</textarea>
+        </div>
+      </div>
+
+      <div id="edit-blocks-list">
+        ${sess.training.map((blk, i) => `
+          <div class="block-card" data-edit-blk-wrap="${i}">
+            <div class="block-title-row">
+              <span class="block-label">Training Block ${i + 1}</span>
+              ${sess.training.length > 1 ? `<button class="btn btn-sm btn-danger" data-del-blk="${i}">Remove Block</button>` : ""}
+            </div>
+            <div class="field">
+              <textarea rows="5" class="edit-training-blk">${escapeHtml(blk)}</textarea>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <button class="btn btn-sm btn-info" id="btn-add-blk">+ Add Training Block</button>
+      </div>
+
+      <div class="block-card" style="border-color: rgba(167,139,250,.4);">
+        <div class="field">
+          <label style="color:var(--purple);">Optional Stacked / Evening Workout</label>
+          <textarea id="edit-optional" rows="4">${escapeHtml(sess.optional)}</textarea>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-cancel-edits").addEventListener("click", () => {
+      execEditMode = false;
+      renderExecuteView();
+    });
+
+    document.getElementById("btn-add-blk").addEventListener("click", () => {
+      const list = document.getElementById("edit-blocks-list");
+      const count = list.querySelectorAll(".edit-training-blk").length;
+      const div = document.createElement("div");
+      div.className = "block-card";
+      div.innerHTML = `
+        <div class="block-title-row">
+          <span class="block-label">Training Block ${count + 1}</span>
+          <button class="btn btn-sm btn-danger" onclick="this.closest('.block-card').remove()">Remove Block</button>
+        </div>
+        <div class="field">
+          <textarea rows="4" class="edit-training-blk" placeholder="e.g. 6 Rounds:\n5x Back Squat\n1 minute rest"></textarea>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+
+    container.querySelectorAll("[data-del-blk]").forEach(btn => {
+      btn.addEventListener("click", () => btn.closest(".block-card").remove());
+    });
+
+    const restoreBtn = document.getElementById("btn-restore-prescribed");
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", () => {
+        delete st.customFocus;
+        delete st.customWarmup;
+        delete st.customTraining;
+        delete st.customOptional;
+        execEditMode = false;
+        saveState();
+        renderAll();
+        showToast("Restored original prescribed workout");
+      });
+    }
+
+    document.getElementById("btn-save-edits").addEventListener("click", () => {
+      const blocks = Array.from(container.querySelectorAll(".edit-training-blk"))
+        .map(t => t.value.trim())
+        .filter(v => v.length > 0);
+      st.customFocus = document.getElementById("edit-focus").value.trim() || sess.focus;
+      st.scheduledDay = document.getElementById("edit-day").value;
+      st.customWarmup = document.getElementById("edit-warmup").value.trim();
+      st.customTraining = blocks.length ? blocks : [""];
+      st.customOptional = document.getElementById("edit-optional").value.trim();
+      execEditMode = false;
+      saveState();
+      renderAll();
+      showToast(`Saved custom edits for Week ${w} Session ${s}`);
+    });
+    return;
+  }
+
+  // Warmup round buttons
+  const wuRounds = detectRounds(sess.warmup);
+  const wuTimer = detectTimerSuggestion(sess.warmup);
+  const wuButtons = wuRounds > 0 ? renderRoundButtons("warmup", 0, wuRounds, st.warmupRounds || {}) : "";
+
+  // Training blocks
+  const blocksHtml = sess.training.map((blk, idx) => {
+    const rCount = detectRounds(blk);
+    const zones = detectPaceZones(blk);
+    const timerSug = detectTimerSuggestion(blk);
+    const liftName = detectPrimaryLift(blk);
+    const blkRoundState = (st.blockRounds && st.blockRounds[idx]) || {};
+    const blkLog = (st.blockLogs && st.blockLogs[idx]) || { weight: "", rpe: "" };
+    const savedBase = liftName ? state.liftBaselines[liftName] : null;
+
+    const paceHtml = zones.length ? `
+      <div class="pace-strip">
+        ${zones.map(z => {
+          const zt = getZoneTarget(z);
+          return `<div class="pace-item"><strong>${z}:</strong> ${escapeHtml(zt.combined)}</div>`;
+        }).join("")}
+      </div>
+    ` : "";
+
+    const liftLogHtml = liftName ? `
+      <div class="log-row">
+        <div class="field">
+          <label>${escapeHtml(liftName)} Working Wt (lbs)</label>
+          <input type="number" step="5" placeholder="${savedBase ? savedBase + ' lbs (last)' : 'e.g. 135'}" value="${escapeHtml(blkLog.weight || "")}" data-blk-wt="${idx}" data-lift-name="${escapeHtml(liftName)}">
+        </div>
+        <div class="field">
+          <label>Achieved RPE (Target 6–7)</label>
+          <select data-blk-rpe="${idx}">
+            <option value="">Select RPE</option>
+            ${[3,4,5,6,7,8,9,10].map(v => `<option value="${v}" ${String(blkLog.rpe) === String(v) ? "selected" : ""}>RPE ${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field" style="display:flex; align-items:flex-end;">
+          <button class="btn btn-sm btn-info" style="width:100%;" data-open-ramp="${escapeHtml(liftName)}" data-ramp-rounds="${rCount || 6}">RPE Ramp Helper</button>
+        </div>
+      </div>
+    ` : "";
+
+    return `
+      <div class="block-card">
+        <div class="block-title-row">
+          <span class="block-label">Training Block ${idx + 1} ${rCount ? `· ${rCount} Rounds` : ""}</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${timerSug ? `<button class="btn btn-sm btn-info" data-launch-timer='${JSON.stringify(timerSug)}'>⏱ ${timerSug.label}</button>` : ""}
+          </div>
+        </div>
+        <div class="block-text">${linkExercises(blk)}</div>
+        ${paceHtml}
+        ${rCount > 0 ? renderRoundButtons("block", idx, rCount, blkRoundState) : ""}
+        ${liftLogHtml}
+      </div>
+    `;
+  }).join("");
+
+  // Optional Evening / Stacked Workout
+  const optRest = isRestOnly(sess.optional);
+  const optTimer = detectTimerSuggestion(sess.optional);
+  const optZones = detectPaceZones(sess.optional);
+
+  // Cardio / Ruck log panel if applicable
+  const showCardioLog = isCardioSession(sess);
+
+  container.innerHTML = `
+    <div class="exec-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-back-ops">← Week ${w} Board</button>
+          <span class="badge badge-cat">${escapeHtml(sess.focus)}</span>
+          <span class="badge badge-ready">${escapeHtml(st.scheduledDay)}${dateLbl ? ` · ${dateLbl}` : ""}</span>
+          ${sess.isEdited ? `<span class="badge badge-cat">✎ Customized</span>` : ""}
+          ${st.status === "done" ? `<span class="badge badge-done">✓ Completed</span>` : st.status === "alibi" ? `<span class="badge badge-alibi">Alibi Session</span>` : `<span class="badge badge-progress">Active Execution</span>`}
+        </div>
+        <h2 style="margin:6px 0 0; font-size:22px;">Week ${w} · Session ${s}</h2>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <select id="exec-jump-session" class="day-select" style="padding:7px 10px; font-size:13px;">
+          ${[1,2,3,4,5].map(n => `<option value="${n}" ${n === s ? "selected" : ""}>Session ${n} (${SUGGESTED_DAYS[n-1]})</option>`).join("")}
+        </select>
+        <button class="btn btn-sm" id="btn-edit-workout">✎ Edit Day's Workout</button>
+        <button class="btn ${st.status === "done" ? "" : "btn-success"}" id="btn-toggle-complete">
+          ${st.status === "done" ? "Mark Incomplete" : "✓ Complete Session"}
+        </button>
+      </div>
+    </div>
+
+    <!-- Warmup -->
+    <div class="block-card">
+      <div class="block-title-row">
+        <span class="block-label">Warm-Up ${wuRounds ? `· ${wuRounds} Rounds` : ""}</span>
+        ${wuTimer ? `<button class="btn btn-sm btn-info" data-launch-timer='${JSON.stringify(wuTimer)}'>⏱ ${wuTimer.label}</button>` : ""}
+      </div>
+      <div class="block-text">${linkExercises(sess.warmup)}</div>
+      ${wuButtons}
+    </div>
+
+    <!-- Main Training Blocks -->
+    ${blocksHtml}
+
+    <!-- Cardio / Ruck Performance Log -->
+    ${showCardioLog ? `
+      <div class="block-card">
+        <div class="block-title-row">
+          <span class="block-label">Run / Ruck Performance Log</span>
+          <span class="badge badge-pace">Z2: ${escapeHtml(getZoneTarget("Z2").combined)}</span>
+        </div>
+        <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+          <div class="field">
+            <label>Distance (mi)</label>
+            <input type="text" id="cardio-dist" placeholder="e.g. 4.0" value="${escapeHtml(st.cardioLog?.dist || "")}">
+          </div>
+          <div class="field">
+            <label>Duration (mm:ss or h:mm:ss)</label>
+            <input type="text" id="cardio-time" placeholder="e.g. 45:00 or 1:15:00" value="${escapeHtml(st.cardioLog?.time || "")}">
+          </div>
+          <div class="field">
+            <label>Avg Pace (/mi · Auto)</label>
+            <input type="text" id="cardio-pace" placeholder="Auto-calculates" value="${escapeHtml(st.cardioLog?.pace || "")}">
+          </div>
+          <div class="field">
+            <label>Ruck Dry Wt (lbs)</label>
+            <input type="text" id="cardio-ruck" placeholder="e.g. 35" value="${escapeHtml(st.cardioLog?.ruckWt || "")}">
+          </div>
+        </div>
+      </div>
+    ` : ""}
+
+    <!-- Optional Stacked / Evening Workout -->
+    <div class="block-card" style="border-color: rgba(167,139,250,.4);">
+      <div class="block-title-row">
+        <span class="block-label" style="color:var(--purple);">Optional Stacked / Evening Workout</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${optTimer ? `<button class="btn btn-sm btn-info" data-launch-timer='${JSON.stringify(optTimer)}'>⏱ ${optTimer.label}</button>` : ""}
+        </div>
+      </div>
+      <div class="block-text">${linkExercises(sess.optional)}</div>
+      ${optZones.length ? `
+        <div class="pace-strip">
+          ${optZones.map(z => `<div class="pace-item"><strong>${z}:</strong> ${escapeHtml(getZoneTarget(z).combined)}</div>`).join("")}
+        </div>
+      ` : ""}
+      ${!optRest ? `
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-sm ${st.optionalStatus === "stacked" ? "btn-success" : ""}" data-opt-set="stacked">✓ Done (Two-a-Day / Stacked)</button>
+          <button class="btn btn-sm ${st.optionalStatus === "primary" ? "btn-success" : ""}" data-opt-set="primary">✓ Done (Primary Aerobic Base)</button>
+          <button class="btn btn-sm ${st.optionalStatus === "skipped" ? "btn-danger" : ""}" data-opt-set="skipped">Skipped</button>
+        </div>
+      ` : ""}
+    </div>
+
+    <!-- Progress Log & Training Journal -->
+    <div class="block-card" style="border-color: rgba(234,179,8,.45);">
+      <div class="block-title-row">
+        <span class="block-label">Progress Log &amp; Session Journal</span>
+        <span class="badge ${st.lastSavedAt ? "badge-done" : "badge-ready"}" id="exec-save-indicator">
+          ${st.lastSavedAt ? `Saved ${new Date(st.lastSavedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} ✓` : "Auto-saves as you type"}
+        </span>
+      </div>
+      <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+        <div class="field">
+          <label>Date Logged</label>
+          <input type="date" id="exec-log-date" value="${escapeHtml(st.loggedDate || new Date().toISOString().slice(0, 10))}">
+        </div>
+        <div class="field">
+          <label>Total Duration (min)</label>
+          <input type="number" id="exec-duration" min="1" placeholder="e.g. 55" value="${escapeHtml(st.durationMin || "")}">
+        </div>
+        <div class="field">
+          <label>Session RPE (1–10)</label>
+          <select id="exec-srpe">
+            <option value="">Select RPE</option>
+            ${[1,2,3,4,5,6,7,8,9,10].map(v => `<option value="${v}" ${String(st.sessionRpe || "") === String(v) ? "selected" : ""}>RPE ${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Readiness / Energy</label>
+          <select id="exec-readiness">
+            <option value="">Select</option>
+            <option value="Green" ${st.readiness === "Green" ? "selected" : ""}>Green (High)</option>
+            <option value="Amber" ${st.readiness === "Amber" ? "selected" : ""}>Amber (Moderate)</option>
+            <option value="Red" ${st.readiness === "Red" ? "selected" : ""}>Red (Fatigued)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Bodyweight (lbs)</label>
+          <input type="number" step="0.5" id="exec-bw" placeholder="e.g. 185" value="${escapeHtml(st.bodyweight || "")}">
+        </div>
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label>Metcon Time / Additional Weights &amp; Reps</label>
+        <input type="text" id="exec-extra-scores" placeholder="e.g. 10→1 Metcon: 18:45 · TGUs: 25# · Pull-ups: unbroken" value="${escapeHtml(st.extraScores || "")}">
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label>Session Journal / After-Action Notes (Weather, OPTEMPO, Field Mods, How It Felt)</label>
+        <textarea id="exec-notes" rows="4" placeholder="e.g. Completed before 0630 PT formation. Hit RPE 7 on final two sets. Knees felt good on Z2 pace...">${escapeHtml(st.notes || "")}</textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-primary" id="btn-save-progress">Save Progress &amp; Journal</button>
+        <button class="btn btn-success" id="btn-save-and-complete">✓ Save &amp; Mark Session Complete</button>
+        <button class="btn btn-sm" id="btn-view-journal" style="margin-left:auto;">View Full Journal →</button>
+      </div>
+    </div>
+  `;
+
+  // Wire up events
+  document.getElementById("btn-back-ops").addEventListener("click", () => switchTab("ops"));
+  document.getElementById("btn-edit-workout").addEventListener("click", () => {
+    execEditMode = true;
+    renderExecuteView();
+  });
+  document.getElementById("exec-jump-session").addEventListener("change", e => {
+    openSession(w, parseInt(e.target.value, 10));
+  });
+  document.getElementById("btn-toggle-complete").addEventListener("click", () => {
+    if (st.status === "done") {
+      st.status = "progress";
+      st.completedAt = null;
+      showToast(`Week ${w} Session ${s} marked incomplete`);
+    } else {
+      st.status = "done";
+      st.completedAt = new Date().toISOString();
+      showToast(`Week ${w} Session ${s} COMPLETE ✓`);
+    }
+    saveState();
+    renderExecuteView();
+    renderOpsBoard();
+    renderDashboard();
+  });
+
+  // Round checkboxes
+  container.querySelectorAll(".round-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.rkind;
+      const bidx = btn.dataset.bidx;
+      const rnum = btn.dataset.rnum;
+      if (kind === "warmup") {
+        st.warmupRounds = st.warmupRounds || {};
+        st.warmupRounds[rnum] = !st.warmupRounds[rnum];
+      } else {
+        st.blockRounds = st.blockRounds || {};
+        st.blockRounds[bidx] = st.blockRounds[bidx] || {};
+        st.blockRounds[bidx][rnum] = !st.blockRounds[bidx][rnum];
+      }
+      if (st.status === "ready") st.status = "progress";
+      saveState();
+      btn.classList.toggle("checked");
+      renderOpsBoard();
+    });
+  });
+
+  // Block lift weight & RPE logs
+  container.querySelectorAll("[data-blk-wt]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const idx = inp.dataset.blkWt;
+      const liftName = inp.dataset.liftName;
+      st.blockLogs = st.blockLogs || {};
+      st.blockLogs[idx] = st.blockLogs[idx] || {};
+      st.blockLogs[idx].weight = inp.value;
+      st.blockLogs[idx].lift = liftName;
+      if (inp.value && !isNaN(parseFloat(inp.value))) {
+        state.liftBaselines[liftName] = parseFloat(inp.value);
+      }
+      if (st.status === "ready") st.status = "progress";
+      saveState();
+      renderDashboard();
+      showToast(`Saved ${liftName}: ${inp.value} lbs`);
+    });
+  });
+
+  container.querySelectorAll("[data-blk-rpe]").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const idx = sel.dataset.blkRpe;
+      st.blockLogs = st.blockLogs || {};
+      st.blockLogs[idx] = st.blockLogs[idx] || {};
+      st.blockLogs[idx].rpe = sel.value;
+      saveState();
+      renderDashboard();
+    });
+  });
+
+  // RPE Ramp Helper modal
+  container.querySelectorAll("[data-open-ramp]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openRpeModal(btn.dataset.openRamp, parseInt(btn.dataset.rampRounds, 10) || 6);
+    });
+  });
+
+  // Cardio log (with live pace auto-calculation from Distance + Duration)
+  function parseDurationToSeconds(raw) {
+    const t = String(raw || "").trim();
+    if (!t) return NaN;
+    if (t.includes(":")) {
+      const parts = t.split(":").map(p => Number(p));
+      if (parts.some(n => isNaN(n) || n < 0)) return NaN;
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return NaN;
+    }
+    const mins = parseFloat(t);
+    return (!isNaN(mins) && mins > 0) ? mins * 60 : NaN;
+  }
+
+  function autoCalcCardioPace() {
+    const distEl = document.getElementById("cardio-dist");
+    const timeEl = document.getElementById("cardio-time");
+    const paceEl = document.getElementById("cardio-pace");
+    if (!distEl || !timeEl || !paceEl) return;
+    const dist = parseFloat(distEl.value);
+    const totalSec = parseDurationToSeconds(timeEl.value);
+    if (!isNaN(dist) && dist > 0 && !isNaN(totalSec) && totalSec > 0) {
+      const secPerMi = Math.round(totalSec / dist);
+      const m = Math.floor(secPerMi / 60);
+      const sec = secPerMi % 60;
+      const formatted = `${m}:${String(sec).padStart(2, "0")} /mi`;
+      paceEl.value = formatted;
+      st.cardioLog = st.cardioLog || {};
+      st.cardioLog.pace = formatted;
+    }
+  }
+
+  ["dist", "time", "pace", "ruckWt"].forEach((field, i) => {
+    const id = ["cardio-dist", "cardio-time", "cardio-pace", "cardio-ruck"][i];
+    const el = document.getElementById(id);
+    if (el) {
+      const saveCardio = () => {
+        st.cardioLog = st.cardioLog || {};
+        st.cardioLog[field] = el.value;
+        if (field === "dist" || field === "time") autoCalcCardioPace();
+        if (st.status === "ready") st.status = "progress";
+        saveState();
+        renderDashboard();
+      };
+      el.addEventListener("change", saveCardio);
+      if (field === "dist" || field === "time") {
+        el.addEventListener("input", () => {
+          st.cardioLog = st.cardioLog || {};
+          st.cardioLog[field] = el.value;
+          autoCalcCardioPace();
+        });
+      }
+    }
+  });
+
+  // Optional status buttons
+  container.querySelectorAll("[data-opt-set]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.optSet;
+      st.optionalStatus = st.optionalStatus === val ? "none" : val;
+      saveState();
+      renderExecuteView();
+      renderOpsBoard();
+      renderDashboard();
+    });
+  });
+
+  // Progress & Journal live auto-save + explicit save buttons
+  function syncSessionProgress(markComplete = false, notify = false) {
+    st.loggedDate = document.getElementById("exec-log-date").value || new Date().toISOString().slice(0, 10);
+    st.durationMin = document.getElementById("exec-duration").value.trim();
+    st.sessionRpe = document.getElementById("exec-srpe").value;
+    st.readiness = document.getElementById("exec-readiness").value;
+    st.bodyweight = document.getElementById("exec-bw").value.trim();
+    st.extraScores = document.getElementById("exec-extra-scores").value.trim();
+    st.notes = document.getElementById("exec-notes").value;
+    st.lastSavedAt = new Date().toISOString();
+    if (markComplete) {
+      st.status = "done";
+      st.completedAt = st.lastSavedAt;
+    } else if (st.status === "ready") {
+      st.status = "progress";
+    }
+    saveState();
+    const ind = document.getElementById("exec-save-indicator");
+    if (ind) {
+      ind.className = "badge badge-done";
+      ind.textContent = `Saved ${new Date(st.lastSavedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} ✓`;
+    }
+    renderOpsBoard();
+    renderJournalTab();
+    renderDashboard();
+    if (markComplete) {
+      renderExecuteView();
+      showToast(`Week ${w} Session ${s} saved & marked COMPLETE ✓`);
+    } else if (notify) {
+      showToast(`Progress & Journal saved for Week ${w} Session ${s} ✓`);
+    }
+  }
+
+  ["exec-log-date", "exec-duration", "exec-srpe", "exec-readiness", "exec-bw", "exec-extra-scores"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", () => syncSessionProgress(false, false));
+  });
+  document.getElementById("exec-notes").addEventListener("input", () => syncSessionProgress(false, false));
+  document.getElementById("btn-save-progress").addEventListener("click", () => syncSessionProgress(false, true));
+  document.getElementById("btn-save-and-complete").addEventListener("click", () => syncSessionProgress(true, true));
+  document.getElementById("btn-view-journal").addEventListener("click", () => switchTab("journal"));
+
+  // Timer launch buttons
+  container.querySelectorAll("[data-launch-timer]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cfg = JSON.parse(btn.dataset.launchTimer);
+      launchTimerPreset(cfg);
+    });
+  });
+
+  // Exercise link clicks
+  bindExerciseLinks(container);
+}
+
+function renderRoundButtons(kind, bidx, count, checkedMap) {
+  let html = `<div class="rounds-row"><span style="font-size:11px; color:var(--text-muted); font-weight:700; margin-right:4px;">ROUNDS:</span>`;
+  for (let i = 1; i <= count; i++) {
+    const on = !!checkedMap[i];
+    html += `<button class="round-btn ${on ? "checked" : ""}" data-rkind="${kind}" data-bidx="${bidx}" data-rnum="${i}">${i}</button>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+/* ==========================================================================
+   6. TACTICAL TIMER ENGINE (WEB AUDIO BEEPS + FLOATING DOCK)
+   ========================================================================== */
+
+const timerState = {
+  mode: "countdown", // countdown | emom | interval | stopwatch
+  workSec: 60,
+  restSec: 60,
+  rounds: 1,
+  currentRound: 1,
+  phase: "WORK", // WORK | REST
+  remaining: 60,
+  elapsed: 0,
+  running: false,
+  intervalId: null,
+  label: "1:00 Rest"
+};
+
+let audioCtx = null;
+function playBeep(freq = 880, dur = 0.14) {
+  const soundOn = document.getElementById("timer-sound")?.checked;
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function renderTimerConfig() {
+  const area = document.getElementById("timer-config-area");
+  document.querySelectorAll("[data-tmode]").forEach(b => {
+    b.classList.toggle("btn-primary", b.dataset.tmode === timerState.mode);
+  });
+
+  if (timerState.mode === "countdown") {
+    area.innerHTML = `
+      <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+        <div class="field">
+          <label>Countdown Seconds</label>
+          <input type="number" id="tc-work" value="${timerState.workSec}" min="5" step="5">
+        </div>
+        <div class="field" style="display:flex; align-items:flex-end; gap:5px;">
+          <button class="btn btn-sm" data-quick-sec="30">30s</button>
+          <button class="btn btn-sm" data-quick-sec="60">1:00</button>
+          <button class="btn btn-sm" data-quick-sec="120">2:00</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("tc-work").addEventListener("change", e => {
+      timerState.workSec = Math.max(5, parseInt(e.target.value, 10) || 60);
+      resetTimer();
+    });
+    area.querySelectorAll("[data-quick-sec]").forEach(b => b.addEventListener("click", () => {
+      timerState.workSec = parseInt(b.dataset.quickSec, 10);
+      document.getElementById("tc-work").value = timerState.workSec;
+      resetTimer();
+    }));
+  } else if (timerState.mode === "emom") {
+    area.innerHTML = `
+      <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+        <div class="field">
+          <label>Interval Length (sec)</label>
+          <input type="number" id="tc-work" value="${timerState.workSec}" min="10" step="5">
+        </div>
+        <div class="field">
+          <label>Total Rounds</label>
+          <input type="number" id="tc-rounds" value="${timerState.rounds}" min="1" max="60">
+        </div>
+      </div>
+    `;
+    document.getElementById("tc-work").addEventListener("change", e => { timerState.workSec = Math.max(10, parseInt(e.target.value, 10) || 60); resetTimer(); });
+    document.getElementById("tc-rounds").addEventListener("change", e => { timerState.rounds = Math.max(1, parseInt(e.target.value, 10) || 10); resetTimer(); });
+  } else if (timerState.mode === "interval") {
+    area.innerHTML = `
+      <div class="log-row" style="border-top:none; margin-top:0; padding-top:0;">
+        <div class="field"><label>Work (sec)</label><input type="number" id="tc-work" value="${timerState.workSec}" min="5"></div>
+        <div class="field"><label>Rest (sec)</label><input type="number" id="tc-rest" value="${timerState.restSec}" min="5"></div>
+        <div class="field"><label>Rounds</label><input type="number" id="tc-rounds" value="${timerState.rounds}" min="1"></div>
+      </div>
+    `;
+    document.getElementById("tc-work").addEventListener("change", e => { timerState.workSec = Math.max(5, parseInt(e.target.value, 10) || 60); resetTimer(); });
+    document.getElementById("tc-rest").addEventListener("change", e => { timerState.restSec = Math.max(5, parseInt(e.target.value, 10) || 60); resetTimer(); });
+    document.getElementById("tc-rounds").addEventListener("change", e => { timerState.rounds = Math.max(1, parseInt(e.target.value, 10) || 8); resetTimer(); });
+  } else {
+    area.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">Stopwatch counts upward for timed runs, rucks, and “for time” metcons.</div>`;
+  }
+}
+
+function updateTimerDisplay() {
+  const txt = timerState.mode === "stopwatch" ? fmtClock(timerState.elapsed) : fmtClock(timerState.remaining);
+  document.getElementById("timer-main-display").textContent = txt;
+  document.getElementById("dock-clock").textContent = txt;
+
+  const status = !timerState.running
+    ? (timerState.elapsed > 0 || (timerState.mode !== "stopwatch" && timerState.remaining < timerState.workSec) ? "PAUSED" : "READY")
+    : (timerState.mode === "interval" ? timerState.phase : timerState.mode.toUpperCase());
+
+  document.getElementById("timer-status-label").textContent = `${timerState.label} · ${status}`;
+  document.getElementById("dock-label").textContent = `${timerState.label} (${status})`;
+
+  const rndTxt = timerState.mode === "stopwatch" ? "Elapsed" : `Round ${timerState.currentRound} / ${timerState.rounds}`;
+  document.getElementById("timer-round-display").textContent = rndTxt;
+  document.getElementById("dock-round").textContent = rndTxt;
+  document.getElementById("dock-toggle").textContent = timerState.running ? "Pause" : "Start";
+
+  // Keep Focus Timer Modal synced if open
+  const fClock = document.getElementById("focus-timer-clock");
+  if (fClock) {
+    fClock.textContent = txt;
+    document.getElementById("focus-timer-status").textContent = `${timerState.label} · ${status}`;
+    document.getElementById("focus-timer-round").textContent = rndTxt;
+    document.getElementById("focus-timer-toggle").textContent = timerState.running ? "Pause" : "Start";
+  }
+}
+
+function openTimerFocusModal() {
+  openModal("Tactical Timer — Focus View", `
+    <div style="text-align:center; padding:8px 0;">
+      <div id="focus-timer-status" style="font-size:13px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent);"></div>
+      <div id="focus-timer-clock" style="font-family:var(--font-mono); font-size:72px; font-weight:800; line-height:1.1; margin:14px 0;">00:00</div>
+      <div id="focus-timer-round" style="font-size:15px; color:var(--text-muted); margin-bottom:18px;"></div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-primary" id="focus-timer-toggle">Pause</button>
+        <button class="btn btn-danger" id="focus-timer-reset">Reset</button>
+        ${timerState.mode === "countdown" ? `<button class="btn" id="focus-timer-plus15">+15s</button>` : ""}
+      </div>
+      <button class="btn btn-sm" id="focus-timer-gotab" style="width:100%;">Open Full Timer Settings &amp; Presets</button>
+    </div>
+  `);
+  updateTimerDisplay();
+  document.getElementById("focus-timer-toggle").addEventListener("click", () => timerState.running ? pauseTimer() : startTimer());
+  document.getElementById("focus-timer-reset").addEventListener("click", resetTimer);
+  const plus15 = document.getElementById("focus-timer-plus15");
+  if (plus15) {
+    plus15.addEventListener("click", () => {
+      timerState.remaining += 15;
+      updateTimerDisplay();
+    });
+  }
+  document.getElementById("focus-timer-gotab").addEventListener("click", () => {
+    closeModal();
+    switchTab("timers");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function startTimer() {
+  if (timerState.running) return;
+  timerState.running = true;
+  document.getElementById("timer-dock").classList.add("visible");
+  playBeep(660, 0.1);
+  timerState.intervalId = setInterval(() => {
+    if (timerState.mode === "stopwatch") {
+      timerState.elapsed++;
+      updateTimerDisplay();
+      return;
+    }
+    timerState.remaining--;
+    if (timerState.remaining > 0 && timerState.remaining <= 3) playBeep(520, 0.08);
+    if (timerState.remaining <= 0) {
+      playBeep(980, 0.22);
+      if (timerState.mode === "countdown") {
+        pauseTimer();
+        timerState.remaining = 0;
+        showToast("Timer complete!");
+      } else if (timerState.mode === "emom") {
+        if (timerState.currentRound < timerState.rounds) {
+          timerState.currentRound++;
+          timerState.remaining = timerState.workSec;
+        } else {
+          pauseTimer();
+          showToast("EMOM complete!");
+        }
+      } else if (timerState.mode === "interval") {
+        if (timerState.phase === "WORK") {
+          timerState.phase = "REST";
+          timerState.remaining = timerState.restSec;
+        } else {
+          if (timerState.currentRound < timerState.rounds) {
+            timerState.currentRound++;
+            timerState.phase = "WORK";
+            timerState.remaining = timerState.workSec;
+          } else {
+            pauseTimer();
+            showToast("Intervals complete!");
+          }
+        }
+      }
+    }
+    updateTimerDisplay();
+  }, 1000);
+  updateTimerDisplay();
+}
+
+function pauseTimer() {
+  timerState.running = false;
+  clearInterval(timerState.intervalId);
+  updateTimerDisplay();
+}
+
+function resetTimer() {
+  pauseTimer();
+  timerState.currentRound = 1;
+  timerState.phase = "WORK";
+  timerState.remaining = timerState.workSec;
+  timerState.elapsed = 0;
+  updateTimerDisplay();
+}
+
+function launchTimerPreset(cfg) {
+  pauseTimer();
+  timerState.mode = cfg.mode;
+  timerState.workSec = cfg.work || 60;
+  timerState.restSec = cfg.rest || 60;
+  timerState.rounds = cfg.rounds || 1;
+  timerState.label = cfg.label || "Timer";
+  renderTimerConfig();
+  resetTimer();
+  startTimer();
+  showToast(`Started ${timerState.label}`);
+}
+
+const TIMER_PRESETS = [
+  { label: "30s Mobility / Stretch", desc: "Instep, Hip Flexor, Pigeon stretches", mode: "countdown", work: 30, rounds: 1 },
+  { label: "1:00 Rest / Foam Roll", desc: "Standard lifting rest & recovery", mode: "countdown", work: 60, rounds: 1 },
+  { label: "2:00 Sprint Rest", desc: "Week 3 Session 4 (400M Sprint recovery)", mode: "countdown", work: 120, rounds: 1 },
+  { label: "10-Round Barbell EMOM", desc: "Weeks 2, 5, 10 Optional 65# Complex EMOM", mode: "emom", work: 60, rounds: 10 },
+  { label: "20-Minute DB Snatch EMOM", desc: "Week 8 Session 4 (4 DB snatches + 5 burpees)", mode: "emom", work: 60, rounds: 20 },
+  { label: "20x 30s Suicide Sprints", desc: "Week 7 Session 4 (Buckner turf every 30s)", mode: "emom", work: 30, rounds: 20 },
+  { label: "10x 1m Tempo / 1m Easy", desc: "Week 4 Session 3 (20-min Tempo interval)", mode: "interval", work: 60, rest: 60, rounds: 10 },
+  { label: "20x 30s Hard / 30s Easy", desc: "Week 8 Session 1 (Built-in run strides)", mode: "interval", work: 30, rest: 30, rounds: 20 },
+  { label: "Run / Ruck Stopwatch", desc: "Track 45–90m runs & 3–5 mi rucks", mode: "stopwatch", work: 0, rounds: 1 }
+];
+
+function renderTimerPresets() {
+  const list = document.getElementById("timer-presets-list");
+  list.innerHTML = TIMER_PRESETS.map((p, i) => `
+    <div class="card-flat" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <div style="font-weight:700; font-size:13.5px;">${p.label}</div>
+        <div style="font-size:12px; color:var(--text-muted);">${p.desc}</div>
+      </div>
+      <button class="btn btn-sm btn-primary" data-preset-idx="${i}">Launch</button>
+    </div>
+  `).join("");
+  list.querySelectorAll("[data-preset-idx]").forEach(b => {
+    b.addEventListener("click", () => launchTimerPreset(TIMER_PRESETS[parseInt(b.dataset.presetIdx, 10)]));
+  });
+}
+
+/* ==========================================================================
+   7. RENDERING: PACE & RPE ENGINE
+   ========================================================================== */
+
+function renderPacingTab() {
+  const activeKey = state.paceTier;
+  document.getElementById("pacing-active-label").textContent = `Active: ${PACE_TIERS[activeKey].label}`;
+
+  const zoneKeys = ["Z1", "Z2", "Z3", "Z4", "Z5", "SPRINT400", "STRIDES"];
+  const zoneHeaders = ["Z1", "Z2 / Easy", "Z3 / Tempo", "Z4 / Threshold", "Z5 / Anaerobic", "400M Sprint", "Strides"];
+
+  let tbl = `<table><thead><tr><th>4-Mile Benchmark</th>${zoneHeaders.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+  ["36", "32", "28", "26"].forEach(k => {
+    const t = PACE_TIERS[k];
+    tbl += `<tr class="${k === activeKey ? "active-tier" : ""}" style="cursor:pointer;" data-pick-tier="${k}">
+      <td>${t.label} ${k === activeKey ? "★" : ""}</td>
+      ${zoneKeys.map(zk => `<td style="font-family:var(--font-mono); font-size:12px;">${t.zones[zk].pace}</td>`).join("")}
+    </tr>`;
+  });
+  tbl += `</tbody></table>`;
+  const wrap = document.getElementById("pace-table-wrap");
+  wrap.innerHTML = tbl;
+  wrap.querySelectorAll("[data-pick-tier]").forEach(tr => {
+    tr.addEventListener("click", () => {
+      state.paceTier = tr.dataset.pickTier;
+      document.getElementById("pace-tier-select").value = state.paceTier;
+      saveState();
+      renderAll();
+      showToast(`Pace benchmark set to ${PACE_TIERS[state.paceTier].label}`);
+    });
+  });
+
+  // Run Zone Explanations (with personalized HR + Pace)
+  document.getElementById("run-zones-grid").innerHTML = RUN_EXPLANATIONS.map(z => {
+    const zt = getZoneTarget(z.key);
+    return `
+      <div class="card-flat">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+          <strong style="color:var(--info);">${z.name}</strong>
+          <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--accent);">${escapeHtml(zt.pace.split(" ")[0])}${zt.hrStr ? ` · ${escapeHtml(zt.hrStr)}` : ""}</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted);">
+          <div><strong>Effort:</strong> ${z.effort}</div>
+          <div><strong>Purpose:</strong> ${z.purpose}</div>
+          <div><strong>Feel:</strong> ${z.feel}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // RPE Reference Table
+  document.getElementById("rpe-ref-table").innerHTML = `
+    <table>
+      <thead><tr><th>RPE</th><th>Effort</th><th>Description</th></tr></thead>
+      <tbody>
+        ${RPE_CHART.map(r => `<tr><td style="font-weight:800; color:var(--accent); white-space:nowrap;">${r.rpe}</td><td style="font-weight:700;">${r.label}</td><td style="color:var(--text-muted);">${r.desc}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  `;
+
+  generateRpeRamp();
+}
+
+function buildRampSteps(startWt, targetWt, rounds) {
+  const workSets = rounds >= 8 ? 2 : 2;
+  const rampRounds = Math.max(1, rounds - workSets);
+  const steps = [];
+  for (let r = 1; r <= rounds; r++) {
+    let wt, rpe, note;
+    if (r === 1) {
+      wt = startWt; rpe = "RPE 3"; note = "Warm-up";
+    } else if (r <= rampRounds) {
+      const frac = (r - 1) / rampRounds;
+      wt = Math.round((startWt + (targetWt - startWt) * frac) / 5) * 5;
+      rpe = frac < 0.45 ? "RPE 4" : frac < 0.8 ? "RPE 5" : "RPE 6";
+      note = "Build";
+    } else {
+      wt = Math.round(targetWt / 5) * 5;
+      rpe = r === rounds ? "RPE 7" : "RPE 6–7";
+      note = "Working Set (Hold)";
+    }
+    steps.push({ round: r, wt, rpe, note });
+  }
+  return steps;
+}
+
+function generateRpeRamp() {
+  const startWt = parseFloat(document.getElementById("rpe-start-wt").value) || 45;
+  const targetWt = parseFloat(document.getElementById("rpe-target-wt").value) || 135;
+  const rounds = parseInt(document.getElementById("rpe-rounds").value, 10) || 8;
+  const steps = buildRampSteps(startWt, targetWt, rounds);
+
+  document.getElementById("rpe-ramp-output").innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Round</th><th>Load</th><th>Target RPE</th><th>Phase</th></tr></thead>
+        <tbody>
+          ${steps.map(s => `
+            <tr class="${s.note.includes("Working") ? "active-tier" : ""}">
+              <td style="font-family:var(--font-mono); font-weight:700;">Round ${s.round}</td>
+              <td style="font-family:var(--font-mono); font-weight:800;">${s.wt} lbs</td>
+              <td>${s.rpe}</td>
+              <td style="color:var(--text-muted);">${s.note}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function openRpeModal(liftName, rounds) {
+  const base = state.liftBaselines[liftName] || 135;
+  const start = base <= 95 ? 45 : Math.max(45, Math.round((base * 0.45) / 5) * 5);
+  const steps = buildRampSteps(start, base, rounds);
+  openModal(`RPE Weight Ramp — ${liftName}`, `
+    <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Based on your working weight of <strong>${base} lbs</strong> (${rounds} rounds). Adjust in the Pace &amp; RPE tab or log your new working weight directly in the session block.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Round</th><th>Suggested Load</th><th>RPE</th><th>Phase</th></tr></thead>
+        <tbody>
+          ${steps.map(s => `<tr class="${s.note.includes("Working") ? "active-tier" : ""}"><td>R${s.round}</td><td style="font-family:var(--font-mono); font-weight:800;">${s.wt} lbs</td><td>${s.rpe}</td><td>${s.note}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `);
+}
+
+/* ==========================================================================
+   7B. PERSONAL INFO & EDITABLE HR ZONES TAB
+   ========================================================================== */
+
+function renderProfileTab() {
+  const p = state.profile;
+  document.getElementById("prof-name").value = p.name || "";
+  document.getElementById("prof-unit").value = p.unit || "";
+  document.getElementById("prof-start-date").value = p.startDate || "";
+  document.getElementById("prof-goal-date").value = p.goalDate || "";
+  document.getElementById("prof-age").value = p.age || 28;
+  document.getElementById("prof-rhr").value = p.rhr || 55;
+  document.getElementById("prof-mhr").value = p.mhr || 192;
+  document.getElementById("prof-hr-method").value = p.hrMethod || "karvonen";
+
+  const wrap = document.getElementById("profile-zones-table");
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Zone</th>
+          <th>HR Min (bpm)</th>
+          <th>HR Max (bpm)</th>
+          <th>Target Pace (Editable)</th>
+          <th>Live Workout Badge</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${RUN_EXPLANATIONS.map(z => {
+          const zt = getZoneTarget(z.key);
+          return `
+            <tr>
+              <td><strong style="color:var(--info);">${z.name}</strong></td>
+              <td><input type="number" min="50" max="230" value="${escapeHtml(zt.hrMin)}" data-zhr-min="${z.key}" style="width:82px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--font-mono);"></td>
+              <td><input type="number" min="50" max="230" value="${escapeHtml(zt.hrMax)}" data-zhr-max="${z.key}" style="width:82px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--font-mono);"></td>
+              <td><input type="text" value="${escapeHtml(zt.pace)}" data-zpace="${z.key}" style="width:100%; min-width:170px; background:var(--bg-input); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:12px;"></td>
+              <td><span class="badge badge-pace">${z.key}: ${escapeHtml(zt.combined)}</span></td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+
+  wrap.querySelectorAll("[data-zhr-min]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const k = inp.dataset.zhrMin;
+      state.hrZones[k] = state.hrZones[k] || {};
+      state.hrZones[k].min = parseInt(inp.value, 10) || "";
+      saveState();
+      renderAll();
+    });
+  });
+
+  wrap.querySelectorAll("[data-zhr-max]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const k = inp.dataset.zhrMax;
+      state.hrZones[k] = state.hrZones[k] || {};
+      state.hrZones[k].max = parseInt(inp.value, 10) || "";
+      saveState();
+      renderAll();
+    });
+  });
+
+  wrap.querySelectorAll("[data-zpace]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      const k = inp.dataset.zpace;
+      const val = inp.value.trim();
+      if (val) state.customPaces[k] = val;
+      else delete state.customPaces[k];
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+/* ==========================================================================
+   8. RENDERING: EXERCISE LIBRARY & MODALS
+   ========================================================================== */
+
+function renderExerciseLibrary() {
+  const q = (document.getElementById("ex-search").value || "").toLowerCase().trim();
+  const cat = document.getElementById("ex-cat-filter").value;
+  const list = EXERCISES.filter(ex => {
+    if (cat !== "all" && ex.cat !== cat) return false;
+    if (q && !ex.name.toLowerCase().includes(q) && !ex.desc.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("ex-library-grid").innerHTML = list.map(ex => `
+    <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <strong style="font-size:15px;">${ex.name}</strong>
+        <span class="badge badge-ready">${ex.cat}</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-muted); flex:1;">${ex.desc}</div>
+      <div>
+        <a href="${ex.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-info" style="width:100%;">▶ Watch YouTube Demo</a>
+      </div>
+    </div>
+  `).join("") || `<div class="card-flat">No matching exercises found.</div>`;
+}
+
+function bindExerciseLinks(root) {
+  root.querySelectorAll(".ex-link").forEach(el => {
+    el.addEventListener("click", () => {
+      const ex = EXERCISES.find(x => x.id === el.dataset.exId);
+      if (!ex) return;
+      openModal(ex.name, `
+        <div style="margin-bottom:10px;"><span class="badge badge-cat">${ex.cat}</span></div>
+        <p style="font-size:14px; line-height:1.6; margin-top:0;">${ex.desc}</p>
+        <a href="${ex.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">▶ Watch Demo Video on YouTube</a>
+      `);
+    });
+  });
+}
+
+function openModal(title, html) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-body").innerHTML = html;
+  document.getElementById("modal-backdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modal-backdrop").classList.remove("open");
+}
+
+/* ==========================================================================
+   8B. TRAINING JOURNAL & PROGRESS LOG TAB
+   ========================================================================== */
+
+function collectJournalItems() {
+  const items = [];
+  // Standalone journal entries
+  (state.journal || []).forEach(entry => {
+    items.push({
+      kind: "note",
+      id: entry.id,
+      date: entry.date || (entry.createdAt ? entry.createdAt.slice(0, 10) : ""),
+      sortKey: entry.date || (entry.createdAt || ""),
+      tag: entry.tag || "General",
+      readiness: entry.readiness || "",
+      bodyweight: entry.bodyweight || "",
+      title: entry.title || "Journal Note",
+      body: entry.body || ""
+    });
+  });
+
+  // Session progress & journal logs
+  PROGRAM_WEEKS.forEach(wk => {
+    wk.sessions.forEach(rawS => {
+      const st = getSessionState(wk.week, rawS.session);
+      const s = getEffectiveSession(wk.week, rawS.session);
+      const hasLifts = st.blockLogs && Object.values(st.blockLogs).some(l => l.weight);
+      const hasCardio = st.cardioLog && (st.cardioLog.dist || st.cardioLog.time || st.cardioLog.pace || st.cardioLog.ruckWt);
+      const hasLog = !!(
+        (st.notes && st.notes.trim()) ||
+        st.extraScores ||
+        st.durationMin ||
+        st.sessionRpe ||
+        st.readiness ||
+        st.status === "done" ||
+        hasLifts ||
+        hasCardio
+      );
+      if (!hasLog) return;
+
+      const summaryParts = [];
+      if (st.durationMin) summaryParts.push(`${st.durationMin} min`);
+      if (st.sessionRpe) summaryParts.push(`RPE ${st.sessionRpe}`);
+      if (hasLifts) {
+        Object.values(st.blockLogs).forEach(l => {
+          if (l.weight) summaryParts.push(`${l.lift || "Lift"}: ${l.weight} lb${l.rpe ? ` @RPE ${l.rpe}` : ""}`);
+        });
+      }
+      if (hasCardio) {
+        const c = st.cardioLog;
+        const cStr = [c.dist ? `${c.dist} mi` : "", c.time || "", c.pace || "", c.ruckWt ? `${c.ruckWt} lb ruck` : ""].filter(Boolean).join(" · ");
+        if (cStr) summaryParts.push(cStr);
+      }
+      if (st.extraScores) summaryParts.push(st.extraScores);
+
+      const dateStr = st.loggedDate || (st.completedAt ? st.completedAt.slice(0, 10) : "") || (st.lastSavedAt ? st.lastSavedAt.slice(0, 10) : "");
+      items.push({
+        kind: "session",
+        week: wk.week,
+        session: rawS.session,
+        status: st.status,
+        date: dateStr,
+        sortKey: st.lastSavedAt || st.completedAt || dateStr || `0000-W${String(wk.week).padStart(2, "0")}-S${rawS.session}`,
+        tag: `Week ${wk.week} · Session ${rawS.session}`,
+        readiness: st.readiness || "",
+        bodyweight: st.bodyweight || "",
+        title: s.focus,
+        metrics: summaryParts.join(" | "),
+        body: st.notes || ""
+      });
+    });
+  });
+
+  items.sort((a, b) => String(b.sortKey).localeCompare(String(a.sortKey)));
+  return items;
+}
+
+function renderJournalTab() {
+  const dateEl = document.getElementById("j-date");
+  if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+
+  const allItems = collectJournalItems();
+  const badge = document.getElementById("nav-journal-badge");
+  if (badge) badge.textContent = allItems.length;
+
+  const q = (document.getElementById("j-search")?.value || "").toLowerCase().trim();
+  const filter = document.getElementById("j-filter")?.value || "all";
+
+  const filtered = allItems.filter(it => {
+    if (filter === "session" && it.kind !== "session") return false;
+    if (filter === "note" && it.kind !== "note") return false;
+    if (filter === "fatigue" && it.readiness !== "Amber" && it.readiness !== "Red") return false;
+    if (q) {
+      const hay = `${it.tag} ${it.title} ${it.metrics || ""} ${it.body} ${it.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const feed = document.getElementById("journal-feed");
+  if (!feed) return;
+  if (!filtered.length) {
+    feed.innerHTML = `<div class="card-flat" style="font-size:13px; color:var(--text-muted);">No saved progress logs or journal entries match yet. Log a session or add a field note on the left to build your operational history.</div>`;
+    return;
+  }
+
+  feed.innerHTML = filtered.map(it => {
+    const rBadge = it.readiness === "Green"
+      ? `<span class="badge badge-done">Green</span>`
+      : it.readiness === "Amber"
+      ? `<span class="badge badge-alibi">Amber</span>`
+      : it.readiness === "Red"
+      ? `<span class="badge" style="background:var(--danger-bg); color:var(--danger); border:1px solid rgba(239,68,68,.35);">Red</span>`
+      : "";
+
+    return `
+      <div class="card-flat">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="badge ${it.kind === "session" ? "badge-cat" : "badge-opt"}">${escapeHtml(it.tag)}</span>
+            ${it.date ? `<span style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);">${escapeHtml(it.date)}</span>` : ""}
+            ${rBadge}
+            ${it.bodyweight ? `<span class="badge badge-ready">${escapeHtml(it.bodyweight)} lb</span>` : ""}
+          </div>
+          <div style="display:flex; gap:5px;">
+            ${it.kind === "session"
+              ? `<button class="btn btn-sm" data-j-open-w="${it.week}" data-j-open-s="${it.session}">Open Session</button>`
+              : `<button class="btn btn-sm btn-danger" data-j-del="${escapeHtml(it.id)}">Delete</button>`}
+          </div>
+        </div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${escapeHtml(it.title)}</div>
+        ${it.metrics ? `<div style="font-size:12px; font-family:var(--font-mono); color:var(--info); margin-bottom:6px;">${escapeHtml(it.metrics)}</div>` : ""}
+        ${it.body ? `<div style="font-size:13px; color:var(--text-muted); white-space:pre-line;">${escapeHtml(it.body)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  feed.querySelectorAll("[data-j-open-s]").forEach(btn => {
+    btn.addEventListener("click", () => openSession(parseInt(btn.dataset.jOpenW, 10), parseInt(btn.dataset.jOpenS, 10)));
+  });
+
+  feed.querySelectorAll("[data-j-del]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!confirm("Delete this journal entry?")) return;
+      state.journal = (state.journal || []).filter(x => x.id !== btn.dataset.jDel);
+      saveState();
+      renderJournalTab();
+      showToast("Journal entry deleted");
+    });
+  });
+}
+
+function exportJournalCsv() {
+  const items = collectJournalItems();
+  const rows = [["Date", "Type", "Tag", "Title", "Readiness", "Bodyweight", "Metrics", "JournalNotes"]];
+  items.forEach(it => {
+    rows.push([
+      it.date || "", it.kind, it.tag, it.title, it.readiness || "", it.bodyweight || "",
+      it.metrics || "", (it.body || "").replace(/\r?\n/g, " ")
+    ]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ranger-prep-ops-journal-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  showToast("Journal CSV exported");
+}
+
+/* ==========================================================================
+   9. RENDERING: READINESS DASHBOARD, PRINT CARD & EXPORTS
+   ========================================================================== */
+
+function renderDashboard() {
+  let totalCoreDone = 0;
+  let totalOptDone = 0;
+  let totalAlibi = 0;
+  let totalRuckMiles = 0;
+  const liftLogs = [];
+  const cardioLogs = [];
+
+  PROGRAM_WEEKS.forEach(wk => {
+    wk.sessions.forEach(s => {
+      const st = getSessionState(wk.week, s.session);
+      if (st.status === "done") totalCoreDone++;
+      if (st.status === "alibi") totalAlibi++;
+      if (st.optionalStatus === "stacked" || st.optionalStatus === "primary") totalOptDone++;
+
+      if (st.blockLogs) {
+        Object.values(st.blockLogs).forEach(l => {
+          if (l.weight) liftLogs.push({ week: wk.week, session: s.session, lift: l.lift || "Lift", weight: l.weight, rpe: l.rpe || "—" });
+        });
+      }
+      if (st.cardioLog && (st.cardioLog.dist || st.cardioLog.time || st.cardioLog.ruckWt)) {
+        if (st.cardioLog.ruckWt && st.cardioLog.dist) totalRuckMiles += parseFloat(st.cardioLog.dist) || 0;
+        cardioLogs.push({ week: wk.week, session: s.session, focus: s.focus, ...st.cardioLog });
+      }
+    });
+  });
+
+  const pct = Math.round((totalCoreDone / 50) * 100);
+
+  document.getElementById("dash-kpis").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">10-Week Readiness</div>
+      <div class="kpi-val" style="color:var(--success);">${pct}%</div>
+      <div class="kpi-sub">${totalCoreDone} of 50 core sessions</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Optional Two-a-Days</div>
+      <div class="kpi-val" style="color:var(--purple);">${totalOptDone}</div>
+      <div class="kpi-sub">Stacked or aerobic base</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Alibi Queue</div>
+      <div class="kpi-val" style="color:${totalAlibi ? "var(--warn)" : "var(--text)"};">${totalAlibi}</div>
+      <div class="kpi-sub">Sessions flagged for Saturday</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Active Benchmark</div>
+      <div class="kpi-val" style="color:var(--accent); font-size:20px; padding-top:4px;">${state.paceTier}m 4-Mi</div>
+      <div class="kpi-sub">Z2: ${escapeHtml(getZoneTarget("Z2").combined)}</div>
+    </div>
+  `;
+
+  // Matrix
+  let mHtml = `<div class="matrix-grid" style="min-width:480px;">
+    <div style="font-size:11px; font-weight:800; color:var(--text-muted);">WEEK</div>
+    ${[1,2,3,4,5].map(n => `<div style="text-align:center; font-size:11px; font-weight:800; color:var(--text-muted);">S${n}</div>`).join("")}
+    <div style="text-align:center; font-size:11px; font-weight:800; color:var(--text-muted);">SCORE</div>
+  `;
+  PROGRAM_WEEKS.forEach(wk => {
+    let wDone = 0;
+    mHtml += `<div style="font-weight:800; font-size:13px;">Week ${wk.week}</div>`;
+    wk.sessions.forEach(s => {
+      const st = getSessionState(wk.week, s.session);
+      if (st.status === "done") wDone++;
+      const cls = st.status === "done" ? "done" : st.status === "alibi" ? "alibi" : st.status === "progress" ? "prog" : "";
+      const sym = st.status === "done" ? "✓" : st.status === "alibi" ? "⚑" : st.status === "progress" ? "…" : "—";
+      const hasOpt = st.optionalStatus === "stacked" || st.optionalStatus === "primary";
+      mHtml += `<div class="matrix-cell ${cls}" data-mx-w="${wk.week}" data-mx-s="${s.session}" title="Week ${wk.week} Session ${s.session}: ${s.focus}">${sym}${hasOpt ? `<span class="opt-dot"></span>` : ""}</div>`;
+    });
+    mHtml += `<div style="text-align:center; font-family:var(--font-mono); font-size:12px; font-weight:700; color:${wDone === 5 ? "var(--success)" : "var(--text-muted)"};">${wDone}/5</div>`;
+  });
+  mHtml += `</div>`;
+  const mxEl = document.getElementById("dash-matrix");
+  mxEl.innerHTML = mHtml;
+  mxEl.querySelectorAll("[data-mx-s]").forEach(c => {
+    c.addEventListener("click", () => openSession(parseInt(c.dataset.mxW, 10), parseInt(c.dataset.mxS, 10)));
+  });
+
+  // Lifts table
+  document.getElementById("dash-lifts-table").innerHTML = liftLogs.length ? `
+    <table>
+      <thead><tr><th>Session</th><th>Movement</th><th>Weight</th><th>RPE</th></tr></thead>
+      <tbody>${liftLogs.slice().reverse().map(l => `<tr><td>W${l.week}·S${l.session}</td><td>${escapeHtml(l.lift)}</td><td style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(l.weight)} lbs</td><td>${escapeHtml(l.rpe)}</td></tr>`).join("")}</tbody>
+    </table>
+  ` : `<div style="padding:14px; font-size:12.5px; color:var(--text-muted);">No lifting weights logged yet. Enter working weights inside any strength session.</div>`;
+
+  // Cardio table
+  document.getElementById("dash-cardio-table").innerHTML = cardioLogs.length ? `
+    <table>
+      <thead><tr><th>Session</th><th>Dist</th><th>Time</th><th>Pace</th><th>Ruck</th></tr></thead>
+      <tbody>${cardioLogs.slice().reverse().map(c => `<tr><td>W${c.week}·S${c.session}</td><td>${escapeHtml(c.dist || "—")}</td><td>${escapeHtml(c.time || "—")}</td><td>${escapeHtml(c.pace || "—")}</td><td>${c.ruckWt ? escapeHtml(c.ruckWt) + " lb" : "—"}</td></tr>`).join("")}</tbody>
+    </table>
+  ` : `<div style="padding:14px; font-size:12.5px; color:var(--text-muted);">No runs or rucks logged yet. Log performance inside any aerobic or ruck session.</div>`;
+}
+
+function printWeeklyFieldCard() {
+  const w = state.activeWeek;
+  const wk = PROGRAM_WEEKS.find(x => x.week === w);
+  const tier = PACE_TIERS[state.paceTier];
+  const p = state.profile || {};
+  const soldierLine = [p.name, p.unit].filter(Boolean).join(" · ");
+
+  document.getElementById("print-area").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:10px;">
+      <div>
+        <h2 style="margin:0; font-size:18px;">RANGER PREP OPS — WEEK ${w} FIELD CARD ${soldierLine ? `(${escapeHtml(soldierLine)})` : ""}</h2>
+        <div style="font-size:11px;">Benchmark: ${tier.label} | Z2: ${escapeHtml(getZoneTarget("Z2").combined)} | Tempo: ${escapeHtml(getZoneTarget("Z3").combined)} | Threshold: ${escapeHtml(getZoneTarget("Z4").combined)}</div>
+      </div>
+      <div style="font-size:11px; font-weight:700;">Sessions 1–5 Any Order · Sat = Alibi</div>
+    </div>
+    ${wk.sessions.map(rawS => {
+      const s = getEffectiveSession(w, rawS.session);
+      const st = getSessionState(w, rawS.session);
+      const dLbl = getSessionDateLabel(w, st.scheduledDay);
+      return `
+        <div class="print-card">
+          <h3>[  ] Session ${s.session} (${escapeHtml(st.scheduledDay)}${dLbl ? ` · ${dLbl}` : ""}) — ${escapeHtml(s.focus)}${s.isEdited ? " [CUSTOM]" : ""}</h3>
+          <div class="print-grid">
+            <div><strong>WARM-UP:</strong>\n${escapeHtml(s.warmup)}\n\n<strong>OPTIONAL PM / STACKED:</strong>\n${escapeHtml(s.optional)}</div>
+            <div><strong>MAIN TRAINING:</strong>\n${escapeHtml(s.training.join("\n\n"))}</div>
+          </div>
+        </div>
+      `;
+    }).join("")}
+    <div style="margin-top:10px; font-size:10px; text-align:center; color:#444;">Built by Warring Digital Solutions · warringdigitalsolutions.com</div>
+  `;
+  window.print();
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ranger-prep-ops-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  showToast("JSON backup exported");
+}
+
+function exportCsv() {
+  const rows = [["Week", "Session", "Focus", "Status", "ScheduledDay", "LoggedDate", "DurationMin", "SessionRPE", "Readiness", "Bodyweight", "OptionalStatus", "CompletedAt", "CardioDist", "CardioTime", "CardioPace", "RuckWt", "LiftLogs", "ExtraScores", "Notes"]];
+  PROGRAM_WEEKS.forEach(wk => {
+    wk.sessions.forEach(rawS => {
+      const s = getEffectiveSession(wk.week, rawS.session);
+      const st = getSessionState(wk.week, rawS.session);
+      const lifts = st.blockLogs ? Object.values(st.blockLogs).filter(x => x.weight).map(x => `${x.lift || "Lift"}:${x.weight}lb@RPE${x.rpe || "?"}`).join("; ") : "";
+      rows.push([
+        wk.week, s.session, s.focus, st.status, st.scheduledDay || "", st.loggedDate || "",
+        st.durationMin || "", st.sessionRpe || "", st.readiness || "", st.bodyweight || "",
+        st.optionalStatus || "none", st.completedAt || "", st.cardioLog?.dist || "",
+        st.cardioLog?.time || "", st.cardioLog?.pace || "", st.cardioLog?.ruckWt || "",
+        lifts, st.extraScores || "", (st.notes || "").replace(/\r?\n/g, " ")
+      ]);
+    });
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ranger-prep-ops-logs-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  showToast("CSV logs exported");
+}
+
+/* ==========================================================================
+   10. NAVIGATION, THEME & INITIALIZATION
+   ========================================================================== */
+
+function switchTab(tabId) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+  if (tabId === "execute") renderExecuteView();
+  if (tabId === "journal") renderJournalTab();
+  if (tabId === "dashboard") renderDashboard();
+  if (tabId === "pacing") renderPacingTab();
+  if (tabId === "profile") renderProfileTab();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀" : "☾";
+  document.getElementById("meta-theme-color").setAttribute("content", state.theme === "dark" ? "#0d1117" : "#f1f4f8");
+}
+
+function renderAll() {
+  applyTheme();
+  document.getElementById("pace-tier-select").value = state.paceTier;
+  renderOpsBoard();
+  renderExecuteView();
+  renderJournalTab();
+  renderPacingTab();
+  renderProfileTab();
+  renderExerciseLibrary();
+  renderDashboard();
+}
+
+// Event Wiring
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById("pace-tier-select").addEventListener("change", e => {
+  state.paceTier = e.target.value;
+  saveState();
+  renderAll();
+  showToast(`Pace tier updated: ${PACE_TIERS[state.paceTier].label}`);
+});
+
+document.getElementById("btn-theme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+});
+
+document.getElementById("btn-doctrine").addEventListener("click", () => {
+  openModal("Program Doctrine — Read This First", `<div style="white-space:pre-line; font-size:13.5px; line-height:1.6;">${escapeHtml(DOCTRINE_TEXT)}</div>`);
+});
+
+document.getElementById("btn-print-week").addEventListener("click", printWeeklyFieldCard);
+document.getElementById("btn-dash-print").addEventListener("click", printWeeklyFieldCard);
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
+
+// Timer wiring
+document.querySelectorAll("[data-tmode]").forEach(b => {
+  b.addEventListener("click", () => {
+    timerState.mode = b.dataset.tmode;
+    timerState.label = b.textContent;
+    if (timerState.mode === "emom") { timerState.workSec = 60; timerState.rounds = 10; }
+    if (timerState.mode === "interval") { timerState.workSec = 60; timerState.restSec = 60; timerState.rounds = 10; }
+    if (timerState.mode === "countdown") { timerState.workSec = 60; timerState.rounds = 1; }
+    renderTimerConfig();
+    resetTimer();
+  });
+});
+document.getElementById("btn-timer-start").addEventListener("click", startTimer);
+document.getElementById("btn-timer-pause").addEventListener("click", pauseTimer);
+document.getElementById("btn-timer-reset").addEventListener("click", resetTimer);
+document.getElementById("dock-toggle").addEventListener("click", () => timerState.running ? pauseTimer() : startTimer());
+document.getElementById("dock-open").addEventListener("click", openTimerFocusModal);
+document.getElementById("dock-close").addEventListener("click", () => { pauseTimer(); document.getElementById("timer-dock").classList.remove("visible"); });
+
+// RPE Calculator wiring
+document.getElementById("rpe-lift-select").addEventListener("change", e => {
+  const lift = e.target.value;
+  const base = state.liftBaselines[lift] || 135;
+  document.getElementById("rpe-target-wt").value = base;
+  document.getElementById("rpe-start-wt").value = base <= 95 ? 45 : Math.max(45, Math.round((base * 0.45) / 5) * 5);
+  generateRpeRamp();
+});
+document.getElementById("btn-calc-rpe").addEventListener("click", generateRpeRamp);
+document.getElementById("btn-save-lift-base").addEventListener("click", () => {
+  const lift = document.getElementById("rpe-lift-select").value;
+  const wt = parseFloat(document.getElementById("rpe-target-wt").value);
+  if (wt > 0) {
+    state.liftBaselines[lift] = wt;
+    saveState();
+    showToast(`Saved ${lift} working weight: ${wt} lbs`);
+  }
+});
+
+// Profile & HR Zones wiring
+["prof-name", "prof-unit", "prof-start-date", "prof-goal-date", "prof-age", "prof-rhr", "prof-mhr", "prof-hr-method"].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("change", () => {
+    state.profile.name = document.getElementById("prof-name").value.trim();
+    state.profile.unit = document.getElementById("prof-unit").value.trim();
+    state.profile.startDate = document.getElementById("prof-start-date").value;
+    state.profile.goalDate = document.getElementById("prof-goal-date").value;
+    state.profile.age = parseInt(document.getElementById("prof-age").value, 10) || 28;
+    state.profile.rhr = parseInt(document.getElementById("prof-rhr").value, 10) || 55;
+    state.profile.mhr = parseInt(document.getElementById("prof-mhr").value, 10) || 192;
+    state.profile.hrMethod = document.getElementById("prof-hr-method").value;
+    saveState();
+    renderAll();
+  });
+});
+
+document.getElementById("btn-est-mhr").addEventListener("click", () => {
+  const age = parseInt(document.getElementById("prof-age").value, 10) || 28;
+  const est = Math.max(140, 220 - age);
+  state.profile.age = age;
+  state.profile.mhr = est;
+  document.getElementById("prof-mhr").value = est;
+  state.hrZones = computeHrZonesFromMetrics(state.profile.rhr, est, state.profile.hrMethod);
+  saveState();
+  renderAll();
+  showToast(`Estimated Max HR: ${est} bpm & updated HR zones`);
+});
+
+document.getElementById("btn-calc-hr-zones").addEventListener("click", () => {
+  const rhr = parseInt(document.getElementById("prof-rhr").value, 10) || 55;
+  const mhr = parseInt(document.getElementById("prof-mhr").value, 10) || 192;
+  const method = document.getElementById("prof-hr-method").value;
+  state.profile.rhr = rhr;
+  state.profile.mhr = mhr;
+  state.profile.hrMethod = method;
+  state.hrZones = computeHrZonesFromMetrics(rhr, mhr, method);
+  saveState();
+  renderAll();
+  showToast("HR zones recalculated & injected across program");
+});
+
+document.getElementById("btn-reset-custom-paces").addEventListener("click", () => {
+  state.customPaces = {};
+  saveState();
+  renderAll();
+  showToast("Zone paces reset to selected 4-mile benchmark");
+});
+
+// Journal & Log tab wiring
+document.getElementById("btn-save-journal").addEventListener("click", () => {
+  const title = document.getElementById("j-title").value.trim();
+  const body = document.getElementById("j-body").value.trim();
+  if (!title && !body) {
+    showToast("Enter a title or journal note first");
+    return;
+  }
+  state.journal = state.journal || [];
+  state.journal.unshift({
+    id: "j_" + Date.now(),
+    date: document.getElementById("j-date").value || new Date().toISOString().slice(0, 10),
+    tag: document.getElementById("j-tag").value,
+    readiness: document.getElementById("j-readiness").value,
+    bodyweight: document.getElementById("j-bw").value.trim(),
+    title: title || document.getElementById("j-tag").value,
+    body,
+    createdAt: new Date().toISOString()
+  });
+  document.getElementById("j-title").value = "";
+  document.getElementById("j-body").value = "";
+  saveState();
+  renderJournalTab();
+  showToast("Journal entry saved ✓");
+});
+document.getElementById("btn-export-journal-csv").addEventListener("click", exportJournalCsv);
+document.getElementById("j-search").addEventListener("input", renderJournalTab);
+document.getElementById("j-filter").addEventListener("change", renderJournalTab);
+
+// Exercise Library search
+document.getElementById("ex-search").addEventListener("input", renderExerciseLibrary);
+document.getElementById("ex-cat-filter").addEventListener("change", renderExerciseLibrary);
+
+// Exports & Import
+document.getElementById("btn-export-json").addEventListener("click", exportJson);
+document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
+document.getElementById("input-import-json").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state = Object.assign(defaultState(), parsed);
+      saveState();
+      renderAll();
+      showToast("Backup restored successfully");
+    } catch (err) {
+      showToast("Invalid JSON backup file");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+document.getElementById("btn-reset-all").addEventListener("click", () => {
+  if (!confirm("Reset all 10 weeks of training logs, weights, and settings?")) return;
+  state = defaultState();
+  saveState();
+  renderAll();
+  showToast("All data reset");
+});
+
+// Boot
+renderTimerConfig();
+renderTimerPresets();
+updateTimerDisplay();
+renderAll();
+</script>
+</body>
+</html>
