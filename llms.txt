@@ -23,6 +23,10 @@
   - What it does: Coordinates multi-vendor schedules, touch-friendly interactive venue floorplans, AI note parsing, and zero-login vendor check-in links in real time.
   - Who it's for: Event coordinators, venue managers, and local event planners.
 
+- **Christmas Light Estimator & Job Manager** (Live Web App / SaaS) — https://christmas-lights.warringdigitalsolutions.com/
+  - What it does: All-in-one SaaS platform for holiday lighting installers covering roofline C9 quoting, customer management, seasonal takedown tracking, and bulb/wire/tote inventory.
+  - Who it's for: Holiday lighting installation businesses and seasonal service contractors.
+
 - **Showrunner** (Standalone HTML Tool — Interactive Preview) — https://warringdigitalsolutions.com/showrunner.html
   - What it does: Broadcast-style meeting presenter that merges HTML decks, ZIP/folder decks, PPTX, XLSX, DOCX, CSV, PDF, and images into one seamless running order with live on-stage editing and native file export.
   - Who it's for: Presenters, operations teams, and meeting facilitators who need offline reliability.
